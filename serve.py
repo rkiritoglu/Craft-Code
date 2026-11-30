@@ -9,7 +9,9 @@ from datetime import datetime
 import http.server
 import socketserver
 import os
+import signal
 import sys
+import time
 import json
 import re
 import shutil
@@ -30,6 +32,8 @@ CONTENT_DIR = ROOT_DIR / "content"
 PUBLIC_DIR = ROOT_DIR / "public"
 IMAGES_DIR = PUBLIC_DIR / "images"
 VIDEOS_DIR = PUBLIC_DIR / "videos"
+STUDIO_API_VERSION = 3
+SERVE_FILE_MTIME = int(Path(__file__).resolve().stat().st_mtime)
 
 class CraftCodeHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -63,7 +67,13 @@ class CraftCodeHandler(http.server.SimpleHTTPRequestHandler):
             return
 
         if route == '/api/health':
-            self._send_json(200, {"ok": True, "app": "craft-and-code"})
+            self._send_json(200, {
+                "ok": True,
+                "app": "craft-and-code",
+                "api_version": STUDIO_API_VERSION,
+                "serve_mtime": SERVE_FILE_MTIME,
+                "pid": os.getpid(),
+            })
             return
 
         # Dynamic Gallery API: Returns ALL images in public/images
@@ -626,17 +636,61 @@ def update_markdown_file(filepath, updates, new_body=None):
     new_text = "---\n" + "\n".join(new_fm_lines) + "\n---\n" + body
     filepath.write_text(new_text, encoding="utf-8")
 
-class ReusableTCPServer(socketserver.TCPServer):
+class ReusableTCPServer(http.server.ThreadingHTTPServer):
     allow_reuse_address = True
+    daemon_threads = True
 
-def is_craft_and_code_running(port):
-    """Checks whether Craft&Code Studio is already responding on the given port."""
+def get_running_studio_health(port):
+    """Returns /api/health payload dict if Craft&Code Studio responds on port, else None."""
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/health", timeout=1) as resp:
             data = json.loads(resp.read().decode('utf-8'))
-            return isinstance(data, dict) and data.get("app") == "craft-and-code"
+            if isinstance(data, dict) and data.get("app") == "craft-and-code":
+                return data
     except Exception:
-        return False
+        pass
+    return None
+
+def is_craft_and_code_running(port):
+    """Checks whether Craft&Code Studio is already responding on the given port."""
+    return get_running_studio_health(port) is not None
+
+def stop_stale_studio_servers(port):
+    """Stops older serve.py processes so a freshly updated server can bind the port."""
+    stopped = False
+    health = get_running_studio_health(port)
+    pids = set()
+    if health and isinstance(health.get("pid"), int) and health["pid"] != os.getpid():
+        pids.add(health["pid"])
+    try:
+        res = subprocess.run(
+            ["pgrep", "-f", "serve\\.py"],
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+        )
+        for line in res.stdout.splitlines():
+            if line.strip().isdigit():
+                pid = int(line.strip())
+                if pid != os.getpid():
+                    pids.add(pid)
+    except Exception:
+        pass
+
+    for pid in pids:
+        try:
+            os.kill(pid, signal.SIGTERM)
+            stopped = True
+        except Exception:
+            pass
+
+    if stopped:
+        deadline = time.time() + 4.0
+        while time.time() < deadline:
+            if get_running_studio_health(port) is None:
+                break
+            time.sleep(0.15)
+    return stopped
 
 def open_studio_browser(url):
     """Opens the Studio URL in the desktop browser if a graphical session is available."""
@@ -655,17 +709,28 @@ def main():
     parser = argparse.ArgumentParser(description="Craft&Code Editorial Studio Server")
     parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8008")), help="Primary port to bind")
     parser.add_argument("--open", action="store_true", help="Open Studio in default browser")
+    parser.add_argument("--restart", action="store_true", help="Restart any existing Studio server before starting")
     args = parser.parse_args()
 
     preferred_port = args.port
     candidate_ports = [preferred_port] + [p for p in [8008, 8018, 8028, 8001] if p != preferred_port]
 
-    if is_craft_and_code_running(preferred_port):
-        studio_url = f"http://localhost:{preferred_port}/studio.html"
-        print(f"✅ Craft&Code Stüdyo zaten çalışıyor: {studio_url}")
-        if args.open:
-            open_studio_browser(studio_url)
-        return
+    health = get_running_studio_health(preferred_port)
+    if health is not None:
+        is_stale = (
+            args.restart
+            or int(health.get("api_version") or 0) < STUDIO_API_VERSION
+            or int(health.get("serve_mtime") or 0) < SERVE_FILE_MTIME
+        )
+        if is_stale:
+            print("🔄 Stüdyo sunucusu güncellendi; eski sunucu yeniden başlatılıyor...")
+            stop_stale_studio_servers(preferred_port)
+        else:
+            studio_url = f"http://localhost:{preferred_port}/studio.html"
+            print(f"✅ Craft&Code Stüdyo zaten güncel sürümle çalışıyor: {studio_url}")
+            if args.open:
+                open_studio_browser(studio_url)
+            return
 
     print("=" * 65)
     print("  Craft&Code — Editoryal Stüdyo & Canlı Önizleme Sunucusu")

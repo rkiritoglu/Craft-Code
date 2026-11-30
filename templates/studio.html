@@ -1728,6 +1728,23 @@
       showToast(successMsg || 'Panoya kopyalandı!');
     }
 
+    function parseStudioJsonResponse(res) {
+      return res.text().then(function(txt) {
+        try {
+          var data = JSON.parse(txt);
+          if (!res.ok && data && !data.error) {
+            data.error = 'Sunucu hatası: ' + res.status;
+          }
+          return data;
+        } catch (e) {
+          if (txt && (txt.indexOf('<!DOCTYPE') !== -1 || txt.indexOf('<html') !== -1)) {
+            throw new Error('Yerel stüdyo sunucusu (serve.py) eski sürümle çalışıyor. Terminalde ./start.sh --restart çalıştırıp sayfayı yenileyin.');
+          }
+          throw new Error('Sunucudan geçersiz JSON yanıtı (' + res.status + ')');
+        }
+      });
+    }
+
     function refreshGitStatus() {
       if (!isLocalhost) return;
       var syncBtn = document.getElementById('btn-sync-github');
@@ -1736,7 +1753,7 @@
       if (syncBtn) syncBtn.style.display = 'inline-flex';
 
       return fetch('/api/studio/git-status')
-      .then(function(res) { return res.json(); })
+      .then(parseStudioJsonResponse)
       .then(function(data) {
         if (!data.ok) return data;
         var pending = (data.changed_count || 0) + (data.unpushed_commits || 0);
@@ -1854,7 +1871,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message: commitMsg })
       })
-      .then(function(res) { return res.json(); })
+      .then(parseStudioJsonResponse)
       .then(function(data) {
         confirmBtn.disabled = false;
         if (!data.ok) {
