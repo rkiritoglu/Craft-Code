@@ -8,6 +8,7 @@ import os
 import sys
 import re
 import html
+from html.parser import HTMLParser
 import shutil
 import json
 from pathlib import Path
@@ -276,6 +277,438 @@ def format_inline(text):
         text = text.replace(f"\x00CODE{idx}\x00", code_html)
     return text
 
+
+VOID_HTML_TAGS = {
+    "area", "base", "br", "col", "embed", "hr", "img",
+    "input", "link", "meta", "param", "source", "track", "wbr",
+}
+
+
+class _HtmlNode:
+    __slots__ = ("tag", "attrs", "children")
+
+    def __init__(self, tag, attrs=None):
+        self.tag = tag
+        self.attrs = attrs or {}
+        self.children = []
+
+
+class _TreeBuilder(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = _HtmlNode("root")
+        self.stack = [self.root]
+
+    def handle_starttag(self, tag, attrs):
+        t = tag.lower()
+        node = _HtmlNode(t, {k.lower(): (v or "") for k, v in attrs})
+        self.stack[-1].children.append(node)
+        if t not in VOID_HTML_TAGS:
+            self.stack.append(node)
+
+    def handle_startendtag(self, tag, attrs):
+        t = tag.lower()
+        node = _HtmlNode(t, {k.lower(): (v or "") for k, v in attrs})
+        self.stack[-1].children.append(node)
+
+    def handle_endtag(self, tag):
+        t = tag.lower()
+        if t in VOID_HTML_TAGS:
+            return
+        for idx in range(len(self.stack) - 1, 0, -1):
+            if self.stack[idx].tag == t:
+                del self.stack[idx:]
+                break
+
+    def handle_data(self, data):
+        if data:
+            self.stack[-1].children.append(data)
+
+
+def _node_classes(node):
+    if not isinstance(node, _HtmlNode):
+        return set()
+    return {c for c in node.attrs.get("class", "").split() if c}
+
+
+def _is_editor_ui_node(node):
+    if not isinstance(node, _HtmlNode):
+        return False
+    if node.attrs.get("data-editor-ui") == "1":
+        return True
+    classes = _node_classes(node)
+    return bool(classes & {"editor-ui-only", "inline-insert-slot", "inline-figure-toolbar"})
+
+
+def _find_first(node, tag=None, cls=None):
+    for ch in node.children:
+        if not isinstance(ch, _HtmlNode) or _is_editor_ui_node(ch):
+            continue
+        if (tag is None or ch.tag == tag) and (cls is None or cls in _node_classes(ch)):
+            return ch
+        found = _find_first(ch, tag=tag, cls=cls)
+        if found is not None:
+            return found
+    return None
+
+
+def _find_all(node, tag=None, cls=None):
+    matches = []
+    for ch in node.children:
+        if not isinstance(ch, _HtmlNode) or _is_editor_ui_node(ch):
+            continue
+        if (tag is None or ch.tag == tag) and (cls is None or cls in _node_classes(ch)):
+            matches.append(ch)
+        matches.extend(_find_all(ch, tag=tag, cls=cls))
+    return matches
+
+
+def _collect_raw_text(node):
+    if isinstance(node, str):
+        return node
+    if _is_editor_ui_node(node):
+        return ""
+    if node.tag == "br":
+        return "\n"
+    return "".join(_collect_raw_text(ch) for ch in node.children)
+
+
+def _clean_img_src(src):
+    s = str(src or "").strip()
+    if BASE_PATH and s.startswith(f"{BASE_PATH}/"):
+        s = s[len(BASE_PATH):]
+    if s.startswith("/images/") and "?" in s:
+        s = s.split("?", 1)[0]
+    return s
+
+
+def _wrap_emphasis(inner, marker):
+    if not inner:
+        return ""
+    lead = " " if inner[0].isspace() else ""
+    trail = " " if inner[-1].isspace() else ""
+    core = inner.strip()
+    if not core:
+        return inner
+    return f"{lead}{marker}{core}{marker}{trail}"
+
+
+def _serialize_inline(node, split_br=False):
+    """Serializes inline HTML nodes into Craft&Code inline Markdown."""
+    if split_br:
+        parts = [""]
+
+        def _walk_split(cur):
+            if isinstance(cur, str):
+                txt = cur.replace("\xa0", " ")
+                txt = re.sub(r"\s+", " ", txt)
+                parts[-1] += txt
+                return
+            if _is_editor_ui_node(cur):
+                return
+            if cur.tag == "br":
+                parts.append("")
+                return
+            parts[-1] += _serialize_inline(cur, split_br=False)
+
+        for ch in node.children:
+            _walk_split(ch)
+        return [re.sub(r" +", " ", p).strip() for p in parts if p.strip()]
+
+    if isinstance(node, str):
+        txt = node.replace("\xa0", " ")
+        return re.sub(r"\s+", " ", txt)
+
+    if _is_editor_ui_node(node):
+        return ""
+
+    t = node.tag
+    if t == "br":
+        return "\n"
+    if t == "code":
+        raw = _collect_raw_text(node).replace("\xa0", " ").replace("\n", " ").strip()
+        return f"`{raw}`" if raw else ""
+
+    inner = "".join(_serialize_inline(ch) for ch in node.children)
+
+    if t in ("strong", "b"):
+        non_ws = [
+            ch for ch in node.children
+            if not (isinstance(ch, str) and not ch.strip()) and not _is_editor_ui_node(ch)
+        ]
+        if len(non_ws) == 1 and isinstance(non_ws[0], _HtmlNode) and non_ws[0].tag in ("em", "i"):
+            em_inner = "".join(_serialize_inline(ch) for ch in non_ws[0].children)
+            return _wrap_emphasis(em_inner, "***")
+        return _wrap_emphasis(inner, "**")
+
+    if t in ("em", "i"):
+        non_ws = [
+            ch for ch in node.children
+            if not (isinstance(ch, str) and not ch.strip()) and not _is_editor_ui_node(ch)
+        ]
+        if len(non_ws) == 1 and isinstance(non_ws[0], _HtmlNode) and non_ws[0].tag in ("strong", "b"):
+            st_inner = "".join(_serialize_inline(ch) for ch in non_ws[0].children)
+            return _wrap_emphasis(st_inner, "***")
+        return _wrap_emphasis(inner, "*")
+
+    if t == "a":
+        href = node.attrs.get("href", "").strip()
+        txt = inner.strip()
+        if href:
+            return f"[{txt}]({href})"
+        return txt
+
+    return inner
+
+
+def _serialize_figure(fig_node):
+    img = _find_first(fig_node, tag="img")
+    if img is None:
+        return ""
+    src = _clean_img_src(img.attrs.get("src", ""))
+    if not src:
+        return ""
+    alt = img.attrs.get("alt", "").replace('"', "'").replace("\n", " ").strip()
+
+    caption = ""
+    credit = ""
+    figcap = _find_first(fig_node, tag="figcaption")
+    if figcap is not None:
+        credit_node = _find_first(figcap, tag="span", cls="credit")
+        if credit_node is not None:
+            credit = "".join(_serialize_inline(ch) for ch in credit_node.children).strip()
+            credit = re.sub(r"\s+", " ", credit).replace('"', "'")
+
+        strong_node = None
+        for ch in figcap.children:
+            if isinstance(ch, _HtmlNode) and ch.tag == "strong" and not _is_editor_ui_node(ch):
+                strong_node = ch
+                break
+        if strong_node is not None:
+            caption = "".join(_serialize_inline(ch) for ch in strong_node.children).strip()
+        else:
+            cap_parts = []
+            for ch in figcap.children:
+                if isinstance(ch, _HtmlNode) and (ch is credit_node or "credit" in _node_classes(ch)):
+                    continue
+                cap_parts.append(_serialize_inline(ch))
+            caption = "".join(cap_parts).strip()
+        caption = re.sub(r"\s+", " ", caption).replace('"', "'")
+
+    if caption and credit:
+        meta = f' "{caption} | {credit}"'
+    elif caption:
+        meta = f' "{caption}"'
+    elif credit:
+        meta = f' " | {credit}"'
+    else:
+        meta = ""
+
+    return f"![{alt}]({src}{meta})"
+
+
+def _serialize_table(table_node):
+    thead = _find_first(table_node, tag="thead")
+    tbody = _find_first(table_node, tag="tbody")
+
+    header_cells = []
+    if thead is not None:
+        tr = _find_first(thead, tag="tr")
+        if tr is not None:
+            for cell in tr.children:
+                if isinstance(cell, _HtmlNode) and cell.tag in ("th", "td"):
+                    txt = re.sub(r"\s+", " ", "".join(_serialize_inline(c) for c in cell.children)).strip()
+                    header_cells.append(txt)
+
+    body_rows = []
+    row_container = tbody if tbody is not None else table_node
+    for tr in _find_all(row_container, tag="tr"):
+        if thead is not None and tr in _find_all(thead, tag="tr"):
+            continue
+        cells = []
+        for cell in tr.children:
+            if isinstance(cell, _HtmlNode) and cell.tag in ("td", "th"):
+                txt = re.sub(r"\s+", " ", "".join(_serialize_inline(c) for c in cell.children)).strip()
+                cells.append(txt)
+        if cells:
+            if not header_cells:
+                header_cells = cells
+            else:
+                body_rows.append(cells)
+
+    if not header_cells:
+        return ""
+
+    lines = [
+        "| " + " | ".join(header_cells) + " |",
+        "| " + " | ".join([":---"] * len(header_cells)) + " |",
+    ]
+    for r in body_rows:
+        padded = r + [""] * max(0, len(header_cells) - len(r))
+        lines.append("| " + " | ".join(padded[:len(header_cells)]) + " |")
+    return "\n".join(lines)
+
+
+def _serialize_blocks(children, skip_badge=False):
+    blocks = []
+    for ch in children:
+        if isinstance(ch, str):
+            txt = re.sub(r"\s+", " ", ch.replace("\xa0", " ")).strip()
+            if txt:
+                blocks.append(txt)
+            continue
+
+        if _is_editor_ui_node(ch):
+            continue
+
+        t = ch.tag
+        classes = _node_classes(ch)
+
+        if skip_badge and t == "span" and "badge" in classes:
+            skip_badge = False
+            continue
+
+        if t == "div" and "code-study" in classes:
+            code_node = _find_first(ch, tag="code")
+            lang_node = _find_first(ch, tag="span", cls="code-lang")
+            title_node = _find_first(ch, tag="span", cls="code-title")
+
+            code_cls = code_node.attrs.get("class", "") if code_node else ""
+            m_lang = re.search(r"language-([a-zA-Z0-9_-]+)", code_cls)
+            lang = m_lang.group(1) if m_lang else ""
+            lang_label = _collect_raw_text(lang_node).strip().upper() if lang_node else ""
+            if lang == "text" and lang_label == "CODE":
+                lang = ""
+
+            title = _collect_raw_text(title_node).strip() if title_node else ""
+            raw_code = _collect_raw_text(code_node) if code_node else ""
+            raw_code = raw_code.strip("\r\n")
+            fence_head = lang
+            if title:
+                safe_title = title.replace('"', "'")
+                fence_head = f'{lang} title="{safe_title}"' if lang else f'title="{safe_title}"'
+            blocks.append(f"```{fence_head}\n{raw_code}\n```")
+            continue
+
+        if t == "div" and "curatorial-box" in classes:
+            badge_node = _find_first(ch, tag="span", cls="badge")
+            badge = _collect_raw_text(badge_node).strip() if badge_node else "Curatorial Note"
+            inner_md = _serialize_blocks(ch.children, skip_badge=True)
+            blocks.append(f":::curatorial {badge}\n{inner_md}\n:::" if inner_md else f":::curatorial {badge}\n:::")
+            continue
+
+        if t == "div" and "bridge-box" in classes:
+            badge_node = _find_first(ch, tag="span", cls="badge")
+            badge = _collect_raw_text(badge_node).strip() if badge_node else "Zanaattan Koda Köprü"
+            inner_md = _serialize_blocks(ch.children, skip_badge=True)
+            blocks.append(f":::bridge {badge}\n{inner_md}\n:::" if inner_md else f":::bridge {badge}\n:::")
+            continue
+
+        if t == "div" and "article-gallery" in classes:
+            inner_md = _serialize_blocks(ch.children)
+            blocks.append(f":::gallery\n{inner_md}\n:::" if inner_md else ":::gallery\n:::")
+            continue
+
+        if t == "div" and "table-wrap" in classes:
+            tbl = _find_first(ch, tag="table")
+            if tbl is not None:
+                tbl_md = _serialize_table(tbl)
+                if tbl_md:
+                    blocks.append(tbl_md)
+            continue
+
+        if t == "table":
+            tbl_md = _serialize_table(ch)
+            if tbl_md:
+                blocks.append(tbl_md)
+            continue
+
+        if t == "hr":
+            blocks.append("---")
+            continue
+
+        if t in ("h1", "h2", "h3"):
+            hashes = "#" * int(t[1])
+            txt = re.sub(r"\s+", " ", "".join(_serialize_inline(c) for c in ch.children)).strip()
+            if txt:
+                blocks.append(f"{hashes} {txt}")
+            continue
+
+        if t == "blockquote":
+            p_node = _find_first(ch, tag="p")
+            cite_node = _find_first(ch, tag="cite")
+            if p_node is not None:
+                q_txt = re.sub(r"\s+", " ", "".join(_serialize_inline(c) for c in p_node.children)).strip()
+            else:
+                q_parts = [
+                    _serialize_inline(c) for c in ch.children
+                    if not (isinstance(c, _HtmlNode) and c is cite_node)
+                ]
+                q_txt = re.sub(r"\s+", " ", "".join(q_parts)).strip()
+            c_txt = ""
+            if cite_node is not None:
+                c_txt = re.sub(r"\s+", " ", "".join(_serialize_inline(c) for c in cite_node.children)).strip()
+                c_txt = re.sub(r"^(?:—|--|-)\s*", "", c_txt).strip()
+            if q_txt:
+                blocks.append(f"> {q_txt} -- {c_txt}" if c_txt else f"> {q_txt}")
+            continue
+
+        if t in ("ul", "ol"):
+            items = []
+            idx = 1
+            for li in ch.children:
+                if isinstance(li, _HtmlNode) and li.tag == "li" and not _is_editor_ui_node(li):
+                    li_txt = re.sub(r"\s+", " ", "".join(_serialize_inline(c) for c in li.children)).strip()
+                    if li_txt:
+                        prefix = f"{idx}." if t == "ol" else "-"
+                        items.append(f"{prefix} {li_txt}")
+                        idx += 1
+            if items:
+                blocks.append("\n".join(items))
+            continue
+
+        if t == "figure":
+            fig_md = _serialize_figure(ch)
+            if fig_md:
+                blocks.append(fig_md)
+            continue
+
+        if t == "p":
+            paras = _serialize_inline(ch, split_br=True)
+            blocks.extend(paras)
+            continue
+
+        if t == "div":
+            has_block = any(
+                isinstance(gc, _HtmlNode)
+                and gc.tag in ("p", "h1", "h2", "h3", "figure", "blockquote", "ul", "ol", "table", "hr", "div")
+                for gc in ch.children
+            )
+            if has_block:
+                inner_md = _serialize_blocks(ch.children)
+                if inner_md:
+                    blocks.append(inner_md)
+            else:
+                paras = _serialize_inline(ch, split_br=True)
+                blocks.extend(paras)
+            continue
+
+        # Generic fallback element
+        paras = _serialize_inline(ch, split_br=True)
+        blocks.extend(paras)
+
+    return "\n\n".join(blocks)
+
+
+def html_to_markdown(html_text):
+    """Converts rendered/edited Craft&Code article HTML back into canonical Markdown."""
+    if not isinstance(html_text, str) or not html_text.strip():
+        return ""
+    builder = _TreeBuilder()
+    builder.feed(html_text)
+    builder.close()
+    return _serialize_blocks(builder.root.children).strip()
+
 def calculate_reading_time(text):
     clean = re.sub(r"^---\s*\n.*?\n---\s*\n", "", text, flags=re.DOTALL)
     clean = re.sub(r"```[\s\S]*?```", " ", clean)
@@ -525,30 +958,40 @@ def build_site(include_drafts=True):
     (DIST_DIR / "index.html").write_text(index_page, encoding="utf-8")
 
     # Render Studio Page
-    from content_generator import get_active_proposals
+    from content_generator import get_active_proposals, get_proposal_stats
     active_topics = get_active_proposals()
+    proposal_stats = get_proposal_stats()
 
     topic_cards_html = []
     for item in active_topics:
-        t_id = item["id"]
-        t_title_escaped = item["title"].replace("'", "\\'")
-        card = f'''<div class="topic-card" id="card-{t_id}">
+        t_id_esc = html.escape(item["id"], quote=True)
+        t_cat_esc = html.escape(item["category"], quote=True)
+        t_title_esc = html.escape(item["title"], quote=True)
+        t_thesis_esc = html.escape(item["thesis"], quote=True)
+        t_cases_esc = html.escape(item["cases"], quote=True)
+        card = f'''<div class="topic-card" id="card-{t_id_esc}">
           <div>
             <div class="card-top-bar">
-              <span class="category-pill">{item['category']}</span>
-              <button class="btn-dismiss-topic" onclick="dismissTopic('card-{t_id}')" title="Bu öneriyi kaldır">✕</button>
+              <span class="category-pill">{t_cat_esc}</span>
+              <button class="btn-dismiss-topic" data-topic-id="{t_id_esc}" onclick="dismissTopic(this.dataset.topicId)" title="Bu öneriyi kaldır">✕</button>
             </div>
-            <h3>{item['title']}</h3>
-            <p class="thesis">{item['thesis']}</p>
+            <h3>{t_title_esc}</h3>
+            <p class="thesis">{t_thesis_esc}</p>
             <div class="detail-box">
-              <strong>Vakalar:</strong> {item['cases']}
+              <strong>Vakalar:</strong> {t_cases_esc}
             </div>
           </div>
-          <button class="btn-approve" onclick="approveTopic('{t_id}', '{t_title_escaped}')">
-            <span>🚀</span> Bu Konuyu Onayla & Üret
+          <button class="btn-approve" data-topic-id="{t_id_esc}" data-topic-title="{t_title_esc}" onclick="approveTopic(this.dataset.topicId, this.dataset.topicTitle)">
+            <span>🚀</span> Bu Konuyu Onayla &amp; Üret
           </button>
         </div>'''
         topic_cards_html.append(card)
+
+    if not topic_cards_html:
+        topic_cards_html.append('''<div class="topics-empty-state">
+          <h3>📚 Tüm Katalog Konuları Tamamlandı</h3>
+          <p>Editoryal katalogdaki tüm zanaat disiplinleri taslağa alındı veya yayınlandı. Yukarıdaki <strong>Yeni Konu Önerileri Keşfet (AI)</strong> düğmesiyle kaldırılan önerileri yeniden açabilir ya da yeni araştırma başlıkları ekleyebilirsiniz.</p>
+        </div>''')
 
     rows_html = []
     for art in articles_list:
@@ -577,6 +1020,7 @@ def build_site(include_drafts=True):
           <td>
             <div class="actions-cell">
               <a class="action-btn" href="{art_url}">👁️ Aç</a>
+              <a class="action-btn" href="{art_url}?edit=1" title="Yazı içine görsel ekle ve metni düzenle">✏️ Düzenle &amp; Görsel</a>
               {pub_btn}
               <button class="action-btn" onclick="openShortsModal('{slug}')" style="background:#6d28d9; color:#ffffff; border-color:#6d28d9;" title="YouTube Shorts videosu üret ve izle">🎬 Shorts</button>
               <button class="action-btn delete" onclick="deleteArticle('{slug}', '{title_escaped}')">🗑️ Sil</button>
@@ -587,6 +1031,7 @@ def build_site(include_drafts=True):
 
     studio_page = studio_tpl.replace("{{TOPIC_CARDS}}", "\n".join(topic_cards_html))
     studio_page = studio_page.replace("{{ARTICLES_ROWS}}", "\n".join(rows_html))
+    studio_page = studio_page.replace("{{AVAILABLE_TOPICS_COUNT}}", str(proposal_stats["available_count"]))
     (DIST_DIR / "studio.html").write_text(studio_page, encoding="utf-8")
 
     print("✅ Build complete!")

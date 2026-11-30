@@ -1,0 +1,38 @@
+{
+  "slug": "dovme-bakir-ve-akustik-rezonans",
+  "category": "Bakır Zanaatı",
+  "scenes": [
+    {
+      "headline": "Çekicin Yankısı: Dövme Bakır Zanaatı ve Algoritmik Akustik Rezonans",
+      "caption": "Bakır levhayı çekiç vuruşlarının ritmiyle sertleştirip form verme zanaatı; fiziksel modelleme sentezi ve mikrotonal rezonans frekanslarıyla çalışan ses heykelleriyle kesişiyor.",
+      "voice": "Çekicin Yankısı: Dövme Bakır Zanaatı ve Algoritmik Akustik Rezonans. Kadim zanaat ve generatif sanatın buluşması.",
+      "image": "dovme-bakir-cover.jpg",
+      "image_url": "/images/dovme-bakir-cover.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Tarihsel Kökler: Anadolu Bakır Ocaklarından Lonca Ritimlerine",
+      "caption": "Her geleneksel zanaat, insan bedeninin fiziksel dirençle kurduğu derin bir felsefi araştırmadır.",
+      "voice": "Geleneksel zanaatlar, insan bedeninin malzemeyle kurduğu en derin bilgi sistemleridir.",
+      "image": "dovme-bakir-ve-akustik-r-img-20221115-wa0011-506209-612d.jpg",
+      "image_url": "/images/dovme-bakir-ve-akustik-r-img-20221115-wa0011-506209-612d.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Tavlama, Soğuk Dövme ve Örsün Akustik Anatomisi",
+      "caption": "Çağdaş yaratıcı kodlayıcılar geleneksel el bilgisini modern yapay zekâ ve robotik üretimle harmanlıyor.",
+      "voice": "Çağdaş kodlayıcılar, bu kadim bilgiyi yapay zekâ ve generatif sistemlerle geleceğe taşıyor.",
+      "image": "dovme-bakir-ve-akustik-r-images-532371-b663.jpg",
+      "image_url": "/images/dovme-bakir-ve-akustik-r-images-532371-b663.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Craft & Code Araştırmaları",
+      "caption": "Zanaat ve teknolojinin kesiştiği tüm araştırmalar için profilimizdeki bağlantıyı ziyaret edin.",
+      "voice": "Zanaat ve kodun kesişimindeki tüm araştırmalar Craft and Code'da. Takipte kalın.",
+      "image": "dovme-bakir-ve-akustik-r-gaziantep-in-tarihi-547117-d6d4.jpg",
+      "image_url": "/images/dovme-bakir-ve-akustik-r-gaziantep-in-tarihi-547117-d6d4.jpg",
+      "cta": true
+    }
+  ]
+}

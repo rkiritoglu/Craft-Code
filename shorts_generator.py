@@ -11,6 +11,7 @@ Features:
 """
 
 import os
+import re
 import sys
 import json
 import math
@@ -27,6 +28,7 @@ CONTENT_DIR = ROOT_DIR / "content"
 PUBLIC_DIR = ROOT_DIR / "public"
 DIST_DIR = ROOT_DIR / "dist"
 VIDEOS_DIR = PUBLIC_DIR / "videos"
+STORYBOARDS_DIR = ROOT_DIR / "data" / "shorts_storyboards"
 FONTS_DIR = Path("/usr/share/fonts")
 
 # Fonts
@@ -278,89 +280,146 @@ def create_base_canvas(image_path):
         
     return img.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS)
 
+def _fit_wrapped_text(text, font_path, max_width, draw, start_size, min_size, max_lines, line_gap_ratio=1.28):
+    """Scales font size down until text fits within max_lines without dropping lines."""
+    size = start_size
+    chosen_font = get_font(font_path, min_size)
+    chosen_lines = []
+    chosen_size = min_size
+
+    while size >= min_size:
+        font = get_font(font_path, size)
+        lines = wrap_text(text, font, max_width, draw)
+        too_wide = any(
+            (draw.textbbox((0, 0), ln, font=font)[2] - draw.textbbox((0, 0), ln, font=font)[0]) > max_width
+            for ln in lines
+        )
+        chosen_font = font
+        chosen_lines = lines
+        chosen_size = size
+        if len(lines) <= max_lines and not too_wide:
+            break
+        size -= 2
+
+    step = max(int(chosen_size * line_gap_ratio), chosen_size + 8)
+    return chosen_font, chosen_lines, step
+
+
 def render_scene_overlay(scene_num, total_scenes, category, headline, quote_text, cta_mode=False):
     """Creates a transparent 1080x1920 PNG overlay with badges, text, and captions."""
     overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
-    
-    # 1. Top Cinematic Gradient (Dark vignette)
-    for y in range(460):
-        alpha = int(230 * (1 - (y / 460) ** 1.3))
-        draw.line([(0, y), (WIDTH, y)], fill=(12, 11, 10, alpha))
-        
-    # 2. Bottom Cinematic Gradient
-    for y in range(1150, HEIGHT):
-        ratio = (y - 1150) / (HEIGHT - 1150)
-        alpha = int(245 * (ratio ** 1.2))
-        draw.line([(0, y), (WIDTH, y)], fill=(12, 11, 10, alpha))
-        
-    # 3. Top Editorial Brand Badge
+
+    # Measure Top Editorial Brand Badge first
     badge_y = 120
     badge_text = f"✦ CRAFT & CODE  •  {category.upper()}"
-    font_badge = get_font(FONT_BOLD, 26)
-    
+    badge_size = 26
+    font_badge = get_font(FONT_BOLD, badge_size)
+    while badge_size > 16:
+        font_badge = get_font(FONT_BOLD, badge_size)
+        bb = draw.textbbox((0, 0), badge_text, font=font_badge)
+        if (bb[2] - bb[0] + 50) <= (WIDTH - 80):
+            break
+        badge_size -= 2
+
     bbox = draw.textbbox((0, 0), badge_text, font=font_badge)
-    bw = bbox[2] - bbox[0] + 50
-    bh = 54
+    tw = bbox[2] - bbox[0]
+    th = bbox[3] - bbox[1]
+    bw = tw + 50
+    bh = max(48, th + 24)
     bx = (WIDTH - bw) // 2
-    
-    draw.rounded_rectangle([bx, badge_y, bx + bw, badge_y + bh], radius=27, fill=(20, 19, 18, 220), outline=(245, 158, 11, 180), width=2)
-    draw.text((bx + 25, badge_y + 12), badge_text, fill=COLOR_ACCENT_AMBER, font=font_badge)
-    
-    # 4. Headline / Hook Banner
-    font_headline = get_font(FONT_SERIF, 54)
-    head_lines = wrap_text(headline, font_headline, 920, draw)
-    
-    head_y = 215
-    for line in head_lines[:3]:
-        draw.text(((WIDTH - draw.textbbox((0, 0), line, font=font_headline)[2]) // 2, head_y), line, fill=COLOR_TEXT_WHITE, font=font_headline)
-        head_y += 72
-        
-    # 5. Bottom Kinetic Captions Glass Card
+
+    # Measure Headline / Hook Banner (never drop lines!)
+    font_headline, head_lines, head_step = _fit_wrapped_text(
+        headline, FONT_SERIF, 940, draw, start_size=54, min_size=30, max_lines=3, line_gap_ratio=1.28
+    )
+    if len(head_lines) > 3:
+        font_headline, head_lines, head_step = _fit_wrapped_text(
+            headline, FONT_SERIF, 940, draw, start_size=28, min_size=24, max_lines=4, line_gap_ratio=1.26
+        )
+    head_y = badge_y + bh + 40
+
+    # Measure Bottom Kinetic Captions Glass Card (never drop lines!)
     card_margin = 60
     card_w = WIDTH - (card_margin * 2)
-    card_y = 1320
-    
-    font_body = get_font(FONT_BOLD, 36)
-    body_lines = wrap_text(quote_text, font_body, card_w - 70, draw)
-    card_h = max(240, len(body_lines) * 58 + 80)
-    
-    # Rounded glassmorphism card
+    font_body, body_lines, body_step = _fit_wrapped_text(
+        quote_text, FONT_BOLD, card_w - 70, draw, start_size=36, min_size=24, max_lines=5, line_gap_ratio=1.48
+    )
+    card_h = max(220, len(body_lines) * body_step + 70)
+    footer_y = 1755
+    card_y = max(880, min(1320, footer_y - card_h - 36))
+
+    # 1. Top Cinematic Gradient (Dark vignette sized to cover full headline)
+    top_grad_h = min(HEIGHT // 2, max(460, head_y + len(head_lines) * head_step + 80))
+    for y in range(top_grad_h):
+        alpha = int(230 * (1 - (y / top_grad_h) ** 1.3))
+        draw.line([(0, y), (WIDTH, y)], fill=(12, 11, 10, alpha))
+
+    # 2. Bottom Cinematic Gradient (Dark vignette sized to cover caption card)
+    bot_grad_start = min(1150, card_y - 140)
+    bot_span = max(1, HEIGHT - bot_grad_start)
+    for y in range(bot_grad_start, HEIGHT):
+        ratio = (y - bot_grad_start) / bot_span
+        alpha = int(245 * (ratio ** 1.2))
+        draw.line([(0, y), (WIDTH, y)], fill=(12, 11, 10, alpha))
+
+    # 3. Draw Top Editorial Brand Badge
+    draw.rounded_rectangle(
+        [bx, badge_y, bx + bw, badge_y + bh],
+        radius=bh // 2,
+        fill=(20, 19, 18, 220),
+        outline=(245, 158, 11, 180),
+        width=2,
+    )
+    draw.text(
+        (bx + 25 - bbox[0], badge_y + (bh - th) // 2 - bbox[1]),
+        badge_text,
+        fill=COLOR_ACCENT_AMBER,
+        font=font_badge,
+    )
+
+    # 4. Draw All Headline Lines
+    cur_hy = head_y
+    for line in head_lines:
+        lbox = draw.textbbox((0, 0), line, font=font_headline)
+        lw = lbox[2] - lbox[0]
+        draw.text(((WIDTH - lw) // 2 - lbox[0], cur_hy), line, fill=COLOR_TEXT_WHITE, font=font_headline)
+        cur_hy += head_step
+
+    # 5. Rounded glassmorphism card + All Caption Lines
     draw.rounded_rectangle(
         [card_margin, card_y, card_margin + card_w, card_y + card_h],
         radius=20,
         fill=COLOR_CARD_BG,
         outline=COLOR_CARD_BORDER,
-        width=2
+        width=2,
     )
-    
-    # Accent indicator bar on card
     draw.rounded_rectangle([card_margin, card_y, card_margin + 8, card_y + card_h], radius=4, fill=COLOR_ACCENT_AMBER)
-    
-    # Text inside card
+
     text_y = card_y + 35
-    for idx, bline in enumerate(body_lines[:5]):
-        text_color = COLOR_ACCENT_AMBER if (idx == 0 or idx == len(body_lines)-1) else COLOR_TEXT_WHITE
+    for idx, bline in enumerate(body_lines):
+        text_color = COLOR_ACCENT_AMBER if (idx == 0 or idx == len(body_lines) - 1) else COLOR_TEXT_WHITE
         draw.text((card_margin + 35, text_y), bline, fill=text_color, font=font_body)
-        text_y += 56
-        
+        text_y += body_step
+
     # 6. Call to Action / Footer Branding
-    footer_y = 1750
     font_footer = get_font(FONT_BOLD, 26)
     if cta_mode:
         cta_str = "👉 Araştırmanın Tamamı: rkiritoglu.github.io/Craft-Code"
-        draw.text(((WIDTH - draw.textbbox((0, 0), cta_str, font=font_footer)[2]) // 2, footer_y), cta_str, fill=COLOR_ACCENT_CYAN, font=font_footer)
+        cbox = draw.textbbox((0, 0), cta_str, font=font_footer)
+        draw.text(((WIDTH - (cbox[2] - cbox[0])) // 2, footer_y), cta_str, fill=COLOR_ACCENT_CYAN, font=font_footer)
     else:
         ft_str = "CRAFT & CODE  |  BİLİM • ZANAAT • ALGORİTMA"
-        draw.text(((WIDTH - draw.textbbox((0, 0), ft_str, font=font_footer)[2]) // 2, footer_y), ft_str, fill=COLOR_TEXT_MUTED, font=font_footer)
-        
+        fbox = draw.textbbox((0, 0), ft_str, font=font_footer)
+        draw.text(((WIDTH - (fbox[2] - fbox[0])) // 2, footer_y), ft_str, fill=COLOR_TEXT_MUTED, font=font_footer)
+
     # 7. Progress Bar at bottom
     bar_y = 1860
     bar_h = 8
     draw.rectangle([card_margin, bar_y, WIDTH - card_margin, bar_y + bar_h], fill=(255, 255, 255, 40))
     progress_w = int((WIDTH - card_margin * 2) * (scene_num / total_scenes))
     draw.rectangle([card_margin, bar_y, card_margin + progress_w, bar_y + bar_h], fill=COLOR_ACCENT_AMBER)
-    
+
     return overlay
 
 def parse_article_markdown(filepath):
@@ -378,6 +437,71 @@ def parse_article_markdown(filepath):
                     k, v = line.split(":", 1)
                     fm[k.strip()] = v.strip().strip('"').strip("'")
     return fm, content
+
+def _complete_caption_text(text, max_chars=190):
+    """Keeps caption complete without mid-word truncation or trailing ellipsis."""
+    s = " ".join(str(text or "").split()).strip()
+    if not s or len(s) <= max_chars:
+        return s
+    sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", s) if part.strip()]
+    acc = ""
+    for sent in sentences:
+        candidate = f"{acc} {sent}".strip() if acc else sent
+        if len(candidate) <= max_chars:
+            acc = candidate
+        else:
+            break
+    if acc:
+        return acc
+    if ";" in s:
+        first_clause = s.split(";", 1)[0].strip().rstrip(",;:-")
+        if first_clause and len(first_clause) <= max_chars:
+            return first_clause if first_clause.endswith((".", "!", "?")) else f"{first_clause}."
+    cut = s[:max_chars - 1].rsplit(" ", 1)[0].strip(" ,;:-")
+    return f"{cut}." if cut else s[:max_chars]
+
+
+def format_youtube_shorts_title(clean_title):
+    """Formats YouTube Shorts title within YouTube's 100-char limit without cutting words."""
+    t = " ".join(str(clean_title or "").split()).strip()
+    if not t:
+        return "Craft&Code #Shorts"
+    if len(f"{t} | Craft&Code #Shorts") <= 100:
+        return f"{t} | Craft&Code #Shorts"
+    if len(f"{t} | #Shorts") <= 100:
+        return f"{t} | #Shorts"
+    if len(f"{t} #Shorts") <= 100:
+        return f"{t} #Shorts"
+    if ":" in t:
+        prefix, suffix = [p.strip() for p in t.split(":", 1)]
+        if len(f"{suffix} | Craft&Code #Shorts") <= 100:
+            return f"{suffix} | Craft&Code #Shorts"
+        if len(f"{prefix} | Craft&Code #Shorts") <= 100:
+            return f"{prefix} | Craft&Code #Shorts"
+    cut = t[:91].rsplit(" ", 1)[0].strip(" :,-—|")
+    return f"{cut or t[:91]} #Shorts"
+
+
+def _heal_truncated_scenes(raw_scenes, default_scenes):
+    """Repairs older saved storyboards clipped by legacy [:44]/[:48]/[:115] slices."""
+    healed = []
+    for idx, sc in enumerate(raw_scenes):
+        if not isinstance(sc, dict):
+            continue
+        sc_copy = dict(sc)
+        if idx < len(default_scenes):
+            def_sc = default_scenes[idx]
+            cur_h = str(sc_copy.get("headline") or "").strip()
+            def_h = str(def_sc.get("headline") or "").strip()
+            if cur_h and len(cur_h) in (40, 44, 48) and len(def_h) > len(cur_h) and def_h.startswith(cur_h):
+                sc_copy["headline"] = def_h
+            cur_c = str(sc_copy.get("caption") or "").strip()
+            def_c = str(def_sc.get("caption") or "").strip()
+            if cur_c.endswith("...") and len(cur_c) in (113, 118) and def_c.startswith(cur_c[:-3]):
+                sc_copy["caption"] = def_c
+        healed.append(sc_copy)
+    return healed
+
 
 def build_storyboard(slug, fm, content):
     """Creates an engaging 4-scene storyboard customized for YouTube Shorts."""
@@ -529,43 +653,81 @@ def build_storyboard(slug, fm, content):
     # Return matched storyboard or generic fallback based on frontmatter
     if slug in storyboards:
         return category, storyboards[slug]
-        
-    # Generic intelligent fallback
-    cover_img_file = fm.get("cover_image", "weaving-and-code-cover.jpg").split("/")[-1]
+
+    # Generic intelligent fallback using article cover, inline raster visuals, and headings
+    cover_img_file = _resolve_scene_image(fm.get("cover_image", "weaving-and-code-cover.jpg"))
+    scene_imgs = [cover_img_file]
+    for raw_src in re.findall(r'!\[[^\]]*\]\(([^)\s]+)', content or ""):
+        cand = Path(raw_src.split("?")[0]).name
+        if cand and cand not in scene_imgs:
+            resolved = _resolve_scene_image(cand, fallback_cover="")
+            if resolved == cand:
+                scene_imgs.append(cand)
+
+    headings = [
+        re.sub(r"^\d+\.\s*", "", h.strip())
+        for h in re.findall(r"^##\s+(.+)$", content or "", re.M)
+        if h.strip()
+    ]
+    h2_a = headings[0] if len(headings) >= 1 else "Kadim Sözdizimi & Malzeme"
+    h2_b = headings[1] if len(headings) >= 2 else "Algoritmik Dönüşüm"
+
     fallback_scenes = [
         {
-            "headline": title[:40],
-            "caption": summary[:110] + "...",
+            "headline": title.strip(),
+            "caption": _complete_caption_text(summary),
             "voice": f"{title}. Kadim zanaat ve generatif sanatın buluşması.",
-            "image": cover_img_file
+            "image": scene_imgs[0 % len(scene_imgs)],
         },
         {
-            "headline": "Kadim Sözdizimi & Malzeme",
+            "headline": h2_a,
             "caption": "Her geleneksel zanaat, insan bedeninin fiziksel dirençle kurduğu derin bir felsefi araştırmadır.",
             "voice": "Geleneksel zanaatlar, insan bedeninin malzemeyle kurduğu en derin bilgi sistemleridir.",
-            "image": cover_img_file
+            "image": scene_imgs[1 % len(scene_imgs)],
         },
         {
-            "headline": "Algoritmik Dönüşüm",
+            "headline": h2_b,
             "caption": "Çağdaş yaratıcı kodlayıcılar geleneksel el bilgisini modern yapay zekâ ve robotik üretimle harmanlıyor.",
             "voice": "Çağdaş kodlayıcılar, bu kadim bilgiyi yapay zekâ ve generatif sistemlerle geleceğe taşıyor.",
-            "image": cover_img_file
+            "image": scene_imgs[2 % len(scene_imgs)],
         },
         {
             "headline": "Craft & Code Araştırmaları",
             "caption": "Zanaat ve teknolojinin kesiştiği tüm araştırmalar için profilimizdeki bağlantıyı ziyaret edin.",
             "voice": "Zanaat ve kodun kesişimindeki tüm araştırmalar Craft and Code'da. Takipte kalın.",
-            "image": cover_img_file,
-            "cta": True
+            "image": scene_imgs[3 % len(scene_imgs)],
+            "cta": True,
         }
     ]
     return category, fallback_scenes
 
-def render_shorts_video(slug, output_file=None):
-    """Main rendering engine for a single YouTube Shorts video."""
-    print(f"\n🎬 Starting YouTube Shorts generation for: {slug}...")
-    
-    # 1. Locate markdown file
+
+RASTER_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
+
+
+def _resolve_scene_image(img_ref, fallback_cover="weaving-and-code-cover.jpg"):
+    """Resolves a scene image reference to an existing raster filename in public/images."""
+    raw = str(img_ref or "").split("?")[0].strip()
+    name = Path(raw).name if raw else ""
+    if name:
+        pub_path = PUBLIC_DIR / "images" / name
+        dist_path = DIST_DIR / "images" / name
+        if not pub_path.exists() and dist_path.exists():
+            pub_path.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(dist_path, pub_path)
+        if pub_path.exists() and pub_path.suffix.lower() in RASTER_EXTS:
+            return name
+
+    if fallback_cover:
+        fb_name = Path(str(fallback_cover).split("?")[0].strip()).name
+        fb_path = PUBLIC_DIR / "images" / fb_name
+        if fb_name and fb_path.exists() and fb_path.suffix.lower() in RASTER_EXTS:
+            return fb_name
+
+    return "weaving-and-code-cover.jpg"
+
+
+def _find_article_markdown(slug):
     md_file = CONTENT_DIR / "published" / "tr" / f"{slug}.md"
     if not md_file.exists():
         md_file = CONTENT_DIR / "drafts" / "tr" / f"{slug}.md"
@@ -575,45 +737,219 @@ def render_shorts_video(slug, output_file=None):
             md_file = matches[0]
         else:
             raise FileNotFoundError(f"Article not found for slug: {slug}")
-            
+    return md_file
+
+
+def _collect_article_images(slug, fm):
+    raw_candidates = []
+    if fm.get("cover_image"):
+        raw_candidates.append(fm.get("cover_image"))
+    for md in sorted(CONTENT_DIR.glob(f"**/{slug}.md")):
+        txt = md.read_text(encoding="utf-8")
+        m_cov = re.search(r'^cover_image:\s*["\']?([^"\'\n]+)', txt, re.M)
+        if m_cov:
+            raw_candidates.append(m_cov.group(1).strip())
+        for raw_src in re.findall(r'!\[[^\]]*\]\(([^)\s]+)', txt):
+            raw_candidates.append(raw_src)
+
+    seen = set()
+    images = []
+    for cand in raw_candidates:
+        fn = Path(str(cand or "").split("?")[0].strip()).name
+        if not fn or fn in seen:
+            continue
+        pub_path = PUBLIC_DIR / "images" / fn
+        if pub_path.exists() and pub_path.suffix.lower() in RASTER_EXTS:
+            seen.add(fn)
+            images.append({
+                "url": f"/images/{fn}",
+                "filename": fn,
+                "name": Path(fn).stem.replace("-", " ").replace("_", " ").title(),
+            })
+    return images
+
+
+def _normalize_scene(scene, idx, total_count, fallback_cover):
+    headline = str(scene.get("headline") or "").strip() or f"Sahne {idx + 1}"
+    caption = str(scene.get("caption") or "").strip()
+    voice = str(scene.get("voice") or "").strip() or caption or headline
+    clean_img = _resolve_scene_image(scene.get("image") or scene.get("image_url"), fallback_cover=fallback_cover)
+    return {
+        "headline": headline,
+        "caption": caption,
+        "voice": voice,
+        "image": clean_img,
+        "image_url": f"/images/{clean_img}",
+        "cta": bool(scene.get("cta", idx == total_count - 1 and total_count > 1)),
+    }
+
+
+def get_shorts_storyboard(slug, force_reset=False):
+    """Returns saved or default storyboard scenes, article images, and existing Shorts meta."""
+    md_file = _find_article_markdown(slug)
     fm, content = parse_article_markdown(md_file)
-    category, storyboard = build_storyboard(slug, fm, content)
+    default_category, default_scenes = build_storyboard(slug, fm, content)
+    fallback_cover = fm.get("cover_image", "weaving-and-code-cover.jpg")
+
+    saved_path = STORYBOARDS_DIR / f"{slug}.json"
+    if not force_reset and saved_path.exists():
+        try:
+            saved = json.loads(saved_path.read_text(encoding="utf-8"))
+            category = str(saved.get("category") or "").strip() or default_category
+            raw_scenes = _heal_truncated_scenes(saved.get("scenes") or default_scenes, default_scenes)
+        except Exception:
+            category = default_category
+            raw_scenes = default_scenes
+    else:
+        category = default_category
+        raw_scenes = default_scenes
+
+    scenes = [
+        _normalize_scene(sc, idx, len(raw_scenes), fallback_cover)
+        for idx, sc in enumerate(raw_scenes)
+    ]
+
+    meta_path = VIDEOS_DIR / f"{slug}-shorts-meta.json"
+    video_path = VIDEOS_DIR / f"{slug}-shorts.mp4"
+    existing_meta = None
+    if meta_path.exists() and video_path.exists():
+        try:
+            existing_meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except Exception:
+            existing_meta = None
+
+    clean_title = fm.get("title", slug)
+    default_yt_title = format_youtube_shorts_title(clean_title)
+    default_yt_desc = (
+        f"{clean_title}\n\n"
+        f"{fm.get('summary', '')}\n\n"
+        f"📖 Araştırmanın tamamını okumak ve küratöryel arşivi incelemek için: https://rkiritoglu.github.io/Craft-Code/yazi/{slug}.html\n\n"
+        f"#Shorts #CraftAndCode #SanatTarihi #GeneratifSanat #Teknoloji #KreatifKodlama"
+    )
+
+    return {
+        "slug": slug,
+        "title": clean_title,
+        "category": category,
+        "scenes": scenes,
+        "article_images": _collect_article_images(slug, fm),
+        "meta": existing_meta,
+        "default_youtube_title": default_yt_title,
+        "default_youtube_description": default_yt_desc,
+    }
+
+
+def save_shorts_storyboard(slug, category, scenes):
+    """Validates and persists a custom Shorts storyboard for an article slug."""
+    if not isinstance(scenes, list) or not (1 <= len(scenes) <= 10):
+        raise ValueError("Shorts kurgusu 1 ile 10 arasında sahne içermelidir.")
+
+    md_file = _find_article_markdown(slug)
+    fm, _ = parse_article_markdown(md_file)
+    fallback_cover = fm.get("cover_image", "weaving-and-code-cover.jpg")
+
+    clean_category = str(category or "").strip() or "Sanat & Teknoloji"
+    cleaned_scenes = []
+    for idx, sc in enumerate(scenes):
+        if not isinstance(sc, dict):
+            continue
+        cleaned_scenes.append(_normalize_scene(sc, idx, len(scenes), fallback_cover))
+
+    if not cleaned_scenes:
+        raise ValueError("Geçerli sahne verisi bulunamadı.")
+
+    STORYBOARDS_DIR.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "slug": slug,
+        "category": clean_category,
+        "scenes": cleaned_scenes,
+    }
+    (STORYBOARDS_DIR / f"{slug}.json").write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    return {"category": clean_category, "scenes": cleaned_scenes}
+
+
+def render_shorts_video(
+    slug,
+    output_file=None,
+    custom_storyboard=None,
+    custom_category=None,
+    custom_youtube_title=None,
+    custom_youtube_description=None,
+):
+    """Main rendering engine for a single YouTube Shorts video."""
+    print(f"\n🎬 Starting YouTube Shorts generation for: {slug}...")
+
+    md_file = _find_article_markdown(slug)
+    fm, content = parse_article_markdown(md_file)
+    default_category, default_scenes = build_storyboard(slug, fm, content)
+    fallback_cover = fm.get("cover_image", "weaving-and-code-cover.jpg")
+
+    if custom_storyboard:
+        saved = save_shorts_storyboard(slug, custom_category or default_category, custom_storyboard)
+        category = saved["category"]
+        storyboard = saved["scenes"]
+    else:
+        saved_path = STORYBOARDS_DIR / f"{slug}.json"
+        if saved_path.exists():
+            try:
+                saved = json.loads(saved_path.read_text(encoding="utf-8"))
+                category = str(custom_category or saved.get("category") or default_category).strip()
+                raw_scenes = _heal_truncated_scenes(saved.get("scenes") or default_scenes, default_scenes)
+                storyboard = [
+                    _normalize_scene(sc, idx, len(raw_scenes), fallback_cover)
+                    for idx, sc in enumerate(raw_scenes)
+                ]
+            except Exception:
+                category = str(custom_category or default_category).strip()
+                storyboard = [
+                    _normalize_scene(sc, idx, len(default_scenes), fallback_cover)
+                    for idx, sc in enumerate(default_scenes)
+                ]
+        else:
+            category = str(custom_category or default_category).strip()
+            storyboard = [
+                _normalize_scene(sc, idx, len(default_scenes), fallback_cover)
+                for idx, sc in enumerate(default_scenes)
+            ]
+
     total_scenes = len(storyboard)
-    
+
     VIDEOS_DIR.mkdir(parents=True, exist_ok=True)
     if not output_file:
         output_file = VIDEOS_DIR / f"{slug}-shorts.mp4"
     else:
         output_file = Path(output_file)
-        
+
     temp_dir = Path(tempfile.mkdtemp(prefix="craft_shorts_"))
-    
+
     try:
         scene_video_clips = []
         total_duration = 0.0
-        
+
         # Process each scene in storyboard
         for idx, scene in enumerate(storyboard):
             scene_num = idx + 1
             print(f"  • Generating Scene {scene_num}/{total_scenes}: {scene['headline']}...")
-            
+
             # 1. Audio Narration
             speech_wav = temp_dir / f"speech_{scene_num}.wav"
-            synthesize_speech(scene["voice"], speech_wav)
+            voice_text = str(scene.get("voice") or scene.get("caption") or scene.get("headline") or "Craft and Code").strip()
+            synthesize_speech(voice_text, speech_wav)
             audio_dur = get_audio_duration(speech_wav)
             scene_duration = max(5.0, round(audio_dur + 0.8, 2))
             total_duration += scene_duration
-            
+
             # 2. Base Cropped Image
-            img_filename = scene.get("image", "kintsugi-porselen-macro.jpg")
+            img_filename = _resolve_scene_image(scene.get("image") or scene.get("image_url"), fallback_cover=fallback_cover)
             img_path = PUBLIC_DIR / "images" / img_filename
-            if not img_path.exists():
-                img_path = PUBLIC_DIR / "images" / "weaving-and-code-cover.jpg"
-                
+
             base_canvas = create_base_canvas(img_path)
             base_frame_path = temp_dir / f"base_{scene_num}.jpg"
             base_canvas.save(base_frame_path, quality=95)
-            
+
             # Save thumbnail from Scene 1
             if scene_num == 1:
                 thumb_path = VIDEOS_DIR / f"{slug}-shorts-thumb.jpg"
@@ -621,7 +957,7 @@ def render_shorts_video(slug, output_file=None):
                 if DIST_DIR.exists():
                     (DIST_DIR / "videos").mkdir(parents=True, exist_ok=True)
                     shutil.copy2(thumb_path, DIST_DIR / "videos" / f"{slug}-shorts-thumb.jpg")
-            
+
             # 3. Transparent Typographic Overlay
             overlay = render_scene_overlay(
                 scene_num=scene_num,
@@ -633,16 +969,16 @@ def render_shorts_video(slug, output_file=None):
             )
             overlay_path = temp_dir / f"overlay_{scene_num}.png"
             overlay.save(overlay_path, "PNG")
-            
+
             # 4. Render Scene Video with Ken Burns Zoom & Graphic Overlay
             scene_clip = temp_dir / f"clip_{scene_num}.mp4"
-            
+
             # Alternating zoom direction (zoom in on odd, zoom out on even)
             if scene_num % 2 == 1:
                 zoom_expr = "zoompan=z='min(zoom+0.0007,1.15)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=25"
             else:
                 zoom_expr = "zoompan=z='max(1.15-0.0007*on,1.0)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=25"
-                
+
             render_cmd = [
                 "ffmpeg", "-y",
                 "-loop", "1", "-i", str(base_frame_path),
@@ -662,14 +998,14 @@ def render_shorts_video(slug, output_file=None):
             ]
             subprocess.run(render_cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             scene_video_clips.append(scene_clip)
-            
+
         # 5. Concatenate Scenes with Concat Demuxer
         print("  • Assembling and mixing ambient soundtrack...")
         concat_txt = temp_dir / "concat_list.txt"
         with open(concat_txt, "w") as f:
             for clip in scene_video_clips:
                 f.write(f"file '{clip.resolve()}'\n")
-                
+
         raw_concat_video = temp_dir / "raw_concat.mp4"
         cmd_concat = [
             "ffmpeg", "-y",
@@ -679,11 +1015,11 @@ def render_shorts_video(slug, output_file=None):
             str(raw_concat_video)
         ]
         subprocess.run(cmd_concat, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        
+
         # 6. Generate Master Ambient Track matching total duration
         ambient_wav = temp_dir / "master_ambient.wav"
         generate_ambient_track(total_duration + 1.0, ambient_wav)
-        
+
         # 7. Final Audio Mix (Ducking narration over ambient music) + FastStart MP4
         cmd_final = [
             "ffmpeg", "-y",
@@ -702,23 +1038,27 @@ def render_shorts_video(slug, output_file=None):
             str(output_file)
         ]
         subprocess.run(cmd_final, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        
+
         # Copy to dist for instant web serving
         if DIST_DIR.exists():
             (DIST_DIR / "videos").mkdir(parents=True, exist_ok=True)
             shutil.copy2(output_file, DIST_DIR / "videos" / output_file.name)
-            
+
         # 8. Create YouTube SEO Metadata Package
         clean_title = fm.get("title", slug)
+        yt_title = str(custom_youtube_title or "").strip() or format_youtube_shorts_title(clean_title)
+        yt_desc = str(custom_youtube_description or "").strip() or (
+            f"{clean_title}\n\n"
+            f"{fm.get('summary', '')}\n\n"
+            f"📖 Araştırmanın tamamını okumak ve küratöryel arşivi incelemek için: https://rkiritoglu.github.io/Craft-Code/yazi/{slug}.html\n\n"
+            f"#Shorts #CraftAndCode #SanatTarihi #GeneratifSanat #Teknoloji #KreatifKodlama"
+        )
         seo_meta = {
             "slug": slug,
-            "youtube_title": f"{clean_title[:75]} | Craft&Code #Shorts",
-            "youtube_description": (
-                f"{clean_title}\n\n"
-                f"{fm.get('summary', '')}\n\n"
-                f"📖 Araştırmanın tamamını okumak ve küratöryel arşivi incelemek için: https://rkiritoglu.github.io/Craft-Code/yazi/{slug}.html\n\n"
-                f"#Shorts #CraftAndCode #SanatTarihi #GeneratifSanat #Teknoloji #KreatifKodlama"
-            ),
+            "category": category,
+            "storyboard": storyboard,
+            "youtube_title": yt_title,
+            "youtube_description": yt_desc,
             "hashtags": [
                 "#Shorts", "#CraftAndCode", "#GeneratifSanat",
                 "#SanatTarihi", "#Teknoloji", "#GelenekselZanaat"
@@ -729,15 +1069,15 @@ def render_shorts_video(slug, output_file=None):
             "thumb_url": f"/videos/{slug}-shorts-thumb.jpg",
             "file_size_kb": round(output_file.stat().st_size / 1024, 1)
         }
-        
+
         meta_json_path = VIDEOS_DIR / f"{slug}-shorts-meta.json"
         meta_json_path.write_text(json.dumps(seo_meta, indent=2, ensure_ascii=False), encoding="utf-8")
         if DIST_DIR.exists():
             shutil.copy2(meta_json_path, DIST_DIR / "videos" / meta_json_path.name)
-            
+
         print(f"✨ YouTube Shorts ready: {output_file} ({seo_meta['duration']}s, {seo_meta['file_size_kb']} KB)")
         return seo_meta
-        
+
     finally:
         shutil.rmtree(temp_dir, ignore_errors=True)
 

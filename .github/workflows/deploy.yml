@@ -37,7 +37,7 @@ jobs:
         env:
           BASE_PATH: "/Craft-Code"
         run: |
-          python3 build.py
+          python3 build.py --no-drafts
 
       - name: Setup Pages
         uses: actions/configure-pages@v4

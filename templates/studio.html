@@ -186,6 +186,26 @@
     .topic-card button.btn-approve:hover {
       background: var(--accent-hover);
     }
+    .topics-empty-state {
+      grid-column: 1 / -1;
+      background: var(--bg-surface-elevated);
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+    .topics-empty-state h3 {
+      margin: 0 0 0.5rem;
+      color: var(--text-primary);
+      font-size: 1.15rem;
+    }
+    .topics-empty-state p {
+      margin: 0 auto;
+      max-width: 620px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
     .articles-table-wrap {
       background: var(--bg-surface-elevated);
       border: 1px solid var(--border-subtle);
@@ -304,6 +324,226 @@
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
+    /* Interactive Shorts Storyboard Studio */
+    .shorts-studio-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 840px) {
+      .shorts-studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .shorts-phone-toggle {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 0.6rem;
+    }
+    .shorts-phone-toggle .editor-btn {
+      flex: 1;
+      justify-content: center;
+      font-size: 0.76rem;
+      padding: 0.38rem 0.5rem;
+    }
+    .shorts-phone-toggle .editor-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .shorts-live-preview {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0e0d0c;
+      text-align: left;
+      font-family: var(--font-sans);
+    }
+    .shorts-live-preview img.slp-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .shorts-live-preview .slp-grad-top {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 38%;
+      background: linear-gradient(180deg, rgba(12,11,10,0.92) 0%, rgba(12,11,10,0) 100%);
+      pointer-events: none;
+    }
+    .shorts-live-preview .slp-grad-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 46%;
+      background: linear-gradient(0deg, rgba(12,11,10,0.96) 0%, rgba(12,11,10,0) 100%);
+      pointer-events: none;
+    }
+    .shorts-live-preview .slp-top {
+      position: relative;
+      z-index: 2;
+      padding: 18px 14px 0;
+      text-align: center;
+    }
+    .shorts-live-preview .slp-badge {
+      display: inline-block;
+      background: rgba(20, 19, 18, 0.86);
+      border: 1px solid rgba(245, 158, 11, 0.72);
+      color: #f59e0b;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      max-width: 94%;
+      white-space: normal;
+      line-height: 1.25;
+    }
+    .shorts-live-preview .slp-headline {
+      color: #f8fafc;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.25;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.75);
+      padding: 0 6px;
+    }
+    .shorts-live-preview .slp-bottom {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      z-index: 2;
+    }
+    .shorts-live-preview .slp-card {
+      background: rgba(18, 17, 16, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-left: 4px solid #f59e0b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #f8fafc;
+      font-size: 11px;
+      line-height: 1.45;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .shorts-live-preview .slp-footer {
+      text-align: center;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+    .shorts-live-preview .slp-footer.cta {
+      color: #06b6d4;
+    }
+    .shorts-live-preview .slp-progress-track {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .shorts-live-preview .slp-progress-fill {
+      height: 100%;
+      background: #f59e0b;
+      transition: width 0.2s ease;
+    }
+    .shorts-scene-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      justify-content: center;
+      margin-top: 0.65rem;
+    }
+    .shorts-scene-pill {
+      background: rgba(255,255,255,0.08);
+      color: #cbd5e1;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 12px;
+      padding: 0.22rem 0.55rem;
+      font-size: 0.72rem;
+      cursor: pointer;
+      font-family: var(--font-mono);
+    }
+    .shorts-scene-pill.active {
+      background: #f59e0b;
+      color: #111827;
+      border-color: #f59e0b;
+      font-weight: 700;
+    }
+    .shorts-scenes-list {
+      max-height: 430px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding-right: 0.25rem;
+    }
+    .shorts-scene-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.75rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .shorts-scene-card.active {
+      border-color: #7c3aed;
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.16);
+    }
+    .shorts-scene-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.55rem;
+      gap: 0.5rem;
+    }
+    .shorts-scene-card-body {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 0.75rem;
+      align-items: start;
+    }
+    @media (max-width: 560px) {
+      .shorts-scene-card-body {
+        grid-template-columns: 1fr;
+      }
+    }
+    .shorts-scene-thumb {
+      width: 88px;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      display: block;
+      background: #141312;
+      cursor: pointer;
+    }
+    .shorts-scene-fields label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.2rem;
+      display: block;
+    }
+    .shorts-scene-fields input[type="text"],
+    .shorts-scene-fields textarea {
+      width: 100%;
+      padding: 0.42rem 0.55rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      margin-bottom: 0.45rem;
+      box-sizing: border-box;
+    }
   </style>
 </head>
 <body>
@@ -317,8 +557,14 @@
         <span class="tagline">Editoryal Yönetim Stüdyosu</span>
       </div>
 
-      <nav class="main-nav">
+      <nav class="main-nav" style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
         <a href="{{BASE_PATH}}/" class="action-btn" style="padding:0.4rem 0.8rem;">← Siteye Dön / View Site</a>
+        <a href="https://rkiritoglu.github.io/Craft-Code/" target="_blank" rel="noopener" class="action-btn" style="padding:0.4rem 0.8rem;" title="GitHub Pages canlı sitesini aç">🌐 Canlı Site</a>
+        <button type="button" id="btn-sync-github" class="action-btn publish" onclick="openGithubSyncModal()" style="display:none; background:#0f172a; border-color:#334155; color:#f8fafc; padding:0.42rem 0.85rem; font-weight:600;">
+          <span>☁️</span>
+          <span id="sync-github-label">GitHub'a Gönder</span>
+          <span id="sync-github-badge" style="background:#f59e0b; color:#111827; border-radius:10px; padding:0.05rem 0.45rem; font-size:0.72rem; font-family:var(--font-mono); font-weight:700; display:none;">0</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -350,6 +596,7 @@
     </div>
     <div class="memory-note">
       🧠 Editoryal Hafıza Aktif: Yayınlanan ve yazılan konular taranmakta, aynı zanaat disiplinleri elenerek daima yeni ve keşfedilmemiş alanlar önerilmektedir.
+      <span id="proposal-pool-count">({{AVAILABLE_TOPICS_COUNT}} keşfedilmemiş konu havuzda)</span>
     </div>
 
     <div class="topics-grid" id="topics-grid-container">
@@ -405,16 +652,106 @@
       setTimeout(function() { toast.style.display = 'none'; }, 3500);
     }
 
-    function dismissTopic(cardId) {
-      if (confirm('Bu konu önerisini listeden kaldırmak istiyor musunuz?')) {
-        var card = document.getElementById(cardId);
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderProposalCards(proposals) {
+      var container = document.getElementById('topics-grid-container');
+      if (!container) return;
+
+      if (!Array.isArray(proposals) || proposals.length === 0) {
+        container.innerHTML =
+          '<div class="topics-empty-state">' +
+          '  <h3>📚 Tüm Katalog Konuları Tamamlandı</h3>' +
+          '  <p>Editoryal katalogdaki tüm zanaat disiplinleri taslağa alındı veya yayınlandı. Yukarıdaki <strong>Yeni Konu Önerileri Keşfet (AI)</strong> düğmesiyle kaldırılan önerileri yeniden açabilir ya da yeni araştırma başlıkları ekleyebilirsiniz.</p>' +
+          '</div>';
+        return;
+      }
+
+      container.innerHTML = proposals.map(function(item) {
+        var idEsc = escapeHtml(item.id);
+        var catEsc = escapeHtml(item.category);
+        var titleEsc = escapeHtml(item.title);
+        var thesisEsc = escapeHtml(item.thesis);
+        var casesEsc = escapeHtml(item.cases);
+
+        return (
+          '<div class="topic-card" id="card-' + idEsc + '">' +
+          '  <div>' +
+          '    <div class="card-top-bar">' +
+          '      <span class="category-pill">' + catEsc + '</span>' +
+          '      <button class="btn-dismiss-topic" data-topic-id="' + idEsc + '" onclick="dismissTopic(this.dataset.topicId)" title="Bu öneriyi kaldır">✕</button>' +
+          '    </div>' +
+          '    <h3>' + titleEsc + '</h3>' +
+          '    <p class="thesis">' + thesisEsc + '</p>' +
+          '    <div class="detail-box">' +
+          '      <strong>Vakalar:</strong> ' + casesEsc +
+          '    </div>' +
+          '  </div>' +
+          '  <button class="btn-approve" data-topic-id="' + idEsc + '" data-topic-title="' + titleEsc + '" onclick="approveTopic(this.dataset.topicId, this.dataset.topicTitle)">' +
+          '    <span>🚀</span> Bu Konuyu Onayla &amp; Üret' +
+          '  </button>' +
+          '</div>'
+        );
+      }).join('\n');
+    }
+
+    function dismissTopic(topicId) {
+      if (!topicId) return;
+      var normalizedId = String(topicId).replace(/^card-/, '');
+      if (!confirm('Bu konu önerisini listeden kaldırmak istiyor musunuz?')) return;
+
+      var card = document.getElementById('card-' + normalizedId) || document.getElementById(topicId);
+
+      function removeCardElement() {
         if (card) {
           card.style.opacity = '0';
           card.style.transform = 'scale(0.9)';
-          setTimeout(function() { card.remove(); }, 300);
-          showToast('Konu önerisi kaldırıldı.');
+          setTimeout(function() {
+            card.remove();
+            var container = document.getElementById('topics-grid-container');
+            if (container && container.querySelectorAll('.topic-card').length === 0) {
+              container.innerHTML =
+                '<div class="topics-empty-state">' +
+                '  <h3>💡 Gösterilecek Aktif Öneri Kalmadı</h3>' +
+                '  <p>Masanızdaki önerileri temizlediniz. Yeni konu önerileri getirmek için <strong>Yeni Konu Önerileri Keşfet (AI)</strong> düğmesine tıklayın.</p>' +
+                '</div>';
+            }
+          }, 300);
         }
+        showToast('Konu önerisi kaldırıldı.');
       }
+
+      if (!isLocalhost) {
+        removeCardElement();
+        return;
+      }
+
+      fetch('/api/studio/dismiss-proposal', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ topic_id: normalizedId })
+      })
+      .then(function(res) {
+        if (!res.ok) throw new Error('Sunucu hatası: ' + res.status);
+        return res.json();
+      })
+      .then(function(data) {
+        if (data.ok) {
+          removeCardElement();
+        } else {
+          alert('Hata: ' + (data.error || 'Öneri kaldırılamadı'));
+        }
+      })
+      .catch(function(err) {
+        alert('İşlem başarısız: ' + err.message);
+      });
     }
 
     function refreshTopics() {
@@ -437,10 +774,26 @@
         btn.innerHTML = '<span>🔄</span><span>Yeni Konu Önerileri Keşfet (AI)</span>';
         btn.disabled = false;
         if (data.ok) {
-          showToast('✨ 3 Yeni ve keşfedilmemiş konu önerisi masanıza getirildi!');
-          setTimeout(function() { window.location.reload(); }, 600);
+          if (Array.isArray(data.proposals)) {
+            renderProposalCards(data.proposals);
+            var poolCountEl = document.getElementById('proposal-pool-count');
+            if (poolCountEl && typeof data.total_available === 'number') {
+              poolCountEl.innerText = '(' + data.total_available + ' keşfedilmemiş konu havuzda)';
+            }
+            var toastText = data.message;
+            if (!toastText) {
+              var c = typeof data.count === 'number' ? data.count : data.proposals.length;
+              toastText = c > 0
+                ? ('✨ ' + c + ' yeni ve keşfedilmemiş konu önerisi masanıza getirildi!')
+                : 'ℹ️ Katalogda keşfedilmemiş yeni konu kalmadı.';
+            }
+            showToast(toastText);
+          } else {
+            showToast('✨ Konu önerileri güncellendi!');
+            setTimeout(function() { window.location.reload(); }, 600);
+          }
         } else {
-          alert('Hata: ' + data.error);
+          alert('Hata: ' + (data.error || 'Bilinmeyen hata'));
         }
       })
       .catch(function(err) {
@@ -591,11 +944,33 @@
       }
     }
 
-    // --- YouTube Shorts Studio Logic ---
-    var currentShortsSlug = '';
+    // --- YouTube Shorts Interactive Storyboard & Video Studio Logic ---
+    var shortsStudioState = {
+      slug: '',
+      title: '',
+      category: 'Sanat & Teknoloji',
+      scenes: [],
+      articleImages: [],
+      meta: null,
+      activeSceneIdx: 0,
+      phoneMode: 'preview', // 'preview' | 'video'
+      studioTab: 'scenes',  // 'scenes' | 'seo'
+      pickerSceneIdx: 0,
+      galleryCache: []
+    };
+
+    function resolveStudioImgUrl(url) {
+      var u = String(url || '').trim();
+      if (!u) return '{{BASE_PATH}}/images/weaving-and-code-cover.jpg';
+      if (u.indexOf('http://') === 0 || u.indexOf('https://') === 0 || u.indexOf('data:') === 0) return u;
+      if (u.indexOf('/') !== 0) u = '/images/' + u;
+      return '{{BASE_PATH}}' + u;
+    }
 
     function openShortsModal(slug) {
-      currentShortsSlug = slug;
+      shortsStudioState.slug = slug;
+      shortsStudioState.activeSceneIdx = 0;
+
       var modal = document.getElementById('shorts-modal');
       modal.classList.add('open');
       modal.style.display = 'flex';
@@ -603,26 +978,641 @@
       var loading = document.getElementById('shorts-loading');
       var content = document.getElementById('shorts-content');
       loading.style.display = 'block';
+      document.getElementById('shorts-loading-title').innerText = 'Shorts Kurgusu Yükleniyor...';
+      document.getElementById('shorts-loading-desc').innerText = 'Sahne görselleri, başlıklar ve seslendirme metinleri hazırlanıyor...';
       content.style.display = 'none';
 
-      // Check if video already exists
-      fetch('{{BASE_PATH}}/videos/' + slug + '-shorts-meta.json')
-      .then(function(res) {
-        if (!res.ok) throw new Error('Video henüz üretilmedi');
-        return res.json();
-      })
-      .then(function(meta) {
-        displayShortsData(meta);
-      })
-      .catch(function() {
-        if (isLocalhost) {
-          generateShorts(slug);
-        } else {
+      if (!isLocalhost) {
+        fetch('{{BASE_PATH}}/videos/' + slug + '-shorts-meta.json')
+        .then(function(res) {
+          if (!res.ok) throw new Error('Video henüz üretilmedi');
+          return res.json();
+        })
+        .then(function(meta) {
+          shortsStudioState.meta = meta;
+          shortsStudioState.category = meta.category || 'Sanat & Teknoloji';
+          shortsStudioState.scenes = Array.isArray(meta.storyboard) ? meta.storyboard : [];
+          renderShortsStudio(true);
+          switchShortsPhoneMode('video');
+          switchShortsStudioTab('seo');
+        })
+        .catch(function() {
           loading.style.display = 'none';
           content.style.display = 'grid';
-          alert('ℹ️ Bu yazı için henüz Shorts videosu üretilmemiş. Video üretimi yerel stüdyo (http://localhost:8008/studio.html) üzerinden tek tıkla yapılır.');
+          alert('ℹ️ Bu yazı için henüz Shorts videosu üretilmemiş. Video üretimi yerel stüdyo (http://localhost:8008/studio.html) üzerinden yapılır.');
           closeShortsModal();
+        });
+        return;
+      }
+
+      fetch('/api/studio/shorts-storyboard?slug=' + encodeURIComponent(slug))
+      .then(function(res) {
+        if (!res.ok) throw new Error('Sunucu hatası: ' + res.status);
+        return res.json();
+      })
+      .then(function(data) {
+        if (!data.ok) throw new Error(data.error || 'Kurgu yüklenemedi');
+        shortsStudioState.title = data.title || slug;
+        shortsStudioState.category = data.category || 'Sanat & Teknoloji';
+        shortsStudioState.scenes = Array.isArray(data.scenes) ? data.scenes : [];
+        shortsStudioState.articleImages = Array.isArray(data.article_images) ? data.article_images : [];
+        shortsStudioState.meta = data.meta || null;
+
+        document.getElementById('shorts-title-input').value =
+          (data.meta && data.meta.youtube_title) || data.default_youtube_title || (slug + ' | Craft&Code #Shorts');
+        document.getElementById('shorts-desc-input').value =
+          (data.meta && data.meta.youtube_description) || data.default_youtube_description || '';
+
+        renderShortsStudio(false);
+        switchShortsPhoneMode('preview');
+        switchShortsStudioTab('scenes');
+      })
+      .catch(function(err) {
+        loading.style.display = 'none';
+        content.style.display = 'grid';
+        alert('Shorts stüdyosu açılamadı: ' + err.message);
+      });
+    }
+
+    function renderShortsStudio(readOnlyRemote) {
+      document.getElementById('shorts-loading').style.display = 'none';
+      document.getElementById('shorts-content').style.display = 'grid';
+
+      var catInput = document.getElementById('shorts-category-input');
+      if (catInput) {
+        catInput.value = shortsStudioState.category;
+        catInput.disabled = !!readOnlyRemote;
+      }
+
+      var titleInput = document.getElementById('shorts-title-input');
+      var descInput = document.getElementById('shorts-desc-input');
+      if (titleInput) titleInput.readOnly = !!readOnlyRemote;
+      if (descInput) descInput.readOnly = !!readOnlyRemote;
+
+      renderShortsScenesList(readOnlyRemote);
+      renderLiveShortsPreview();
+
+      if (shortsStudioState.meta) {
+        displayShortsData(shortsStudioState.meta);
+      } else {
+        var btnVideo = document.getElementById('btn-phone-video');
+        if (btnVideo) btnVideo.disabled = true;
+        var dlBtn = document.getElementById('shorts-download-btn');
+        if (dlBtn) {
+          dlBtn.style.opacity = '0.45';
+          dlBtn.style.pointerEvents = 'none';
         }
+        renderShortsHashtags(['#Shorts', '#CraftAndCode', '#GeneratifSanat', '#SanatTarihi', '#Teknoloji', '#GelenekselZanaat']);
+      }
+    }
+
+    function switchShortsPhoneMode(mode) {
+      if (mode === 'video' && !shortsStudioState.meta) return;
+      shortsStudioState.phoneMode = mode;
+
+      var previewWrap = document.getElementById('shorts-preview-wrap');
+      var videoWrap = document.getElementById('shorts-video-wrap');
+      var btnPreview = document.getElementById('btn-phone-preview');
+      var btnVideo = document.getElementById('btn-phone-video');
+
+      if (previewWrap) previewWrap.style.display = (mode === 'preview') ? 'block' : 'none';
+      if (videoWrap) videoWrap.style.display = (mode === 'video') ? 'block' : 'none';
+      if (btnPreview) btnPreview.classList.toggle('active', mode === 'preview');
+      if (btnVideo) btnVideo.classList.toggle('active', mode === 'video');
+
+      if (mode !== 'video') {
+        var video = document.getElementById('shorts-video-player');
+        if (video) video.pause();
+      }
+    }
+
+    function switchShortsStudioTab(tab) {
+      shortsStudioState.studioTab = tab;
+      var scenesTab = document.getElementById('shorts-tab-scenes-content');
+      var seoTab = document.getElementById('shorts-tab-seo-content');
+      var btnScenes = document.getElementById('shorts-tab-btn-scenes');
+      var btnSeo = document.getElementById('shorts-tab-btn-seo');
+
+      if (scenesTab) scenesTab.style.display = (tab === 'scenes') ? 'block' : 'none';
+      if (seoTab) seoTab.style.display = (tab === 'seo') ? 'block' : 'none';
+      if (btnScenes) btnScenes.classList.toggle('active', tab === 'scenes');
+      if (btnSeo) btnSeo.classList.toggle('active', tab === 'seo');
+    }
+
+    function updateShortsCategory(val) {
+      shortsStudioState.category = val;
+      renderLiveShortsPreview();
+    }
+
+    function selectActiveShortsScene(idx) {
+      if (idx < 0 || idx >= shortsStudioState.scenes.length) return;
+      shortsStudioState.activeSceneIdx = idx;
+      document.querySelectorAll('#shorts-scenes-list .shorts-scene-card').forEach(function(card, cIdx) {
+        card.classList.toggle('active', cIdx === idx);
+      });
+      renderLiveShortsPreview();
+      if (shortsStudioState.phoneMode !== 'preview') {
+        switchShortsPhoneMode('preview');
+      }
+    }
+
+    function renderLiveShortsPreview() {
+      var scenes = shortsStudioState.scenes || [];
+      var pillsEl = document.getElementById('shorts-scene-pills');
+      if (pillsEl) {
+        pillsEl.innerHTML = '';
+        scenes.forEach(function(_, idx) {
+          var pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = 'shorts-scene-pill' + (idx === shortsStudioState.activeSceneIdx ? ' active' : '');
+          pill.innerText = 'Sahne ' + (idx + 1);
+          pill.onclick = function() { selectActiveShortsScene(idx); };
+          pillsEl.appendChild(pill);
+        });
+      }
+
+      if (scenes.length === 0) return;
+      if (shortsStudioState.activeSceneIdx >= scenes.length) {
+        shortsStudioState.activeSceneIdx = scenes.length - 1;
+      }
+
+      var sc = scenes[shortsStudioState.activeSceneIdx];
+      var imgEl = document.getElementById('slp-bg-img');
+      var badgeEl = document.getElementById('slp-badge-text');
+      var headEl = document.getElementById('slp-headline-text');
+      var capEl = document.getElementById('slp-caption-text');
+      var footEl = document.getElementById('slp-footer-text');
+      var progEl = document.getElementById('slp-progress-fill');
+
+      if (imgEl) imgEl.src = resolveStudioImgUrl(sc.image_url || sc.image);
+      if (badgeEl) badgeEl.innerText = '✦ CRAFT & CODE  •  ' + String(shortsStudioState.category || 'SANAT & TEKNOLOJİ').toUpperCase();
+      if (headEl) {
+        var hText = sc.headline || '';
+        headEl.innerText = hText;
+        headEl.style.fontSize = hText.length > 72 ? '12.5px' : (hText.length > 48 ? '14px' : '16px');
+      }
+      if (capEl) {
+        var cText = sc.caption || '';
+        capEl.innerText = cText;
+        capEl.style.fontSize = cText.length > 145 ? '10px' : '11px';
+      }
+      if (footEl) {
+        if (sc.cta) {
+          footEl.innerText = '👉 Araştırmanın Tamamı: rkiritoglu.github.io/Craft-Code';
+          footEl.classList.add('cta');
+        } else {
+          footEl.innerText = 'CRAFT & CODE  |  BİLİM • ZANAAT • ALGORİTMA';
+          footEl.classList.remove('cta');
+        }
+      }
+      if (progEl) {
+        var pct = Math.round(((shortsStudioState.activeSceneIdx + 1) / scenes.length) * 100);
+        progEl.style.width = pct + '%';
+      }
+    }
+
+    function renderShortsScenesList(readOnlyRemote) {
+      var listEl = document.getElementById('shorts-scenes-list');
+      if (!listEl) return;
+      listEl.innerHTML = '';
+
+      var scenes = shortsStudioState.scenes || [];
+      scenes.forEach(function(sc, idx) {
+        var card = document.createElement('div');
+        card.className = 'shorts-scene-card' + (idx === shortsStudioState.activeSceneIdx ? ' active' : '');
+        card.onclick = function() {
+          if (shortsStudioState.activeSceneIdx !== idx) {
+            selectActiveShortsScene(idx);
+          }
+        };
+
+        var head = document.createElement('div');
+        head.className = 'shorts-scene-card-head';
+
+        var titleSpan = document.createElement('strong');
+        titleSpan.style.fontSize = '0.84rem';
+        titleSpan.style.fontFamily = 'var(--font-mono)';
+        titleSpan.innerText = 'Sahne #' + (idx + 1) + (sc.cta ? ' • CTA' : '');
+        head.appendChild(titleSpan);
+
+        if (!readOnlyRemote) {
+          var controls = document.createElement('div');
+          controls.style.display = 'flex';
+          controls.style.gap = '0.3rem';
+
+          var btnUp = document.createElement('button');
+          btnUp.type = 'button';
+          btnUp.className = 'action-btn';
+          btnUp.innerText = '⬆️';
+          btnUp.disabled = (idx === 0);
+          btnUp.onclick = function(e) { e.stopPropagation(); moveShortsScene(idx, -1); };
+
+          var btnDown = document.createElement('button');
+          btnDown.type = 'button';
+          btnDown.className = 'action-btn';
+          btnDown.innerText = '⬇️';
+          btnDown.disabled = (idx === scenes.length - 1);
+          btnDown.onclick = function(e) { e.stopPropagation(); moveShortsScene(idx, 1); };
+
+          var btnDel = document.createElement('button');
+          btnDel.type = 'button';
+          btnDel.className = 'action-btn delete';
+          btnDel.innerText = '🗑️';
+          btnDel.disabled = (scenes.length <= 1);
+          btnDel.onclick = function(e) { e.stopPropagation(); deleteShortsScene(idx); };
+
+          controls.appendChild(btnUp);
+          controls.appendChild(btnDown);
+          controls.appendChild(btnDel);
+          head.appendChild(controls);
+        }
+        card.appendChild(head);
+
+        var body = document.createElement('div');
+        body.className = 'shorts-scene-card-body';
+
+        // Left: Scene vertical thumbnail + image picker button
+        var mediaCol = document.createElement('div');
+        mediaCol.style.textAlign = 'center';
+
+        var thumb = document.createElement('img');
+        thumb.className = 'shorts-scene-thumb';
+        thumb.src = resolveStudioImgUrl(sc.image_url || sc.image);
+        thumb.alt = sc.headline || ('Sahne ' + (idx + 1));
+        if (!readOnlyRemote) {
+          thumb.onclick = function(e) {
+            e.stopPropagation();
+            selectActiveShortsScene(idx);
+            openShortsImagePicker(idx);
+          };
+        }
+        mediaCol.appendChild(thumb);
+
+        if (!readOnlyRemote) {
+          var pickBtn = document.createElement('button');
+          pickBtn.type = 'button';
+          pickBtn.className = 'action-btn';
+          pickBtn.style.width = '100%';
+          pickBtn.style.marginTop = '0.4rem';
+          pickBtn.style.justifyContent = 'center';
+          pickBtn.style.fontSize = '0.72rem';
+          pickBtn.style.padding = '0.32rem 0.35rem';
+          pickBtn.innerText = '🖼️ Görsel Değiştir';
+          pickBtn.onclick = function(e) {
+            e.stopPropagation();
+            selectActiveShortsScene(idx);
+            openShortsImagePicker(idx);
+          };
+          mediaCol.appendChild(pickBtn);
+        }
+        body.appendChild(mediaCol);
+
+        // Right: Headline, Caption, Voiceover, CTA
+        var fieldsCol = document.createElement('div');
+        fieldsCol.className = 'shorts-scene-fields';
+
+        var lblHead = document.createElement('label');
+        lblHead.innerText = 'Üst Başlık (Headline)';
+        var inpHead = document.createElement('input');
+        inpHead.type = 'text';
+        inpHead.value = sc.headline || '';
+        inpHead.readOnly = !!readOnlyRemote;
+        inpHead.onfocus = function() { selectActiveShortsScene(idx); };
+        inpHead.oninput = function() {
+          shortsStudioState.scenes[idx].headline = inpHead.value;
+          renderLiveShortsPreview();
+        };
+        fieldsCol.appendChild(lblHead);
+        fieldsCol.appendChild(inpHead);
+
+        var lblCap = document.createElement('label');
+        lblCap.innerText = 'Ekran Kartı Metni (Görsel Üzerindeki Yazı)';
+        var inpCap = document.createElement('textarea');
+        inpCap.rows = 2;
+        inpCap.value = sc.caption || '';
+        inpCap.readOnly = !!readOnlyRemote;
+        inpCap.onfocus = function() { selectActiveShortsScene(idx); };
+        inpCap.oninput = function() {
+          shortsStudioState.scenes[idx].caption = inpCap.value;
+          renderLiveShortsPreview();
+        };
+        fieldsCol.appendChild(lblCap);
+        fieldsCol.appendChild(inpCap);
+
+        var voiceHeader = document.createElement('div');
+        voiceHeader.style.display = 'flex';
+        voiceHeader.style.justifyContent = 'space-between';
+        voiceHeader.style.alignItems = 'center';
+        var lblVoice = document.createElement('label');
+        lblVoice.innerText = 'Seslendirme Metni (Dış Ses)';
+        voiceHeader.appendChild(lblVoice);
+
+        var inpVoice = document.createElement('textarea');
+        inpVoice.rows = 2;
+        inpVoice.value = sc.voice || '';
+        inpVoice.readOnly = !!readOnlyRemote;
+        inpVoice.onfocus = function() { selectActiveShortsScene(idx); };
+        inpVoice.oninput = function() {
+          shortsStudioState.scenes[idx].voice = inpVoice.value;
+        };
+
+        if (!readOnlyRemote) {
+          var copyCapBtn = document.createElement('button');
+          copyCapBtn.type = 'button';
+          copyCapBtn.className = 'action-btn';
+          copyCapBtn.style.fontSize = '0.68rem';
+          copyCapBtn.style.padding = '0.15rem 0.45rem';
+          copyCapBtn.innerText = '📋 Ekran metnini kopyala';
+          copyCapBtn.onclick = function(e) {
+            e.stopPropagation();
+            inpVoice.value = inpCap.value;
+            shortsStudioState.scenes[idx].voice = inpCap.value;
+            showToast('Seslendirme metni ekran metniyle eşitlendi.');
+          };
+          voiceHeader.appendChild(copyCapBtn);
+        }
+        fieldsCol.appendChild(voiceHeader);
+        fieldsCol.appendChild(inpVoice);
+
+        if (!readOnlyRemote) {
+          var ctaLabel = document.createElement('label');
+          ctaLabel.style.display = 'inline-flex';
+          ctaLabel.style.alignItems = 'center';
+          ctaLabel.style.gap = '0.4rem';
+          ctaLabel.style.cursor = 'pointer';
+          ctaLabel.style.marginTop = '0.15rem';
+          var ctaCheck = document.createElement('input');
+          ctaCheck.type = 'checkbox';
+          ctaCheck.checked = !!sc.cta;
+          ctaCheck.onchange = function() {
+            shortsStudioState.scenes[idx].cta = ctaCheck.checked;
+            renderLiveShortsPreview();
+          };
+          var ctaTxt = document.createElement('span');
+          ctaTxt.innerText = 'Son sahne / Bağlantı CTA modu';
+          ctaLabel.appendChild(ctaCheck);
+          ctaLabel.appendChild(ctaTxt);
+          fieldsCol.appendChild(ctaLabel);
+        }
+
+        body.appendChild(fieldsCol);
+        card.appendChild(body);
+        listEl.appendChild(card);
+      });
+    }
+
+    function moveShortsScene(idx, dir) {
+      var target = idx + dir;
+      if (target < 0 || target >= shortsStudioState.scenes.length) return;
+      var tmp = shortsStudioState.scenes[idx];
+      shortsStudioState.scenes[idx] = shortsStudioState.scenes[target];
+      shortsStudioState.scenes[target] = tmp;
+      shortsStudioState.activeSceneIdx = target;
+      renderShortsScenesList(false);
+      renderLiveShortsPreview();
+    }
+
+    function deleteShortsScene(idx) {
+      if (shortsStudioState.scenes.length <= 1) return;
+      shortsStudioState.scenes.splice(idx, 1);
+      if (shortsStudioState.activeSceneIdx >= shortsStudioState.scenes.length) {
+        shortsStudioState.activeSceneIdx = shortsStudioState.scenes.length - 1;
+      }
+      renderShortsScenesList(false);
+      renderLiveShortsPreview();
+    }
+
+    function addShortsScene() {
+      if (shortsStudioState.scenes.length >= 10) {
+        alert('En fazla 10 sahne ekleyebilirsiniz.');
+        return;
+      }
+      var last = shortsStudioState.scenes[shortsStudioState.scenes.length - 1] || {};
+      shortsStudioState.scenes.push({
+        headline: 'Yeni Sahne Başlığı',
+        caption: 'Bu sahnede vurgulanacak kısa cümleyi yazın...',
+        voice: 'Bu sahnede seslendirilecek kısa metni yazın.',
+        image: last.image || 'weaving-and-code-cover.jpg',
+        image_url: last.image_url || '/images/weaving-and-code-cover.jpg',
+        cta: false
+      });
+      shortsStudioState.activeSceneIdx = shortsStudioState.scenes.length - 1;
+      renderShortsScenesList(false);
+      renderLiveShortsPreview();
+    }
+
+    function resetShortsStoryboard() {
+      if (!ensureLocalhost('Kurguyu sıfırlama')) return;
+      if (!confirm('Sahneleri bu yazının varsayılan kurgusuna sıfırlamak istiyor musunuz?')) return;
+      fetch('/api/studio/shorts-storyboard?slug=' + encodeURIComponent(shortsStudioState.slug) + '&reset=1')
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (!data.ok) throw new Error(data.error || 'Sıfırlanamadı');
+        shortsStudioState.category = data.category;
+        shortsStudioState.scenes = data.scenes || [];
+        shortsStudioState.activeSceneIdx = 0;
+        renderShortsStudio(false);
+        showToast('↺ Kurgu varsayılan sahnelere sıfırlandı.');
+      })
+      .catch(function(err) { alert('Hata: ' + err.message); });
+    }
+
+    function saveShortsStoryboardOnly() {
+      if (!ensureLocalhost('Kurguyu kaydetme')) return;
+      fetch('/api/studio/save-shorts-storyboard', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          slug: shortsStudioState.slug,
+          category: shortsStudioState.category,
+          scenes: shortsStudioState.scenes
+        })
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (!data.ok) throw new Error(data.error || 'Kaydedilemedi');
+        shortsStudioState.category = data.category;
+        shortsStudioState.scenes = data.scenes;
+        renderShortsScenesList(false);
+        renderLiveShortsPreview();
+        showToast('💾 Shorts sahne kurgusu kaydedildi!');
+      })
+      .catch(function(err) { alert('Kaydetme hatası: ' + err.message); });
+    }
+
+    // --- Shorts Scene Image Picker Modal (Article + Gallery / Computer Upload / AI) ---
+    function openShortsImagePicker(sceneIdx) {
+      shortsStudioState.pickerSceneIdx = sceneIdx;
+      var modal = document.getElementById('shorts-image-picker-modal');
+      modal.classList.add('open');
+      modal.style.display = 'flex';
+      document.getElementById('shorts-picker-title').innerText = '🖼️ Sahne #' + (sceneIdx + 1) + ' İçin Görsel Seç / Yükle / AI';
+
+      var sc = shortsStudioState.scenes[sceneIdx] || {};
+      var aiPromptEl = document.getElementById('shorts-ai-prompt');
+      if (aiPromptEl) {
+        aiPromptEl.value = [shortsStudioState.title, sc.headline, sc.caption].filter(Boolean).join(' — ');
+      }
+
+      switchShortsPickerTab('gallery');
+    }
+
+    function closeShortsImagePicker() {
+      var modal = document.getElementById('shorts-image-picker-modal');
+      modal.classList.remove('open');
+      modal.style.display = 'none';
+    }
+
+    function switchShortsPickerTab(tab) {
+      document.getElementById('shorts-pick-gallery-tab').style.display = (tab === 'gallery') ? 'block' : 'none';
+      document.getElementById('shorts-pick-upload-tab').style.display = (tab === 'upload') ? 'block' : 'none';
+      document.getElementById('shorts-pick-ai-tab').style.display = (tab === 'ai') ? 'block' : 'none';
+
+      document.getElementById('sp-tab-gallery').classList.toggle('active', tab === 'gallery');
+      document.getElementById('sp-tab-upload').classList.toggle('active', tab === 'upload');
+      document.getElementById('sp-tab-ai').classList.toggle('active', tab === 'ai');
+
+      if (tab === 'gallery') {
+        loadShortsPickerGalleries();
+      }
+    }
+
+    function createShortsPickerCard(imgObj) {
+      var card = document.createElement('div');
+      card.className = 'picker-gallery-card';
+      var activeSc = shortsStudioState.scenes[shortsStudioState.pickerSceneIdx] || {};
+      if (activeSc.image === imgObj.filename) {
+        card.classList.add('selected');
+      }
+      card.onclick = function() {
+        assignShortsSceneImage(imgObj.filename, imgObj.url);
+      };
+
+      var img = document.createElement('img');
+      img.src = resolveStudioImgUrl(imgObj.url);
+      img.alt = imgObj.name || imgObj.filename;
+
+      var lbl = document.createElement('div');
+      lbl.className = 'card-label';
+      lbl.innerText = imgObj.name || imgObj.filename;
+
+      card.appendChild(img);
+      card.appendChild(lbl);
+      return card;
+    }
+
+    function loadShortsPickerGalleries() {
+      var artGrid = document.getElementById('shorts-article-images-grid');
+      if (artGrid) {
+        artGrid.innerHTML = '';
+        (shortsStudioState.articleImages || []).forEach(function(imgObj) {
+          artGrid.appendChild(createShortsPickerCard(imgObj));
+        });
+      }
+
+      fetch('/api/images/list')
+      .then(function(res) { return res.json(); })
+      .then(function(images) {
+        var allGrid = document.getElementById('shorts-all-gallery-grid');
+        if (!allGrid) return;
+        allGrid.innerHTML = '';
+        (images || []).filter(function(img) { return img.is_raster !== false; }).forEach(function(imgObj) {
+          allGrid.appendChild(createShortsPickerCard(imgObj));
+        });
+      })
+      .catch(function(err) { console.error(err); });
+    }
+
+    function assignShortsSceneImage(filename, url) {
+      var idx = shortsStudioState.pickerSceneIdx;
+      if (idx < 0 || idx >= shortsStudioState.scenes.length) return;
+      var cleanFilename = String(filename || '').split('/').pop().split('?')[0];
+      shortsStudioState.scenes[idx].image = cleanFilename;
+      shortsStudioState.scenes[idx].image_url = url || ('/images/' + cleanFilename);
+      closeShortsImagePicker();
+      renderShortsScenesList(false);
+      renderLiveShortsPreview();
+      showToast('🖼️ Sahne #' + (idx + 1) + ' görseli güncellendi!');
+    }
+
+    function handleShortsUploadFiles(fileList) {
+      if (!fileList || fileList.length === 0) return;
+      var file = fileList[0];
+      if (/\.svg$/i.test(file.name)) {
+        alert('ℹ️ YouTube Shorts sahneleri için JPG, PNG veya WEBP formatında görsel seçiniz.');
+        return;
+      }
+
+      var statusEl = document.getElementById('shorts-upload-status');
+      statusEl.style.display = 'block';
+      statusEl.innerText = '⏳ Görsel yükleniyor...';
+
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        fetch('/api/images/upload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            filename: file.name,
+            data_url: ev.target.result,
+            slug: shortsStudioState.slug
+          })
+        })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          if (!data.ok || !data.image) throw new Error(data.error || 'Yükleme hatası');
+          if (data.image.is_raster === false) {
+            throw new Error('Shorts sahneleri için raster görsel (JPG/PNG/WEBP) kullanınız.');
+          }
+          statusEl.style.display = 'none';
+          assignShortsSceneImage(data.image.filename, data.image.url);
+        })
+        .catch(function(err) {
+          statusEl.innerText = '❌ Hata: ' + err.message;
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function generateShortsAiImages() {
+      var btn = document.getElementById('btn-shorts-ai-gen');
+      var statusEl = document.getElementById('shorts-ai-status');
+      var gridEl = document.getElementById('shorts-ai-results-grid');
+
+      var promptVal = (document.getElementById('shorts-ai-prompt').value || '').trim();
+      var countVal = parseInt(document.getElementById('shorts-ai-count').value || '2', 10);
+      var aspectVal = document.getElementById('shorts-ai-aspect').value || '9:16';
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳</span> <span>Üretiliyor...</span>';
+      statusEl.style.display = 'block';
+      statusEl.innerText = '🎨 Shorts sahnesi için görseller üretiliyor...';
+
+      fetch('/api/studio/generate-images', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          slug: shortsStudioState.slug,
+          prompt: promptVal,
+          count: countVal,
+          aspect: aspectVal
+        })
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        btn.disabled = false;
+        btn.innerHTML = '<span>✨</span> <span>AI Görselleri Üret</span>';
+        if (!data.ok || !Array.isArray(data.images)) throw new Error(data.error || 'Üretilemedi');
+        gridEl.innerHTML = '';
+        data.images.forEach(function(imgObj) {
+          gridEl.appendChild(createShortsPickerCard(imgObj));
+        });
+        statusEl.innerText = '✨ ' + data.images.length + ' görsel üretildi! Sahneye atamak için beğendiğinize tıklayın.';
+      })
+      .catch(function(err) {
+        btn.disabled = false;
+        btn.innerHTML = '<span>✨</span> <span>AI Görselleri Üret</span>';
+        statusEl.innerText = '❌ Hata: ' + err.message;
       });
     }
 
@@ -635,8 +1625,8 @@
     }
 
     function triggerRegenShorts() {
-      if (currentShortsSlug) {
-        generateShorts(currentShortsSlug);
+      if (shortsStudioState.slug) {
+        generateShorts(shortsStudioState.slug);
       }
     }
 
@@ -646,12 +1636,20 @@
       var loading = document.getElementById('shorts-loading');
       var content = document.getElementById('shorts-content');
       loading.style.display = 'block';
+      document.getElementById('shorts-loading-title').innerText = 'Shorts Videosu Derleniyor...';
+      document.getElementById('shorts-loading-desc').innerText = 'Seçtiğiniz sahne görselleri ve metin kurgusu birleştiriliyor, seslendirme sentezleniyor ve 1080x1920 MP4 oluşturuluyor (~20-25 sn).';
       content.style.display = 'none';
 
       fetch('/api/studio/generate-shorts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug: slug })
+        body: JSON.stringify({
+          slug: slug,
+          category: shortsStudioState.category,
+          storyboard: shortsStudioState.scenes,
+          youtube_title: (document.getElementById('shorts-title-input').value || '').trim(),
+          youtube_description: (document.getElementById('shorts-desc-input').value || '').trim()
+        })
       })
       .then(function(res) {
         if (!res.ok) throw new Error('Sunucu hatası: ' + res.status);
@@ -659,8 +1657,13 @@
       })
       .then(function(data) {
         if (data.ok && data.meta) {
-          displayShortsData(data.meta);
-          showToast('🎬 YouTube Shorts videosu başarıyla üretildi!');
+          shortsStudioState.meta = data.meta;
+          if (Array.isArray(data.meta.storyboard)) {
+            shortsStudioState.scenes = data.meta.storyboard;
+          }
+          renderShortsStudio(false);
+          switchShortsPhoneMode('video');
+          showToast('🎬 Seçtiğiniz kurguyla YouTube Shorts videosu üretildi!');
         } else {
           loading.style.display = 'none';
           content.style.display = 'grid';
@@ -674,26 +1677,11 @@
       });
     }
 
-    function displayShortsData(meta) {
-      document.getElementById('shorts-loading').style.display = 'none';
-      document.getElementById('shorts-content').style.display = 'grid';
-
-      var video = document.getElementById('shorts-video-player');
-      var vUrl = meta.video_url.startsWith('/') ? '{{BASE_PATH}}' + meta.video_url : meta.video_url;
-      video.src = vUrl + '?t=' + Date.now();
-      video.load();
-
-      document.getElementById('shorts-title-input').value = meta.youtube_title;
-      document.getElementById('shorts-desc-input').value = meta.youtube_description;
-      document.getElementById('shorts-meta-duration').innerText = meta.resolution + ' • ' + meta.duration + ' sn • ' + meta.file_size_kb + ' KB';
-
-      var dlBtn = document.getElementById('shorts-download-btn');
-      dlBtn.href = vUrl;
-      dlBtn.download = meta.slug + '-shorts.mp4';
-
+    function renderShortsHashtags(tags) {
       var tagsContainer = document.getElementById('shorts-tags-container');
+      if (!tagsContainer) return;
       tagsContainer.innerHTML = '';
-      (meta.hashtags || []).forEach(function(tag) {
+      (tags || []).forEach(function(tag) {
         var span = document.createElement('span');
         span.className = 'category-pill';
         span.innerText = tag;
@@ -707,6 +1695,31 @@
       });
     }
 
+    function displayShortsData(meta) {
+      document.getElementById('shorts-loading').style.display = 'none';
+      document.getElementById('shorts-content').style.display = 'grid';
+
+      var btnVideo = document.getElementById('btn-phone-video');
+      if (btnVideo) btnVideo.disabled = false;
+
+      var video = document.getElementById('shorts-video-player');
+      var vUrl = meta.video_url.startsWith('/') ? '{{BASE_PATH}}' + meta.video_url : meta.video_url;
+      video.src = vUrl + '?t=' + Date.now();
+      video.load();
+
+      document.getElementById('shorts-title-input').value = meta.youtube_title;
+      document.getElementById('shorts-desc-input').value = meta.youtube_description;
+      document.getElementById('shorts-meta-duration').innerText = meta.resolution + ' • ' + meta.duration + ' sn • ' + meta.file_size_kb + ' KB';
+
+      var dlBtn = document.getElementById('shorts-download-btn');
+      dlBtn.href = vUrl;
+      dlBtn.download = meta.slug + '-shorts.mp4';
+      dlBtn.style.opacity = '1';
+      dlBtn.style.pointerEvents = 'auto';
+
+      renderShortsHashtags(meta.hashtags || []);
+    }
+
     function copyShortsField(elementId, successMsg) {
       var elem = document.getElementById(elementId);
       if (!elem) return;
@@ -714,70 +1727,412 @@
       navigator.clipboard.writeText(elem.value);
       showToast(successMsg || 'Panoya kopyalandı!');
     }
+
+    function refreshGitStatus() {
+      if (!isLocalhost) return;
+      var syncBtn = document.getElementById('btn-sync-github');
+      var badgeEl = document.getElementById('sync-github-badge');
+      var labelEl = document.getElementById('sync-github-label');
+      if (syncBtn) syncBtn.style.display = 'inline-flex';
+
+      return fetch('/api/studio/git-status')
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (!data.ok) return data;
+        var pending = (data.changed_count || 0) + (data.unpushed_commits || 0);
+        if (badgeEl && labelEl && syncBtn) {
+          badgeEl.style.display = 'inline-block';
+          if (data.needs_sync) {
+            badgeEl.innerText = String(pending);
+            badgeEl.style.background = '#f59e0b';
+            badgeEl.style.color = '#111827';
+            labelEl.innerText = "GitHub'a Gönder";
+            syncBtn.title = pending + ' bekleyen değişiklik canlı siteye gönderilmeyi bekliyor';
+          } else {
+            badgeEl.innerText = '✓';
+            badgeEl.style.background = '#10b981';
+            badgeEl.style.color = '#052e16';
+            labelEl.innerText = 'GitHub Güncel';
+            syncBtn.title = 'Tüm değişiklikler GitHub ile eşit';
+          }
+        }
+        return data;
+      })
+      .catch(function(err) {
+        console.error('Git status check failed:', err);
+        return null;
+      });
+    }
+
+    function populateGithubSyncModal(data) {
+      var boxEl = document.getElementById('gh-sync-status-box');
+      var listEl = document.getElementById('gh-changed-files-list');
+      var confirmBtn = document.getElementById('btn-confirm-gh-sync');
+      if (!boxEl || !listEl || !confirmBtn) return;
+
+      if (!data || !data.ok) {
+        boxEl.innerHTML = '<span style="color:#b91c1c;">⚠️ Git durumu okunamadı.</span>';
+        listEl.innerHTML = '';
+        return;
+      }
+
+      var changed = data.changed_count || 0;
+      var unpushed = data.unpushed_commits || 0;
+      var statusLine = data.needs_sync
+        ? ('<strong>' + changed + '</strong> değişen dosya • <strong>' + unpushed + '</strong> gönderilmemiş commit • Dal: <code>' + escapeHtml(data.branch || 'main') + '</code>')
+        : ('✅ Yerel çalışma alanı GitHub (<code>' + escapeHtml(data.branch || 'main') + '</code>) ile tamamen güncel.');
+      var lastLine = data.last_commit
+        ? ('<div style="margin-top:0.35rem; font-size:0.76rem; color:var(--text-muted);">Son commit: <code>' + escapeHtml(data.last_commit) + '</code></div>')
+        : '';
+      boxEl.innerHTML = '<div>' + statusLine + '</div>' + lastLine;
+
+      var files = Array.isArray(data.changed_files) ? data.changed_files : [];
+      if (files.length > 0) {
+        listEl.style.display = 'block';
+        listEl.innerHTML = files.map(function(line) {
+          return '<div style="padding:0.15rem 0; border-bottom:1px solid var(--border-subtle);">' + escapeHtml(line) + '</div>';
+        }).join('') + (changed > files.length ? ('<div style="padding-top:0.3rem; color:var(--text-muted);">… ve ' + (changed - files.length) + ' dosya daha</div>') : '');
+      } else {
+        listEl.style.display = 'none';
+        listEl.innerHTML = '';
+      }
+
+      confirmBtn.disabled = false;
+      confirmBtn.innerHTML = data.needs_sync
+        ? '<span>🚀</span> <span>Şimdi GitHub\'a Gönder</span>'
+        : '<span>🔄</span> <span>Tekrar Kontrol Et &amp; Eşitle</span>';
+    }
+
+    function openGithubSyncModal() {
+      if (!ensureLocalhost("GitHub'a gönderme")) return;
+      var modal = document.getElementById('github-sync-modal');
+      var resEl = document.getElementById('gh-sync-result');
+      var msgInput = document.getElementById('gh-commit-msg-input');
+      if (resEl) {
+        resEl.style.display = 'none';
+        resEl.innerHTML = '';
+      }
+      if (msgInput && !msgInput.value.trim()) {
+        msgInput.value = 'İçerik ve görsel güncellemesi';
+      }
+      if (modal) {
+        modal.classList.add('open');
+        modal.style.display = 'flex';
+      }
+      document.getElementById('gh-sync-status-box').innerText = '⏳ Değişiklikler kontrol ediliyor...';
+      document.getElementById('gh-changed-files-list').style.display = 'none';
+
+      refreshGitStatus().then(function(data) {
+        populateGithubSyncModal(data);
+      });
+    }
+
+    function closeGithubSyncModal() {
+      var modal = document.getElementById('github-sync-modal');
+      if (modal) {
+        modal.classList.remove('open');
+        modal.style.display = 'none';
+      }
+    }
+
+    function runGithubSync() {
+      if (!ensureLocalhost("GitHub'a gönderme")) return;
+      var confirmBtn = document.getElementById('btn-confirm-gh-sync');
+      var msgInput = document.getElementById('gh-commit-msg-input');
+      var resEl = document.getElementById('gh-sync-result');
+      var commitMsg = msgInput ? msgInput.value.trim() : '';
+
+      confirmBtn.disabled = true;
+      confirmBtn.innerHTML = '<span>⏳</span> <span>Gönderiliyor...</span>';
+      if (resEl) {
+        resEl.style.display = 'none';
+        resEl.innerHTML = '';
+      }
+
+      fetch('/api/studio/sync-github', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: commitMsg })
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        confirmBtn.disabled = false;
+        if (!data.ok) {
+          throw new Error(data.error || 'Gönderim başarısız oldu');
+        }
+        populateGithubSyncModal(data);
+        refreshGitStatus();
+
+        if (resEl) {
+          var liveUrl = escapeHtml(data.live_url || 'https://rkiritoglu.github.io/Craft-Code/');
+          var actionsUrl = escapeHtml(data.actions_url || 'https://github.com/rkiritoglu/Craft-Code/actions');
+          var shaHtml = data.commit ? (' <code style="margin-left:0.35rem;">' + escapeHtml(data.commit) + '</code>') : '';
+          resEl.style.display = 'block';
+          resEl.innerHTML =
+            '<div style="background:#ecfdf5; border:1px solid #10b981; color:#065f46; border-radius:6px; padding:0.75rem 0.9rem; font-size:0.84rem; line-height:1.5;">' +
+            '  <div><strong>' + escapeHtml(data.message || 'Güncelleme tamamlandı.') + '</strong>' + shaHtml + '</div>' +
+            '  <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.55rem;">' +
+            '    <a href="' + liveUrl + '" target="_blank" rel="noopener" class="action-btn publish" style="text-decoration:none;">🌐 Canlı Siteyi Aç</a>' +
+            '    <a href="' + actionsUrl + '" target="_blank" rel="noopener" class="action-btn" style="text-decoration:none;">⚙️ GitHub Actions Durumu</a>' +
+            '  </div>' +
+            '</div>';
+        }
+        showToast(data.message || '☁️ GitHub senkronizasyonu tamamlandı!');
+      })
+      .catch(function(err) {
+        confirmBtn.disabled = false;
+        confirmBtn.innerHTML = '<span>🚀</span> <span>Tekrar Dene</span>';
+        if (resEl) {
+          resEl.style.display = 'block';
+          resEl.innerHTML =
+            '<div style="background:#fef2f2; border:1px solid #ef4444; color:#991b1b; border-radius:6px; padding:0.75rem 0.9rem; font-size:0.84rem;">' +
+            '  ❌ Hata: ' + escapeHtml(err.message) +
+            '</div>';
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (isLocalhost) {
+        refreshGitStatus();
+      }
+      var sDrop = document.getElementById('shorts-upload-dropzone');
+      if (sDrop) {
+        sDrop.addEventListener('dragover', function(e) {
+          e.preventDefault();
+          sDrop.classList.add('dragover');
+        });
+        sDrop.addEventListener('dragleave', function() {
+          sDrop.classList.remove('dragover');
+        });
+        sDrop.addEventListener('drop', function(e) {
+          e.preventDefault();
+          sDrop.classList.remove('dragover');
+          if (e.dataTransfer && e.dataTransfer.files) {
+            handleShortsUploadFiles(e.dataTransfer.files);
+          }
+        });
+      }
+    });
   </script>
 
-  <!-- YouTube Shorts Studio Modal -->
+  <!-- YouTube Shorts Interactive Studio Modal -->
   <div id="shorts-modal" class="modal-overlay" style="display:none; justify-content:center; align-items:center;">
-    <div class="modal-card" style="max-width: 840px; width:92%; max-height: 90vh; overflow-y: auto;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+    <div class="modal-card" style="max-width: 1080px; width:95%; max-height: 92vh; overflow-y: auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
         <h3 style="margin:0; display:flex; align-items:center; gap:0.5rem; font-size:1.3rem;">
-          <span>🎬</span> <span>YouTube Shorts Video Stüdyosu</span>
+          <span>🎬</span> <span>YouTube Shorts Kurgu &amp; Video Stüdyosu</span>
         </h3>
         <button onclick="closeShortsModal()" style="background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--text-muted);">✕</button>
       </div>
 
       <div id="shorts-loading" style="display:none; text-align:center; padding:3.5rem 1rem;">
         <div class="spinner" style="margin:0 auto 1.5rem; border-top-color:#7c3aed;"></div>
-        <h3 style="font-size:1.25rem; margin-bottom:0.5rem;">Shorts Videosu Derleniyor...</h3>
-        <p style="color:var(--text-secondary); font-size:0.88rem; max-width:480px; margin:0 auto;">
+        <h3 id="shorts-loading-title" style="font-size:1.25rem; margin-bottom:0.5rem;">Shorts Videosu Derleniyor...</h3>
+        <p id="shorts-loading-desc" style="color:var(--text-secondary); font-size:0.88rem; max-width:480px; margin:0 auto;">
           Yüksek çözünürlüklü difüzyon görseli dikey formata ölçekleniyor, seslendirme sentezleniyor, ambient müzik miksleniyor ve 1080x1920 MP4 oluşturuluyor (~20-25 sn).
         </p>
       </div>
 
-      <div id="shorts-content" style="display:grid; grid-template-columns: 280px 1fr; gap:1.75rem; align-items:start;">
-        <!-- Vertical Phone Video Player -->
+      <div id="shorts-content" class="shorts-studio-grid">
+        <!-- Left Column: Dual-Mode 9:16 Phone Frame (Live Scene Preview vs Rendered MP4) -->
         <div style="background:#0a0908; border-radius:18px; padding:10px; border:2px solid var(--border-strong); box-shadow:0 15px 35px rgba(0,0,0,0.5); text-align:center;">
-          <video id="shorts-video-player" controls style="width:100%; aspect-ratio:9/16; border-radius:12px; background:#000; object-fit:cover; display:block;" preload="metadata"></video>
-          <div style="margin-top:0.6rem; font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted);" id="shorts-meta-duration">1080x1920 • 9:16</div>
+          <div class="shorts-phone-toggle">
+            <button type="button" id="btn-phone-preview" class="editor-btn active" onclick="switchShortsPhoneMode('preview')">🎨 Canlı Sahne</button>
+            <button type="button" id="btn-phone-video" class="editor-btn" onclick="switchShortsPhoneMode('video')">▶️ Üretilen MP4</button>
+          </div>
+
+          <div id="shorts-preview-wrap">
+            <div class="shorts-live-preview" id="shorts-live-preview">
+              <img id="slp-bg-img" class="slp-bg" src="{{BASE_PATH}}/images/weaving-and-code-cover.jpg" alt="Sahne önizleme">
+              <div class="slp-grad-top"></div>
+              <div class="slp-grad-bottom"></div>
+              <div class="slp-top">
+                <div id="slp-badge-text" class="slp-badge">✦ CRAFT &amp; CODE</div>
+                <div id="slp-headline-text" class="slp-headline"></div>
+              </div>
+              <div class="slp-bottom">
+                <div id="slp-caption-text" class="slp-card"></div>
+                <div id="slp-footer-text" class="slp-footer">CRAFT &amp; CODE  |  BİLİM • ZANAAT • ALGORİTMA</div>
+                <div class="slp-progress-track">
+                  <div id="slp-progress-fill" class="slp-progress-fill" style="width:25%;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="shorts-scene-pills" id="shorts-scene-pills"></div>
+          </div>
+
+          <div id="shorts-video-wrap" style="display:none;">
+            <video id="shorts-video-player" controls style="width:100%; aspect-ratio:9/16; border-radius:12px; background:#000; object-fit:cover; display:block;" preload="metadata"></video>
+            <div style="margin-top:0.6rem; font-family:var(--font-mono); font-size:0.75rem; color:var(--text-muted);" id="shorts-meta-duration">1080x1920 • 9:16</div>
+          </div>
         </div>
 
-        <!-- Video Metadata, Title, Description, Copy Tools -->
-        <div style="display:flex; flex-direction:column; gap:1rem;">
-          <div>
-            <label style="font-size:0.8rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:0.3rem;">📌 YouTube Shorts Başlığı</label>
-            <div style="display:flex; gap:0.5rem;">
-              <input type="text" id="shorts-title-input" readonly style="flex:1; padding:0.6rem; border:1px solid var(--border-strong); border-radius:4px; font-size:0.85rem; background:var(--bg-surface); color:var(--text-primary);">
-              <button class="action-btn" onclick="copyShortsField('shorts-title-input', 'Başlık kopyalandı!')">📋 Kopyala</button>
+        <!-- Right Column: Storyboard Editor + SEO Metadata Tabs -->
+        <div style="display:flex; flex-direction:column; gap:0.9rem; min-width:0;">
+          <div class="image-picker-tabs" style="margin-bottom:0.25rem;">
+            <button type="button" id="shorts-tab-btn-scenes" class="editor-btn active" onclick="switchShortsStudioTab('scenes')">🎞️ Sahneler: Görsel &amp; Metin Kurgu</button>
+            <button type="button" id="shorts-tab-btn-seo" class="editor-btn" onclick="switchShortsStudioTab('seo')">📋 YouTube Başlık, Açıklama &amp; İndir</button>
+          </div>
+
+          <!-- Tab A: Interactive Scene Editor -->
+          <div id="shorts-tab-scenes-content">
+            <div style="display:flex; gap:0.6rem; align-items:flex-end; flex-wrap:wrap; margin-bottom:0.75rem;">
+              <div style="flex:1; min-width:190px;">
+                <label for="shorts-category-input" style="font-size:0.75rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:0.25rem;">🏷️ Üst Rozet / Kategori</label>
+                <input type="text" id="shorts-category-input" oninput="updateShortsCategory(this.value)" style="margin-bottom:0; padding:0.45rem 0.65rem; font-size:0.82rem;">
+              </div>
+              <button type="button" class="action-btn" onclick="addShortsScene()">➕ Yeni Sahne Ekle</button>
+              <button type="button" class="action-btn" onclick="resetShortsStoryboard()">↺ Varsayılana Sıfırla</button>
+            </div>
+
+            <div id="shorts-scenes-list" class="shorts-scenes-list"></div>
+
+            <div style="display:flex; gap:0.65rem; margin-top:0.95rem; flex-wrap:wrap; justify-content:flex-end;">
+              <button type="button" class="action-btn" onclick="saveShortsStoryboardOnly()">💾 Kurguyu Kaydet</button>
+              <button type="button" class="action-btn publish" style="background:#6d28d9; border-color:#6d28d9; padding:0.55rem 1.05rem; font-size:0.85rem;" onclick="triggerRegenShorts()">
+                <span>🎬</span> <span>Bu Kurguyla Shorts Videosunu Üret</span>
+              </button>
             </div>
           </div>
 
-          <div>
-            <label style="font-size:0.8rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:0.3rem;">📝 YouTube Açıklaması & Linkler</label>
-            <textarea id="shorts-desc-input" rows="6" readonly style="width:100%; padding:0.6rem; border:1px solid var(--border-strong); border-radius:4px; font-size:0.82rem; background:var(--bg-surface); color:var(--text-primary); font-family:var(--font-sans); line-height:1.45;"></textarea>
-            <div style="text-align:right; margin-top:0.3rem;">
-              <button class="action-btn" onclick="copyShortsField('shorts-desc-input', 'Açıklama kopyalandı!')">📋 Açıklamayı Kopyala</button>
+          <!-- Tab B: YouTube SEO & Download -->
+          <div id="shorts-tab-seo-content" style="display:none; flex-direction:column; gap:1rem;">
+            <div style="margin-bottom:0.85rem;">
+              <label style="font-size:0.8rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:0.3rem;">📌 YouTube Shorts Başlığı</label>
+              <div style="display:flex; gap:0.5rem;">
+                <input type="text" id="shorts-title-input" style="flex:1; padding:0.6rem; border:1px solid var(--border-strong); border-radius:4px; font-size:0.85rem; background:var(--bg-surface); color:var(--text-primary); margin-bottom:0;">
+                <button class="action-btn" onclick="copyShortsField('shorts-title-input', 'Başlık kopyalandı!')">📋 Kopyala</button>
+              </div>
             </div>
-          </div>
 
-          <div>
-            <label style="font-size:0.8rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:0.3rem;">🏷️ Hashtagler (Kopyalamak için tıklayın)</label>
-            <div id="shorts-tags-container" style="display:flex; flex-wrap:wrap; gap:0.4rem; font-family:var(--font-mono); font-size:0.75rem;"></div>
-          </div>
+            <div style="margin-bottom:0.85rem;">
+              <label style="font-size:0.8rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:0.3rem;">📝 YouTube Açıklaması &amp; Linkler</label>
+              <textarea id="shorts-desc-input" rows="6" style="width:100%; padding:0.6rem; border:1px solid var(--border-strong); border-radius:4px; font-size:0.82rem; background:var(--bg-surface); color:var(--text-primary); font-family:var(--font-sans); line-height:1.45;"></textarea>
+              <div style="text-align:right; margin-top:0.3rem;">
+                <button class="action-btn" onclick="copyShortsField('shorts-desc-input', 'Açıklama kopyalandı!')">📋 Açıklamayı Kopyala</button>
+              </div>
+            </div>
 
-          <div style="display:flex; gap:0.75rem; margin-top:0.75rem; flex-wrap:wrap;">
-            <a id="shorts-download-btn" href="#" download class="action-btn publish" style="background:#7c3aed; border-color:#7c3aed; text-decoration:none; display:inline-flex; align-items:center; gap:0.4rem;">
-              <span>⬇️</span> <span>MP4 Videosunu İndir</span>
-            </a>
-            <button class="action-btn" id="shorts-regen-btn" onclick="triggerRegenShorts()">
-              <span>🔄</span> <span>Yeniden Üret</span>
-            </button>
+            <div style="margin-bottom:0.85rem;">
+              <label style="font-size:0.8rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:0.3rem;">🏷️ Hashtagler (Kopyalamak için tıklayın)</label>
+              <div id="shorts-tags-container" style="display:flex; flex-wrap:wrap; gap:0.4rem; font-family:var(--font-mono); font-size:0.75rem;"></div>
+            </div>
+
+            <div style="display:flex; gap:0.75rem; margin-top:0.75rem; flex-wrap:wrap;">
+              <a id="shorts-download-btn" href="#" download class="action-btn publish" style="background:#7c3aed; border-color:#7c3aed; text-decoration:none; display:inline-flex; align-items:center; gap:0.4rem;">
+                <span>⬇️</span> <span>MP4 Videosunu İndir</span>
+              </a>
+              <button class="action-btn" id="shorts-regen-btn" onclick="triggerRegenShorts()">
+                <span>🔄</span> <span>Bu Ayarlarla Videoyu Üret / Yenile</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
     </div>
   </div>
-  </script>
+
+  <!-- Shorts Scene Image Picker Modal (Article / Gallery, Local Computer Upload, AI 9:16 Generation) -->
+  <div id="shorts-image-picker-modal" class="modal-overlay" style="display:none; justify-content:center; align-items:center; z-index:3500;">
+    <div class="modal-card" style="max-width: 760px; width:94%; max-height: 90vh; overflow-y: auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem;">
+        <h3 id="shorts-picker-title" style="margin:0;">🖼️ Sahne Görseli Seç</h3>
+        <button type="button" onclick="closeShortsImagePicker()" style="background:none; border:none; font-size:1.35rem; cursor:pointer; color:var(--text-muted);">✕</button>
+      </div>
+
+      <div class="image-picker-tabs">
+        <button type="button" id="sp-tab-gallery" class="editor-btn active" onclick="switchShortsPickerTab('gallery')">🖼️ Yazı &amp; Stüdyo Görselleri</button>
+        <button type="button" id="sp-tab-upload" class="editor-btn" onclick="switchShortsPickerTab('upload')">💻 Bilgisayardan Resim Seç</button>
+        <button type="button" id="sp-tab-ai" class="editor-btn" onclick="switchShortsPickerTab('ai')">✨ AI ile Dikey Görsel Üret</button>
+      </div>
+
+      <!-- Picker Tab 1: Article + Studio Gallery -->
+      <div id="shorts-pick-gallery-tab">
+        <div style="font-size:0.78rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.45rem;">📌 Bu Yazıdaki Görseller</div>
+        <div id="shorts-article-images-grid" class="picker-gallery-grid" style="margin-bottom:1rem; max-height:170px;"></div>
+        <div style="font-size:0.78rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.45rem;">🗂️ Tüm Stüdyo Galerisi</div>
+        <div id="shorts-all-gallery-grid" class="picker-gallery-grid"></div>
+      </div>
+
+      <!-- Picker Tab 2: Upload from Computer -->
+      <div id="shorts-pick-upload-tab" style="display:none;">
+        <input type="file" id="shorts-upload-file-input" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="handleShortsUploadFiles(this.files)">
+        <div id="shorts-upload-dropzone" class="upload-dropzone" onclick="document.getElementById('shorts-upload-file-input').click()">
+          <div class="upload-dropzone-icon">💻</div>
+          <div class="upload-dropzone-title">Bilgisayardan Resim Seçin veya Buraya Sürükleyin</div>
+          <div class="upload-dropzone-sub">JPG, PNG veya WEBP • Seçtiğiniz görsel anında bu Shorts sahnesine atanır</div>
+          <button type="button" class="editor-btn primary" onclick="event.stopPropagation(); document.getElementById('shorts-upload-file-input').click()">
+            <span>📂</span> <span>Dosya Seç</span>
+          </button>
+        </div>
+        <div id="shorts-upload-status" style="margin-top:0.75rem; font-size:0.84rem; color:var(--text-secondary); display:none;"></div>
+      </div>
+
+      <!-- Picker Tab 3: AI Generation (9:16 default) -->
+      <div id="shorts-pick-ai-tab" style="display:none;">
+        <label for="shorts-ai-prompt">Sahne Görsel Tarifi:</label>
+        <textarea id="shorts-ai-prompt" rows="2"></textarea>
+        <div style="display:flex; gap:0.75rem; align-items:flex-end; flex-wrap:wrap; margin:0.75rem 0;">
+          <div style="flex:1; min-width:120px;">
+            <label for="shorts-ai-count">Adet:</label>
+            <select id="shorts-ai-count">
+              <option value="1">1 Görsel</option>
+              <option value="2" selected>2 Görsel</option>
+              <option value="3">3 Görsel</option>
+            </select>
+          </div>
+          <div style="flex:1; min-width:140px;">
+            <label for="shorts-ai-aspect">En-Boy Oranı:</label>
+            <select id="shorts-ai-aspect">
+              <option value="9:16" selected>9:16 Dikey (Shorts)</option>
+              <option value="16:10">16:10 Yatay</option>
+            </select>
+          </div>
+          <button type="button" id="btn-shorts-ai-gen" class="editor-btn primary" onclick="generateShortsAiImages()" style="padding:0.55rem 1rem;">
+            <span>✨</span> <span>AI Görselleri Üret</span>
+          </button>
+        </div>
+        <div id="shorts-ai-status" style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:0.6rem; display:none;"></div>
+        <div id="shorts-ai-results-grid" class="picker-gallery-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- One-Click GitHub Pages Sync Modal -->
+  <div id="github-sync-modal" class="modal-overlay" style="display:none; justify-content:center; align-items:center; z-index:3400;">
+    <div class="modal-card" style="max-width: 620px; width:94%; max-height: 90vh; overflow-y: auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem;">
+        <h3 style="margin:0; display:flex; align-items:center; gap:0.5rem;">
+          <span>☁️</span> <span>Canlı Siteyi Güncelle (GitHub Pages)</span>
+        </h3>
+        <button type="button" onclick="closeGithubSyncModal()" style="background:none; border:none; font-size:1.35rem; cursor:pointer; color:var(--text-muted);">✕</button>
+      </div>
+
+      <div style="background:var(--highlight-bg); border-left:3px solid var(--accent); padding:0.65rem 0.9rem; border-radius:4px; margin-bottom:1rem; font-size:0.83rem; color:var(--text-secondary); line-height:1.5;">
+        ℹ️ <strong>Taslak Koruması Aktif:</strong> GitHub Pages yalnızca <strong>Yayında</strong> (<code>content/published/</code>) durumundaki makaleleri yayınlar (<code>--no-drafts</code>). Taslaklarınız bilgisayarınızda kalır.
+      </div>
+
+      <div id="gh-sync-status-box" style="background:var(--bg-surface); border:1px solid var(--border-strong); border-radius:6px; padding:0.75rem 0.9rem; font-size:0.84rem; margin-bottom:0.75rem;"></div>
+
+      <div id="gh-changed-files-list" style="display:none; background:var(--bg-primary); border:1px solid var(--border-subtle); border-radius:6px; padding:0.55rem 0.75rem; font-family:var(--font-mono); font-size:0.75rem; max-height:150px; overflow-y:auto; margin-bottom:0.9rem; color:var(--text-secondary);"></div>
+
+      <div style="margin-bottom:0.9rem;">
+        <label for="gh-commit-msg-input" style="font-size:0.82rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:0.3rem;">📝 Güncelleme Özeti (Commit Mesajı)</label>
+        <input type="text" id="gh-commit-msg-input" value="İçerik ve görsel güncellemesi" onkeydown="if(event.key==='Enter')runGithubSync()" style="margin-bottom:0; font-family:var(--font-sans);">
+      </div>
+
+      <div id="gh-sync-result" style="display:none; margin-bottom:0.9rem;"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="editor-btn" onclick="closeGithubSyncModal()">Kapat</button>
+        <button type="button" id="btn-confirm-gh-sync" class="editor-btn primary" onclick="runGithubSync()" style="background:#047857; border-color:#047857;">
+          <span>🚀</span> <span>Şimdi GitHub'a Gönder</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Master Password Protection Modal (For Non-Localhost Visitors) -->
   <div id="auth-gate-modal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:#121110; z-index:99999; justify-content:center; align-items:center;">

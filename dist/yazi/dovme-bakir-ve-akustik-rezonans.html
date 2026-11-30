@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Çekicin Yankısı: Dövme Bakır Zanaatı ve Algoritmik Akustik Rezonans — Craft&Code</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <a href="/" class="logo">
+          Craft<span class="amp">&</span>Code
+        </a>
+        <span class="tagline">Art, Craft & Computational Inquiries</span>
+      </div>
+
+      <nav class="main-nav">
+        <!-- Searchable Topics Dropdown Menu -->
+        <div class="topics-dropdown" id="topics-dropdown">
+          <button type="button" class="topics-trigger" id="topics-trigger" aria-expanded="false" aria-haspopup="true" onclick="toggleTopicsMenu(event)">
+            <span class="topics-icon">🔍</span>
+            <span class="lang-tr">Konular</span>
+            <span class="lang-en" style="display:none;">Topics</span>
+            <span class="topics-count" id="topics-count-badge">9</span>
+            <span class="topics-chevron">▾</span>
+          </button>
+
+          <div class="topics-menu" id="topics-menu" role="menu">
+            <div class="topics-search-wrap">
+              <input
+                type="search"
+                id="topics-search-input"
+                class="topics-search-input"
+                placeholder="Konu, zanaat veya etiket ara..."
+                autocomplete="off"
+                oninput="filterTopicsMenu(this.value)"
+              >
+            </div>
+            <div class="topics-list" id="topics-list">
+              <a class="topics-item" href="/yazi/dokuma-tezgahindan-koda.html" role="menuitem" data-search="dokuma tezgahindan koda delikli kartlardan algoritmalara: dokuma tezgahi ve generatif sanatin kadim kokleri from punched cards to algorithms: woven binary logic and the ancient roots of generative code anadolu culfaliklarindan basile bouchon ve joseph marie jacquard&#x27;in delikli kart zincirine; cozgu-atki matris cebirinden ada lovelace&#x27;a ve cagdas tekstil bilgisayarlarina. from anatolian pedal looms and joseph marie jacquard&#x27;s perforated card loops to binary weave matrix algebra, ada lovelace&#x27;s notes, and tactile embroidered computers. hesaplamali sanat genellikle 20. yuzyilin bir icadi olarak gorulur. oysa kodun ilk somut sintaksi silikon ciplerde degil; ahsap dokuma tezgahlarinda, cozgu ile atkinin &#x27;yukari (1)&#x27; ve &#x27;asagi (0)&#x27; ikili geriliminde dogdu. computational art is routinely mistaken for a purely twentieth-century silicon invention. yet binary hardware syntax actually emerged atop wooden handlooms—woven between warp tension &#x27;up (1)&#x27; and weft over &#x27;down (0)&#x27;. dokuma jacquard orgu matrisi generatif sanat yeni medya weaving jacquard loom matrix algebra generative art new media">  <div class="topics-item-meta">    <span class="topics-item-tag"><span class="lang-tr">Dokuma</span><span class="lang-en" style="display:none;">Weaving</span></span>    <span class="topics-item-time"><span class="lang-tr">10 dk</span><span class="lang-en" style="display:none;">10 min</span></span>  </div>  <div class="topics-item-title">    <span class="lang-tr">Delikli Kartlardan Algoritmalara: Dokuma Tezgâhı ve Generatif Sanatın Kadim Kökleri</span>    <span class="lang-en" style="display:none;">From Punched Cards to Algorithms: Woven Binary Logic and the Ancient Roots of Generative Code</span>  </div></a>
+<a class="topics-item" href="/yazi/ebru-ve-sivi-algoritmalar.html" role="menuitem" data-search="ebru ve sivi algoritmalar sivi algoritmalar: ebru sanatinin kaos matematigi ve generatif akiskanlar liquid algorithms: the chaotic mathematics of ebru and generative fluid dynamics kitre ve sigir oduyle programlanan osmanli ebru teknesinden, sebek mehmed efendi ve necmeddin okyay gelenegine; lu ve jaffer&#x27;in sikistirilamaz akis denklemlerinden veri heykellerine. from gum tragacanth and ox gall inside ottoman marbling vats—from sebek mehmed efendi to necmeddin okyay—to lu &amp; jaffer&#x27;s incompressible fluid advection equations. ebru, bilinen en kadim generatif sanat pratigidir. ebru ustasi boyayi zorlamaz; kitrenin viskozitesini, odun yuzey gerilimini ve taragin deplasman parametrelerini ayarlayarak deseni akiskanlar mekaniginin hesaplamasina birakir. ebru marbling may be humanity&#x27;s oldest generative art engine. rather than forcing paint mechanically, the ebru master configures viscosity, gall surfactant tension, and comb shear vectors, leaving living fluid mechanics to compute the form. ebru kitre akiskan dinamigi generatif sanat yeni medya ebru marbling kitre fluid dynamics generative art new media">  <div class="topics-item-meta">    <span class="topics-item-tag"><span class="lang-tr">Ebru</span><span class="lang-en" style="display:none;">Ebru Marbling</span></span>    <span class="topics-item-time"><span class="lang-tr">9 dk</span><span class="lang-en" style="display:none;">10 min</span></span>  </div>  <div class="topics-item-title">    <span class="lang-tr">Sıvı Algoritmalar: Ebru Sanatının Kaos Matematiği ve Generatif Akışkanlar</span>    <span class="lang-en" style="display:none;">Liquid Algorithms: The Chaotic Mathematics of Ebru and Generative Fluid Dynamics</span>  </div></a>
+<a class="topics-item" href="/yazi/kintsugi-ve-dijital-kusur.html" role="menuitem" data-search="kintsugi ve dijital kusur kirigin poetikasi: kintsugi, dijital kusur ve veri onarimi the poetics of the fracture: kintsugi, digital glitch, and data mending muromachi donemi japon cay kaselerindeki ki-urushi recinesi, muro nem kurlemesi ve 24 ayar kinpun altin serpme ustaligindan; glitch estetigine ve 3 boyutlu ag sinir onarim algoritmalarina. from ki-urushi tree sap polymerization inside humid muro cabinets and 24-karat kinpun gold dusting in fifteenth-century kyoto to half-edge 3d mesh seam reconstruction and glitch theory. endustriyel cag &#x27;kusursuz ve yarasiz&#x27; yuzeyler dayatirken; hem 15. yuzyil japon kintsugi zanaati hem de elestirel medya sanatindaki glitch ve 3d veri onarim algoritmalari, kirigi ve hatayi nesnenin en durust hafizasi olarak parlatir. while industrial consumer culture treats cracks and digital corruption as disposable defects, fifteenth-century japanese kintsugi craft and computational glitch-repair algorithms illuminate broken boundaries as the most honest archive an object carries. kintsugi urushi glitch art 3d mesh onarimi yeni medya kintsugi urushi lacquer glitch art mesh repair new media">  <div class="topics-item-meta">    <span class="topics-item-tag"><span class="lang-tr">Kintsugi</span><span class="lang-en" style="display:none;">Kintsugi</span></span>    <span class="topics-item-time"><span class="lang-tr">9 dk</span><span class="lang-en" style="display:none;">9 min</span></span>  </div>  <div class="topics-item-title">    <span class="lang-tr">Kırığın Poetikası: Kintsugi, Dijital Kusur ve Veri Onarımı</span>    <span class="lang-en" style="display:none;">The Poetics of the Fracture: Kintsugi, Digital Glitch, and Data Mending</span>  </div></a>
+<a class="topics-item" href="/yazi/cam-ufleme-ve-isik-kirilmasi.html" role="menuitem" data-search="cam ufleme ve isik kirilmasi atesin viskozitesi: venedik cam zanaati ve algoritmik isik kirilmasi (raymarching) viscosity of fire: venetian glassblowing and algorithmic caustics murano firinlarinda 1100 derecede nefes ve yercekimiyle donen erimis silika kristalinden, glsl shader kodlarindaki snell kirilma yasasina ve foton kostik (caustics) simulasyonlarina. from 1100°c molten silica spun on murano steel blowpipes with wet pearwood blocks to snell refraction equations and glsl raymarching shaders. cam ufleme zanaati kati ile sivi arasindaki amorf esikte isleyen en akiskan fiziksel hesaplamadir. murano ustalarinin yercekimi ve yuzey gerilimiyle yazdigi optik kurallar, bugun bilgisayar grafiklerinde raymarching ve kromatik dagilim shader&#x27;lariyla kodlaniyor. glassblowing operates at the amorphous threshold between liquid chaos and crystalline fracture. the gravitational and refractive laws negotiated inside venetian fornaci mirror real-time glsl raymarching and optical caustics. cam zanaati murano raymarching glsl shader yeni medya glassblowing murano raymarching glsl shader new media">  <div class="topics-item-meta">    <span class="topics-item-tag"><span class="lang-tr">Cam Zanaatı</span><span class="lang-en" style="display:none;">Glassblowing</span></span>    <span class="topics-item-time"><span class="lang-tr">10 dk</span><span class="lang-en" style="display:none;">10 min</span></span>  </div>  <div class="topics-item-title">    <span class="lang-tr">Ateşin Viskozitesi: Venedik Cam Zanaatı ve Algoritmik Işık Kırılması (Raymarching)</span>    <span class="lang-en" style="display:none;">Viscosity of Fire: Venetian Glassblowing and Algorithmic Caustics</span>  </div></a>
+<a class="topics-item" href="/yazi/hat-sanati-ve-robotik-kaligrafi.html" role="menuitem" data-search="hat sanati ve robotik kaligrafi kamis kalemin nefesi: hat sanatinin geometrisi ve robotik kaligrafi the breath of the reed: calligraphic geometry and robotic scribes abbasi ve osmanli hat ekollerindeki kamis kalem kat acisi, aharli kagit ve nokta tabanli parametrik oran sisteminden; donald knuth&#x27;un metafont algoritmasina ve robotik kaligrafi duetlerine. from diagonal kat bevels, diamond nokta ratios, and burnished aharli paper in ottoman calligraphy ateliers to donald knuth&#x27;s metafont and human-robot ink duets. i̇slam ve osmanli hat sanati, harflerin elastik akisinin ardinda matematiksel bir &#x27;nokta&#x27; modulu ve siki bir kat acisi geometrisi barindirir. kamis kalemin bilek fizigi, bugun robotik cizim kollarina ve parametrik tipografi kodlarina dogrudan model sunuyor. behind the fluid grace of islamic and ottoman calligraphy lies an exacting geometric proportional matrix anchored by the reed pen&#x27;s diagonal cut and diamond dot module—an intuition today formalized directly into bezier pen math and robotic plotters. hat sanati kamis kalem aklam-i sitte robotik kaligrafi yeni medya calligraphy reed pen aklam-i sitte robotic plotters new media">  <div class="topics-item-meta">    <span class="topics-item-tag"><span class="lang-tr">Hat Sanatı</span><span class="lang-en" style="display:none;">Calligraphy</span></span>    <span class="topics-item-time"><span class="lang-tr">10 dk</span><span class="lang-en" style="display:none;">10 min</span></span>  </div>  <div class="topics-item-title">    <span class="lang-tr">Kamış Kalemin Nefesi: Hat Sanatının Geometrisi ve Robotik Kaligrafi</span>    <span class="lang-en" style="display:none;">The Breath of the Reed: Calligraphic Geometry and Robotic Scribes</span>  </div></a>
+<a class="topics-item" href="/yazi/kundekari-ve-parametrik-ahsap.html" role="menuitem" data-search="kundekari ve parametrik ahsap civisiz geometri: selcuklu kundekari zanaati ve robotik ahsap eklemleri civisiz geometri: selcuk kundekari dogramaciligi ve robotik ahsap yapilar konya alaeddin ve beysehir esrefoglu camilerindeki civisiz, yazisiz zivana-lamba gecme ekraninin; higroskopik tolerans hesabina ve 7 eksenli robotik ahsap dogramaciligina. konya ve beysehir&#x27;deki civisiz, tutkalsiz kirmali anadolu selcuklu ahsap dogramalarindan, higroskopik tolerans calismalarina ve 7 eksenli robotik kereste frezeleme sistemlerine kadar. tutkal ve civi kullanmadan ahsabin nefes almasini saglayan zivanali kundekari zanaati; parametrik robotik ahsap strukturleri ve tolerans algoritmalariyla canlaniyor. tutkal ve civi kullanmadan ahsabin nefes almasini saglayan zivanali kundekari zanaati; parametrik robotik ahsap strukturleri ve tolerans algoritmalariyla canlaniyor. ahsap kundekari selcuklu robotik dograma parametrik mimarlik yeni medya kundekari timber joinery robotic cnc parametric architecture new media">  <div class="topics-item-meta">    <span class="topics-item-tag"><span class="lang-tr">Ahşap Kündekâri</span><span class="lang-en" style="display:none;">Kundekari</span></span>    <span class="topics-item-time"><span class="lang-tr">8 dk</span><span class="lang-en" style="display:none;">8 min</span></span>  </div>  <div class="topics-item-title">    <span class="lang-tr">Çivisiz Geometri: Selçuklu Kündekâri Zanaatı ve Robotik Ahşap Eklemleri</span>    <span class="lang-en" style="display:none;">Çivisiz Geometri: Selçuk Kundekari Doğramacılığı ve Robotik Ahşap Yapılar</span>  </div></a>
+<a class="topics-item" href="/yazi/kok-boyacilik-ve-biyo-tasarim.html" role="menuitem" data-search="kok boyacilik ve biyo tasarim topragin molekuler rengi: kadim kok boyacilik ve bakteriyel pigment kodlamasi molecular earth: ancient natural dyeing and bacterial pigment algorithms anadolu kazanlarindaki sap ve demir mordanindan, ph duyarli streptomyces coelicolor kolonilerine ve reaksiyon-difuzyon algoritmalarina uzanan molekuler renk grameri. from anatolian alum and iron mordants in hammered copper cauldrons to ph-sensitive streptomyces coelicolor colonies and reaction-diffusion code. kok boyacilik yalnizca dogadan renk toplamak degil; bitki kromoforlarini metal iyonlariyla programlayan kadim bir malzeme kimyasidir. bugun sentetik biyoloji ve biyo-algoritmalar ayni sozdizimini canli bakterilerle yaziyor. traditional natural dyeing is not the naive boiling of plants; it is a rigorous molecular grammar programming botanical chromophores with metal salts. contemporary bio-design translates this exact cauldron syntax into living bacterial pigment computation. dogal pigment kok boya biyo-tasarim generatif kod yeni medya natural pigment madder dyeing bio-design generative code new media">  <div class="topics-item-meta">    <span class="topics-item-tag"><span class="lang-tr">Doğal Pigment</span><span class="lang-en" style="display:none;">Natural Pigment</span></span>    <span class="topics-item-time"><span class="lang-tr">11 dk</span><span class="lang-en" style="display:none;">11 min</span></span>  </div>  <div class="topics-item-title">    <span class="lang-tr">Toprağın Moleküler Rengi: Kadim Kök Boyacılık ve Bakteriyel Pigment Kodlaması</span>    <span class="lang-en" style="display:none;">Molecular Earth: Ancient Natural Dyeing and Bacterial Pigment Algorithms</span>  </div></a>
+<a class="topics-item" href="/yazi/selcuklu-cini-ve-3d-baski.html" role="menuitem" data-search="selcuklu cini ve 3d baski parametrik cini: selcuklu girih geometrisi ve robotik kil parametric faience: seljuk girih geometry and robotic clay fabrication konya karatay ve sivas gok medrese tas isciligindeki el kesimi cini mozaikler ile topkapi tomari&#x27;nin 5 girih karosundan; yari-kristal altin oran kodlarina ve 3 boyutlu robotik seramik cephelere. from hand-beveled turquoise and cobalt ceramic tesserae across anatolian seljuk portals and the topkapi scroll to quasicrystal golden-ratio subdivision and 3d robotic clay facades. anadolu selcuklu cini ustalarinin pergel, cizgec ve bes gizli girih karosuyla kurdugu periyodik olmayan (yari-kristal) yildiz ormeleri; bugun algoritmik alt-bolumleme ve robotik kil ekstruzyonuna dogrudan yapisal gramer sunuyor. five centuries before penrose tilings, anatolian seljuk tilemasters invented non-periodic quasicrystalline geometry using five hidden girih polygon modules—a mathematical syntax now reborn in recursive fabrication scripts and 3d-printed architectural clay. selcuklu cini girih geometrisi yari-kristal robotik kil mimari seljuk tilework girih geometry quasicrystals robotic clay architecture">  <div class="topics-item-meta">    <span class="topics-item-tag"><span class="lang-tr">Selçuklu Çini</span><span class="lang-en" style="display:none;">Seljuk Tilework</span></span>    <span class="topics-item-time"><span class="lang-tr">10 dk</span><span class="lang-en" style="display:none;">9 min</span></span>  </div>  <div class="topics-item-title">    <span class="lang-tr">Parametrik Çini: Selçuklu Girih Geometrisi ve Robotik Kil</span>    <span class="lang-en" style="display:none;">Parametric Faience: Seljuk Girih Geometry and Robotic Clay Fabrication</span>  </div></a>
+<a class="topics-item" href="/yazi/dovme-bakir-ve-akustik-rezonans.html" role="menuitem" data-search="dovme bakir ve akustik rezonans cekicin yankisi: dovme bakir zanaati ve algoritmik akustik rezonans orsun yankilari: bakir i̇sleme ve algoritmik akustik rezonans gaziantep ve kahramanmaras kazancilar carsisi&#x27;ndaki tavlama, soguk dovme ve cekic poliritimlerinden; chladni akustik dugum haritalarina ve ircam modal ses sentezine. anadolu bakirci carsilarindaki tavlama, isleme sertlestirme ve ritmik cekic poliritimlerinden, cladni dugum akustigine ve fiziksel egzersiz ses sentezine kadar. bakir levhayi cekic vuruslarinin ritmiyle sertlestirip form verme zanaati; fiziksel modelleme sentezi ve mikrotonal rezonans frekanslariyla calisan ses heykelleriyle kesisiyor. bakir levhayi cekic vuruslarinin ritmiyle sertlestirip form verme zanaati; fiziksel modelleme sentezi ve mikrotonal rezonans frekanslariyla calisan ses heykelleriyle kesisiyor. bakir zanaati kazancilar akustik rezonans chladni fiziksel modelleme coppersmithing acoustics chladni figures modal synthesis new media">  <div class="topics-item-meta">    <span class="topics-item-tag"><span class="lang-tr">Bakır Zanaatı</span><span class="lang-en" style="display:none;">Coppersmithing</span></span>    <span class="topics-item-time"><span class="lang-tr">9 dk</span><span class="lang-en" style="display:none;">9 min</span></span>  </div>  <div class="topics-item-title">    <span class="lang-tr">Çekicin Yankısı: Dövme Bakır Zanaatı ve Algoritmik Akustik Rezonans</span>    <span class="lang-en" style="display:none;">Örsün Yankıları: Bakır İşleme ve Algoritmik Akustik Rezonans</span>  </div></a>
+            </div>
+            <div class="topics-empty" id="topics-empty" style="display:none;">
+              <span class="lang-tr">Eşleşen konu bulunamadı.</span>
+              <span class="lang-en" style="display:none;">No matching topics found.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Studio Access (Visible ONLY on localhost or authenticated admin) -->
+        <a href="/studio.html" id="nav-studio-btn" class="editor-btn" style="text-decoration:none; padding:0.25rem 0.65rem; font-size:0.75rem; display:none;">
+          <span>⚡</span>
+          <span>Stüdyo</span>
+        </a>
+
+        <!-- In-Browser Instant Language Toggle -->
+        <div class="lang-toggle-btn" onclick="toggleLanguage()" title="Dili Değiştir / Switch Language">
+          <span class="opt active" id="btn-tr">TR</span>
+          <span class="opt" id="btn-en">EN</span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="post" data-slug="dovme-bakir-ve-akustik-rezonans">
+  
+
+  <!-- Turkish Version Header -->
+  <div class="lang-tr">
+    <header class="post-header">
+      <div class="post-meta">
+        <span class="date">2026-11-14</span>
+        <span>•</span>
+        <span class="reading-time">9 dk</span>
+        <span>•</span>
+        <span class="tags"><span class="tag">#Bakır Zanaatı</span> <span class="tag">#Kazancılar</span> <span class="tag">#Akustik Rezonans</span> <span class="tag">#Chladni</span> <span class="tag">#Fiziksel Modelleme</span></span>
+      </div>
+
+      <h1 class="post-title editable" id="tr-title" data-field="title">Çekicin Yankısı: Dövme Bakır Zanaatı ve Algoritmik Akustik Rezonans</h1>
+      <p class="post-subtitle editable" id="tr-subtitle" data-field="subtitle">Gaziantep ve Kahramanmaraş Kazancılar Çarşısı'ndaki tavlama, soğuk dövme ve çekiç poliritimlerinden; Chladni akustik düğüm haritalarına ve IRCAM modal ses sentezine.</p>
+
+      <div class="author-block">
+        <span>Araştırma & Kürasyon: <strong>Craft&Code Araştırma Masası</strong></span>
+      </div>
+    </header>
+  </div>
+
+  <!-- English Version Header -->
+  <div class="lang-en" style="display:none;">
+    <header class="post-header">
+      <div class="post-meta">
+        <span class="date">2026-11-14</span>
+        <span>•</span>
+        <span class="reading-time">9 min read</span>
+        <span>•</span>
+        <span class="tags"><span class="tag">#Coppersmithing</span> <span class="tag">#Acoustics</span> <span class="tag">#Chladni Figures</span> <span class="tag">#Modal Synthesis</span> <span class="tag">#New Media</span></span>
+      </div>
+
+      <h1 class="post-title editable" id="en-title" data-field="title">Örsün Yankıları: Bakır İşleme ve Algoritmik Akustik Rezonans</h1>
+      <p class="post-subtitle editable" id="en-subtitle" data-field="subtitle">Anadolu bakırcı çarşılarındaki tavlama, işleme sertleştirme ve ritmik çekiç poliritimlerinden, Çladni düğüm akustiğine ve fiziksel egzersiz ses sentezine kadar.</p>
+
+      <div class="author-block">
+        <span>Research & Curation: <strong>Craft&Code Editorial Desk</strong></span>
+      </div>
+    </header>
+  </div>
+
+  <!-- Shared Hero Figure with Image Change Option -->
+  <div class="figure-wrapper">
+    <button id="img-change-trigger" class="img-change-trigger" onclick="openImageModal()" style="display:none;">
+      <span>📷</span>
+      <span class="lang-tr">Görseli Değiştir / AI Galeri</span>
+      <span class="lang-en" style="display:none;">Change Image / AI Gallery</span>
+    </button>
+    <figure class="hero-figure">
+      <img id="cover-img-elem" src="/images/dovme-bakir-cover.jpg" alt="Çekicin Yankısı: Dövme Bakır Zanaatı ve Algoritmik Akustik Rezonans">
+      <figcaption>
+        <span class="lang-tr">
+          <strong class="editable" id="tr-caption">Kavramsal Eser: El dövmesi bakır çanak üzerindeki konsantrik çekiç izlerinin Chladni akustik düğüm dalgaları ve armonik spektrumla sentezi.</strong>
+          <span class="credit editable" id="tr-credit">Görsel: Craft&Code / Yapay Zekâ & Küratöryel Konsept Tasarımı</span>
+        </span>
+        <span class="lang-en" style="display:none;">
+          <strong class="editable" id="en-caption">Kavramsal Sentez: Eş merkezli el dövme bakır dokusu, parıldayan Chladni durağan dalga akustiğine ve harmonik frekans çubuklarına dönüştürüldü.</strong>
+          <span class="credit editable" id="en-credit">Görsel: Craft&Code / Yapay Zeka ve Küratöryel Kavram Sentezi</span>
+        </span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Turkish Body Content -->
+  <div class="lang-tr prose editable-area" id="tr-body">
+    <p>Anadolu'nun tarihî bedestenlerine ya da <strong>Kazancılar Çarşısı</strong>'na adım attığınızda sizi ilk karşılayan şey görsel bir vitrin değil, taş duvarlarda yankılanan çok katmanlı bir <strong>metalik perküsyon senfonisidir</strong>. Farklı ağırlıktaki çekiçlerin dövme çelik örs (<em>örs</em>) üzerindeki bakır sac levhaya vuruşları yalnızca bir kap biçimlendirmez; aynı zamanda metalin atomik kristal kafesini yeniden düzenler ve levhanın <strong>doğal rezonans frekanslarını (tınısını)</strong> akort eder.</p>
+<p>Dışarıdan bakıldığında mutfak tenceresi veya ibrik üretimi sanılan bakırcılık (<em>kazancılık</em>), metalurji tarihinde <strong>termal tavlama (annealing)</strong> ve <strong>soğuk dövme sertleştirme (work-hardening)</strong> prensiplerini sesle okuyabilen en hassas zanaatlardan biridir. Bakırcı ustası levhayı döverken gözü kadar kulağını kullanır: Çekicin çıkardığı ses tizleşip metal direnci arttığında mikroskobik dislokasyonlar sıkışmış demektir; çatlamadan önce ateşe girmesi gerekir. Bugün bilgisayar müziğindeki <strong>fiziksel modelleme sentezi (Modal Synthesis / IRCAM Modalys)</strong> ve ses heykelleri, doğrudan örs üstündeki bakır plakanın diferansiyel titreşim fiziğini koda dökmektedir.</p>
+<figure class="article-figure"><img src="/images/dovme-bakir-ve-akustik-r-kalem-isciligi-baki-654894-6321.jpg" alt="Dovme Bakir Ve Akustik R Kalem Isciligi Baki 654894 6321" loading="lazy"/><figcaption><strong>Dovme Bakir Ve Akustik R Kalem Isciligi Baki 654894 6321</strong><span class="credit">Visual: Craft&Code Studio</span></figcaption></figure>
+<figure class="article-figure"><img src="/images/dovme-bakir-cover.jpg" alt="Kullanılabilir kapak" loading="lazy"/><figcaption><strong></strong><span class="credit">Görsel: Craft&Code Studio</span></figcaption></figure>
+<h2>1. Tarihsel Kökler: Anadolu Bakır Ocaklarından Lonca Ritimlerine</h2>
+<p>Külçe bakırın ısıtılmadan dahi çekiçle şekillendirilebildiği Anadolu toprakları —Ergani Maden yataklarından Çayönü neolitik buluntularına, Urartu bronz kazanlarından Selçuklu ve Osmanlı bakırcılığına— insanlık tarihinin en eski metalürji beşiğidir. Orta Çağ ve Osmanlı şehir ekonomisinde bakır zanaatı <em>kazancılar</em>, <em>bakırcılar</em>, <em>kalaycılar</em> ve <em>savatsız kalemkârlar</em> olarak son derece disiplinli esnaf loncalarına ayrılmıştı.</p>
+<p><strong>Gaziantep, Kahramanmaraş, Tokat, Trabzon, Siirt ve Diyarbakır</strong> bakırcılar çarşılarında yüzyıllar boyu sürdürülen gelenek iki temel estetiği bir arada taşır: Biri ateş ve büyük ahşap tokmaklarla dev kazanları yekpare levhadan yükselten strüktürel <strong>dövme</strong> (<em>çökertme</em>), diğeri ise yüzeyde hem estetik hem dayanım sağlayan mikroskobik çekiç vurma izleri (<strong>perdahlama</strong>). Anadolu bakırcılığında usta çekiç darbelerini birbirine teğet düzenli halkalar halinde öyle sık vurur ki, yumuşak bakır plaka hem zırh gibi sertleşir hem de içinden geçen her ses darbesini berrak bir armonik çan gibi yankılar.</p>
+<h2>2. Tavlama, Soğuk Dövme ve Örsün Akustik Anatomisi</h2>
+<p>Bakırcının tezgâhında her vuruş, metalin kristal tane sınırlarını fiziksel olarak yeniden örgütleyen üç fazlı bir döngüdür:</p>
+<figure class="article-figure"><img src="/images/dovme-bakir-chladni-diagram.svg" alt="Üç yönlü bakır diskin uygulanan Chladni düğüm çizgileri ve tavlanmış vs soğuk dövülmüş bakırın harmonik frekans spektrum grafiği" loading="lazy"/><figcaption><strong>Bakır Akustik Rezonans & Chladni Haritaları: Dövme bakır disklerdeki mod (1,2), (2,3), (3,5) durağan dalga düğümleri (sol) ve soğuk dövmenin harmonik sıklığa etkisi (sağ)</strong><span class="credit">Görsel: Craft&Code Hesaplamalı Diyagram Arşivi</span></figcaption></figure>
+<figure class="article-figure"><img src="/images/dovme-bakir-ve-akustik-r-gaziantep-in-tarihi-582761-0cd9.jpg" alt="Dövme Bakır Ve Akustik R Gaziantep Tarihi 582761 0Cd9" loading="lazy"/><figcaption><strong>Dövme Bakır Ve Akustik R Gaziantep Tarihi 582761 0Cd9</strong><span class="credit">Görsel: Craft&Code Studio</span></figcaption></figure>
+<ul>
+<li><strong>Tavlama (<em>Annealing — Ateşle Sıfırlama</em>):</strong> Bakır soğuk halde çekiçlendikçe kristal yapısı sıkışıp gerilir; ses donuklaşıp tizleşir ve biraz daha zorlanırsa kenarlardan yırtılır. Bu noktada usta bakırı kömür ocağına sokup <strong>~500–650°C</strong> dolayında kiraz kırmızısı köz rengine gelene kadar ısıtır, ardından suya daldırır (<em>su verme / tavlama</em>). Çeliğin aksine bakır suya batırıldığında sertleşmez; tersine, sıkışmış atomik kafesler yeniden kristalleşerek (<strong>recrystallization</strong>) lokum gibi yumuşar ve yeni dövme döngüsüne hazır hale gelir.</li>
+<li><strong>Soğuk Dövme (<em>Work-Hardening</em>) ve <em>Perdah</em> Çekiçleri:</strong> Şekli <em>çökertme</em> ve <em>yanlama</em> çekiçleriyle kabaca çıkarılan kase, artık <strong>örs</strong> (<em>boynuzlu örs / ayak örsü</em>) üzerine geçirilir. Usta yuvarlak başlıklı parlak <strong>perdah çekiciyle</strong> dairesel sarmallar çizerek binlerce ölçülü darbe indirir. Bu soğuk dövme işlemi bakırın elastisite modülünü ve yüzey sertliğini artırır; her çekiç çukuru plakayı mikroskobik düzeyde gerginleştirip akustik rezonans kalitesini ($Q$-faktörünü) yükseltir.</li>
+<li><strong>Kalaylama (<em>Nişadır</em> Simyası):</strong> Bakır gıda ile temas ettiğinde zehirli yeşil bakır karbonat (<em>jengar</em>) oksidi oluşturduğundan, geleneksel kaplar mutlaka saf <strong>kalay</strong> ile kaplanır. Usta kabı ateşte ısıtır, yüzey oksitlerini temizlemek için beyaz toz halinde amonyum klorür (<strong>nişadır</strong>) serper ve erimiş gümüş kalayı temiz pamuk üstüpüyle saniyeler içinde metal gözeneklerine yedirir.</li>
+<li><strong>Çekiç Poliritimleri:</strong> Kazancılar Çarşısı'nda iki veya üç kalfanın aynı bakır kazanı tek örsün üstünde sırayla dövmesi (<strong>3/4'lük veya aksak vuruş düzenleri</strong>), hem darbe yorgunluğunu eşit dağıtır hem de metalin aynı saniyede farklı noktalarının soğuyup gerilmesini önleyen canlı bir müzikal zamanlama (<em>clock signal</em>) üretir.</li>
+</ul>
+<blockquote><p>"Bakırcının kulağı çekicinin gözüdür; metal 'ben yoruldum' diye çığlık atmaya başladığı an ocak ateşine dönmezsen, emeğin bir darbede ikiye yarılır."</p><cite>— Gaziantep Kazancılar Çarşısı Sözlü Ustalık Kuralı</cite></blockquote>
+<h2>3. Gelenekselden Koda: Yapısal Karşılıklar ve Algoritmik Çeviri</h2>
+<p>Bakır diski çekiçle şekillendirip sesinden kristal sertliğini okuyan usta ile modern bilgisayar müziğinde <strong>Fiziksel Modelleme (Modal Synthesis)</strong> ve <strong>Chladni Durağan Dalga Denklemleri</strong> yazan ses programcısı aynı akustik yasaları işler.</p>
+<div class="table-wrap"><table class="craft-code-table"><thead><tr><th>Geleneksel Bakırcılık Unsuru</th><th>Örs ve Ocaktaki Fiziksel / Akustik İşlevi</th><th>Koddaki / Fiziksel Ses Sentezindeki Karşılığı</th></tr></thead><tbody><tr><td>Bakır Levha Kalınlığı ve Çapı</td><td>Temel rezonans frekansını ($f_0$) ve armonik modların basamaklarını belirler.</td><td>Kirchoff-Love ince plaka özdeğer çözücüsü (<code>plate_eigenvalues(n, m)</code>)</td></tr><tr><td><em>Soğuk Dövme / Perdah</em> Sertleştirme</td><td>Kristal dislokasyonları artırarak ses sönümünü azaltır ve tiz armonikleri parlatır.</td><td>Gençlik modülü ve rezonans kalite çarpanı (<code>stiffness_k</code>, <code>q_factor</code>)</td></tr><tr><td><em>Tavlama</em> (Ateşte Yeniden Kristalleşme)</td><td>İç gerilimleri sıfırlar; sesi koyu, boğuk ve yüksek sönümlü hale getirir.</td><td>Yüksek frekans sönümleme katsayısı (<code>damping_alpha</code> artışı)</td></tr><tr><td>Konsantrik Çekiç Darbe İzleri (<em>Perdah</em>)</td><td>Yüzey sertliğini merkezcil gradyanlarla değiştirerek mod ayrışması yaratır.</td><td>Düğüm çizgisi pertürbasyonu (<strong>Chladni</strong> mod kaydırma katsayısı)</td></tr><tr><td>Çekiç Başının Malzemesi (Çelik vs. Şimşir)</td><td>Darbe temas süresini kısaltarak parlak (çelik) veya sıcak (ahşap) saldırı zarfı üretir.</td><td>Eksitasyon darbe spektrumu (<em>Impulse Response</em> / Alçak geçiren vuruş filtresi)</td></tr><tr><td>Örs Üstündeki Çok Kalfalı <em>Poliritim</em></td><td>Vuruşlar arası zamanlamayı kilitler ve ısıl gerilimi simetrik dağıtır.</td><td>Algoritmik saatleyici / <em>MaxMSP-SuperCollider</em> poliritmik tetikleyici</td></tr><tr><td>Kazan Gövdesinin İç Hacmi (<em>Hava Rezonansı</em>)</td><td>Çukur bakır kavitenin Helmholtz benzeri alt bas rezonans desteği sağlaması.</td><td>Geri beslemeli gecikme ağı (<strong>FDN Reverb / Cavity Filter</strong>)</td></tr></tbody></table></div>
+<div class="bridge-box"><span class="badge">Zanaattan Koda Köprü</span>
+<p>Bir bakır levhanın merkezinden veya kenarından çekilen bir vuruşla uyanan titreşimler, yüzlerce ayrı frekansın toplamından değil; levhanın geometrisine özgü ayrık <strong>armonik modların (eigenmodes)</strong> süperpozisyonundan oluşur. İki boyutlu daire ya da kare metal plaka üzerinde kum tanelerinin çizdiği klasik <strong>Chladni düğüm çizgileri</strong>, tam olarak $Z(r,\theta) = \sin(n\pi r) \cdot \cos(m\theta) = 0$ özdeğerlerinin sıfır noktalarıdır. Bilgisayar ortamında <strong>Modal Ses Sentezi</strong> yazarken bakırın her bir $(n,m)$ modunu sönümlenen birer sinüs osilatörüne dönüştürürüz; bakırı <em>tavlama</em>dan <em>soğuk dövmeye</em> geçirmek kodda yalnızca sertlik ($K$) ve sönüm ($\gamma$) parametrelerini değiştirmektir!</p>
+</div>
+<p>Aşağıdaki Python kodu, dövme bakır bir diskin tavlama ve soğuk dövme aşamalarına göre nasıl farklı <strong>armonik frekans spektrumu (modal bank)</strong> ve <strong>sönümleme eğrileri</strong> ürettiğini ve <strong>Chladni durağan dalga düğümlerini</strong> nasıl hesapladığını gösterir.</p>
+<div class="code-study"><div class="code-study-header"><span class="code-lang">PYTHON</span><span class="code-title">Dövme Bakır Chladni Özdeğerleri ve Modal Ses Sentezi Modeli</span></div><pre><code class="language-python"># Craft&amp;Code — Bakır Plaka Chladni Modları ve Soğuk Dövme Akustik Sentezi
+import math
+
+def copper_modal_bank(radius_cm=18.0, work_hardening=0.85, annealed=False):
+    &quot;&quot;&quot;Tavlama veya soğuk dövme durumuna göre bakır kabın rezonans modlarını hesaplar.&quot;&quot;&quot;
+    # Soğuk dövme bakır sertliğini (Young modülü etkisi) ve yüksek armonikleri güçlendirir
+    stiffness = 0.55 if annealed else (0.95 + 0.45 * work_hardening)
+    base_freq_hz = (420.0 / (radius_cm / 15.0) ** 1.4) * stiffness
+    decay_rate = 3.8 if annealed else (1.15 - 0.35 * work_hardening)
+
+    # Disk mod çiftleri (radial n, angular m) ve Chladni frekans oranları
+    mode_ratios = [
+        ((1, 2), 1.00, 1.00),
+        ((2, 3), 2.38, 0.72),
+        ((3, 5), 4.42, 0.46),
+        ((4, 6), 7.15, 0.29),
+    ]
+    modes = []
+    for (n, m), ratio, base_amp in mode_ratios:
+        freq = round(base_freq_hz * ratio, 1)
+        amp = round(base_amp * (0.65 if annealed else 1.0), 3)
+        t60_sec = round(6.91 / (decay_rate * (1.0 + 0.15 * n)), 2)
+        modes.append({&quot;mode&quot;: (n, m), &quot;freq_hz&quot;: freq, &quot;amp&quot;: amp, &quot;decay_t60_s&quot;: t60_sec})
+    return modes
+
+def synthesize_hammer_strike(modes, time_sec, strike_r=0.45, strike_theta=0.3):
+    &quot;&quot;&quot;Örs üzerinde belirli noktaya vurulan çekiç darbesinin t=time anındaki ses genliği.&quot;&quot;&quot;
+    sample = 0.0
+    for md in modes:
+        n, m = md[&quot;mode&quot;]
+        # Chladni düğüm koşulu: Düğüm çizgisine vurulan çekiç o modu uyarmaz!
+        spatial_coupling = abs(math.sin(n * math.pi * strike_r) * math.cos(m * strike_theta))
+        envelope = math.exp(-3.5 * time_sec / max(md[&quot;decay_t60_s&quot;], 0.1))
+        sample += md[&quot;amp&quot;] * spatial_coupling * envelope * math.sin(2.0 * math.pi * md[&quot;freq_hz&quot;] * time_sec)
+    return round(sample, 5)</code></pre></div>
+<p>Kodda yer alan <code>spatial_coupling = abs(math.sin(n * math.pi * strike_r) * math.cos(m * strike_theta))</code> satırı, akustik zanaatın temel gerçeğini özetler: Bir bakır tepsiye ya da gonga neresinden vurduğunuz, o plakanın hangi doğal armonik modlarını susturup hangilerini çınlatacağınızı doğrudan belirler.</p>
+<h2>4. Çağdaş Sanat, Laboratuvar ve Vaka İncelemeleri</h2>
+<p>Çekiç iziyle şekillenen metal yüzeylerin akustik hafızası, çağdaş heykeltraşlıkta ve bilimsel ses sentezinde üç büyük referans üzerinden yaşamaktadır.</p>
+<h3>Vaka 1: Gaziantep & Kahramanmaraş Kazancılar Çarşısı Poliritimleri</h3>
+<p>Anadolu'nun tarihî bakırcı çarşılarında yüzlerce yıl boyunca geliştirilen ortak çekiç dövme geleneği, işçiliği doğrudan <strong>kolektif bir poliritim orkestrasına</strong> dönüştürmüştür. Aynı büyük bakır hamam kazanının çevresinde oturan üç ustanın farklı ağırlıktaki tahta ve demir tokmakları 3'lü ve 5'li döngüsel zamanlama (<em>devir</em>) içinde indirmesi, mekanik iş yükünü paylaşmanın ötesinde kazan cidarının akustik gerilimini anlık olarak dengeleyen işitsel bir geri besleme ağı oluşturur.</p>
+<h3>Vaka 2: Harry Bertoia — <em>Sonambient</em> Ses Heykelleri (Pennsylvania, 1960–1978)</h3>
+<p>İtalyan-Amerikalı heykeltıraş <strong>Harry Bertoia</strong>, klasik mobilya ve metal tasarımının ardından bütün enerjisini bakır, pirinç ve berilyum-bakır çubuk ve gonglardan inşa ettiği <strong>Sonambient</strong> adlı ses heykellerine adadı. Bertoia metal alaşımları yüksek ısıda tavlayıp uçlarını döverek gerginleştirdi; rüzgârla veya insan dokunuşuyla çarpışan bu metal sütunlar hiçbir elektronik hoparlör olmadan doğanın kendi mikrotonal armonik modlarını ve derin çan rezonanslarını üreten yaşayan akustik enstrümanlara dönüştü.</p>
+<h3>Vaka 3: IRCAM <em>Modalys</em> ve Zimoun'un Akustik Kinetik Sistemleri</h3>
+<p>Paris'teki <strong>IRCAM</strong> enstitüsü tarafından geliştirilen <strong>Modalys</strong> fiziksel modelleme motoru, ses dalgalarını önceden kaydedilmiş ses dosyalarından değil; sanal bir metal plakanın veya bakır telin matematiksel kütle, sertlik ve şekil özdeğerlerini çözerek gerçek zamanlı üretir. Paralel olarak İsviçreli ses sanatçısı <strong>Zimoun</strong>, yüzlerce basit DC motoru pamuk toplara, karton kutulara ve dövülmüş metal plaklara bağlayarak doğanın termodinamik sürtünme ritimlerini mekânsal perküsyon heykellerine çevirir — tıpkı küçük bakır çekiçlerin görünmez ellerle sonsuz ritim tutması gibi.</p>
+<h2>5. Eleştirel Sentez: Zanaatın Direnci ve Kodun Sınırı</h2>
+<p>Gelişmiş DSP sentezleyiciler tek bir tıklamayla mükemmel bir bakır gong rezonansı simüle edebilir; fakat hoparlör konisinin ürettiği hava dalgası, örs üstünde ellerin nasırıyla dövülmüş hakiki bir bakır çanağın tüm odaya yaydığı üç boyutlu <strong>küresel ses basıncını</strong> ve metalin dokundukça ısınıp soğuyan tenini tam olarak ikame edemez.</p>
+<p>Öte yandan, fiziksel program kodu da bakırcılığa muazzam bir analiz performansı sunar: Yüzyıllardır kulaktan raporlar aktarılan <em>"tavlama tutarlılığı"</em> ve <em>"perdah sıkılığı"</em> bilgilerinin aslında derin bir özdeğerler ve Chladni modları bilimi olduğu ortaya çıkıyor. Gerçek ses, örsün demirin soğukluğu ile dijital osilatörün matematik berraklığı el verdiğinde en derin yankısını bulur.</p>
+<div class="curatorial-box"><span class="badge">Küratöryel Not</span>
+<p>Antep çarşısında darbenin incelen sesinden bakırın yorulduğu anlip ocağa döndürme bakırcı ustası ile bugün evde <code>work_hardening</code>bulunanyla harmonik modal banka kuran ses mühendisi aynı görünür orkestrayı yönetir: <strong>Kristalin ve sayının titreştiği ortak akustik rezonans.</strong></p>
+</div>
+<hr class="editorial-divider">
+<h3>Kaynakça ve İleri Okumalar</h3>
+<ol>
+<li><strong>Belli, Oktay & Kayaoğlu, İ. Gündağ.</strong> <em>Anadolu'da Türk Bakırcılık Sanatının Gelişimi</em> . Sandoz Kültür Yayınları, İstanbul, 1993.</li>
+<li><strong>Chladni, Ernst Florens Friedrich.</strong> <em>Entdeckungen über die Theorie des Klanges</em> ( <em>Ses Kuramı Üzerine Keşifler</em> ). Weidmanns Erben und Reich, Leipzig, 1787.</li>
+<li><strong>Bilbao, Stefan.</strong> <em>Sayısal Ses Sentezi: Müzik Akustiğinde Sonlu Fark Şemaları ve Simülasyon</em> . Wiley, Chichester, 2009.</li>
+<li><strong>Karpuz, Haşim.</strong> <em>Trabzon ve Anadolu El Sanatları: Bakırcılık Geleneği</em> . Kültür Bakanlığı Yayınları.</li>
+<li><strong>Bertoia, Val & Bertoia, Celia.</strong> <em>Harry Bertoia'nın Hayatı ve Eserleri: İnsan, Sanatçı, Vizyoner</em> . Schiffer Yayıncılık, 2015.</li>
+<li><strong>Adrien, Jean-Marie.</strong> "Eksik Bağlantı: Modal Sentez." <em>Müzik Sinyallerinin Temsilleri</em> , MIT Press, 1991, ss. 269–298.</li>
+</ol>
+  </div>
+
+  <!-- English Body Content -->
+  <div class="lang-en prose editable-area" id="en-body" style="display:none;">
+    <p>Anadolu'nun tarihi <strong>Kazancılar Çarşısı'na</strong> adım attığınızda, parıldayan kırmızı vitrinlerden önce duyularınızı harekete geçiren şey, taş tonozlardan yankılanan, yükselen, çok ritmili <strong>metalik bir kaydetmeli çalgı senfonisidir. Boynuzlu çelik örsler (</strong> <em>örs</em> ) üzerinde bakır levhalara vuran ağırlıklı çekiçler, sadece kapları şekillendirmekle kalmaz; Herk ritmi darbe, metal kristal kafeslerini dinamik olarak yeniden yapılandırırken levha, akustik rezonanslarını da genel anlamıyla tam anlamıyla ayarlar.</p>
+<p>Basit ürün değişiminin değiştirilmesinden çok daha öte olan geleneksel bakır işçiliği, klasik metalürjinin en keskin duyusal mühendislik onarımları arasında yer alır; <strong>ısıl tavlama</strong> ve <strong>soğuk işleme sertleştirme işlemlerini</strong> doğrudan akustik perdeyle yönlendirir. Ustalar çekiçlerken sürekli dinlerken: yüksek metalik çınlama keskin bir şekilde sıkılaştığında, mikroskobik kırılganlık bir şekilde gevşeme ve kopma meydana gelir ve ocak ateşine geri dönme işaretlenir. Günümüzdeki çağdaş bilgisayar sistemi <strong>Modal Sentezi (IRCAM Modalys)</strong> ve kinetik ses heykelleri, dövülmüş bronz ve bakır levhaların oylamalarısel fiziğini doğrudan koda formüle etmektedir.</p>
+<figure class="article-figure"><img src="/images/dovme-bakir-ve-akustik-r-kalem-isciligi-baki-654894-6321.jpg" alt="Dövme Bakır Ve Akustik R Kalem İşçiliği Baki 654894 6321" loading="lazy"/><figcaption><strong>Dövme Bakır Ve Akustik Kalem İşçiliği</strong><span class="credit">Gaziantep Bakırcılar Çarşısı</span></figcaption></figure>
+<h2>1. Tarihsel Kökenler: Anadolu Maden Ocaklarından Lonca Orkestralarına</h2>
+<p>Kalkolitik dönemde kalma, Ergani madenlerinden kesilmiş, Neolitik Çayönü bıçaklarından, Urartu törenleri kazanlarına ve zafersal Selçuklu lambalarına kadar uzanan yerli bakırın anavatanı Anadolu, dünya metalurjisinin en derin ateşleri arasında yer alıyor. Osmanlı kent loncaları çerçevesinde, bakırcılık kesinlikle dayanıklı endüstriler arasında dallanmıştı: Kalın duvarlı kazanları düz levha külçelerinden ( <em>çökertme</em> ) yapan <strong>bakırcılar</strong> , ev tipi sürahileri rafine eden <strong>bakırcılar</strong> , kalaycılar kalay kaplamasını kimya uygulayan <strong>kalaycılar ve</strong> <em>kalemkâr</em> oymacılar, bunlara göre derilere temiz bir şekilde hat sistemi uygulayabilirsiniz.</p>
+<p><strong>Gaziantep, Kahramanmaraş, Tokat, Trabzon, Siirt ve Diyarbakır'daki</strong> tarihi çarşılar, içeriklere bağlı iki malzemeyi muhafaza eder: kavurucu ocak sıcaklığı üzerinde sıcaklık artışı ve ardından yoğun eş merkezli düzleştirme ( <strong>perdah</strong> ) işlemleriyle çukur yüzeylerin tamamen yan yana olması. Her düzgün kesinti, saf kırmızı bakır, şekillendirilebilir cansız fırın geçişi olarak, sürekli armonik tınılarla net bir şekilde çınlayan parlak akustik çan aktarımına dönüştürülüyor.</p>
+<h2>2. Tavlama, İş Sertleştirme ve Akustik Örs</h2>
+<p>Kızıl Ocak ücreti ve dövme çelik boynuzu arasında kurulan bir köprü, atomik kristal geometrisini döngüden döngüye yeniden düzenleyen katı bir fiziksel ritmi takip eder:</p>
+<figure class="article-figure"><img src="/images/dovme-bakir-chladni-diagram.svg" alt="Üç adet çalıştırılmış olarak çalıştırılan döner dövme bakır Chladni tabla düğüm haritaları, tavlanmış ve soğuk sertleştirilmiş modları karşılaştıran harmonik spektrum çubuk grafiğiyle birlikte sunulmuştur." loading="lazy"/><figcaption><strong>Bakır Akustik Rezonansı ve Chladni Desenleri: Dairesel plaka modları (1,2), (2,3) ve (3,5) için duran dalga düğüm konturları (solda) spektral mod sertleşme kaymalarıyla birlikte (sağda)</strong><span class="credit">Görsel: Craft&Code Hesaplamalı Diyagram Arşivi</span></figcaption></figure>
+<ul>
+<li><strong>Tavlama ( <em>Tavlama - Ateşle Şekil Kristal Yenidenlendirme</em> ):</strong> Soğuk dövme, metalik kristal dislokasyonlarını kaydetmeleri dolaştırılır; Bakır biriminin sertleşmesi, akustik vuruş kapasitesi keskin bir tona erişim ve kenarlar radyal çatlama oluşturur. Kırılma gerçekleşmeden önce, bakır kararmış levhaları donuk kırmızı kirazına (~500–650°C) ulaşan kömür közlerinin içine akışı ve soğuk su tanklarında hızla ısınır. Soğutma sırasında patlama bir şekilde sertleşen demir değişiminin dönüşü, saf bakır tam tersi şekilde davranır: ani termal düşüş, yeni yeniden kristalleşmiş yapılar taneler kilitler ( <strong>yeniden kristalleşme</strong> ), metali tekrar yumuşak ve donuk tonlu hale gelir - daha derin yükselme geçişleri için temiz bir şekilde hazır hale gelir.</li>
+<li><strong>Soğuk Düzleştirme ( <em>Soğuk Dövme / Perdah</em> ):</strong> Kaba eğrilik daha ağır şekillendirme çekiçleriyle oturtulduktan sonra, kaplar boynuzlu demir kazıkların ( <strong>görüntülenmiş örs</strong> ) üzerinden kaydırılır ve ayna gibi parlatılmış <strong>düzleştirme çekiçleri,</strong> soğutulmuş sıcaklıkta doğrudan binlerce keskin, sıkı spiral delik açılır. Soğuk işleme, Young modül yazılımı ve rezonans kalite performansı (Q faktörü) artıran nemli bakırı tekrar berrak akustik çan kristaline değişiklikleri.</li>
+<li><strong>Kalaylama Simyası ( <em>Kalaylama ve Nişadır</em> ):</strong> Çıplak bakır, asidik ortamlara maruz kaldığında hızla oksitlenerek eriyen yeşil bakır oksit tuzlarına dönüşür. Ustalar, mat yüzey oksitlerini gidermek için bakırı hafifçe ısıtırken üzerine kar gibi toz halindeki amonyumun suluakısı ( <strong>nişadır</strong> ) serperler ve reaktif metalin kendinin üzerinden saf erimiş gümüş-kalay karışımını pamuklu çubuklarla temiz bir şekilde devam ettirirler.</li>
+<li><strong>Atölye Çekiç Poliritimleri: Üç çırağın, ikiz demir kazıklar üzerinde geniş bir kazanç ile kesişen vuruşlarla çekiçle vuruşunu izlemek—çoğu zaman organik olarak net</strong> <strong>3/4 veya asimetrik aksak ölçümlerine</strong> dönüşen bu vuruşlar —derin bir akustik aydınlatma ortaya çıkarır: doğuran vuruşlar, asimetrik ısı kesmeni engellerken, kavurucu atölyelerinde canlı tempo saat disiplini.</li>
+</ul>
+<figure class="article-figure"><img src="/images/dovme-bakir-ve-akustik-r-gaziantep-in-tarihi-582761-0cd9.jpg" alt="Dövme Bakır Ve Akustik R Gaziantep Tarihi 582761 0Cd9" loading="lazy"/><figcaption><strong>Dövme Bakır Ve Akustik</strong><span class="credit">Gaziantep bakırcılar çarşısı esnafı</span></figcaption></figure>
+<blockquote><p>"Bakırcının kulağı, çekicin gözüne yol gösterir; bakırın tükendiğini bildiren artan uyarıyı dikkate almazsanız, tek bir yanlış darbe günlerce süren emeğin yarıya indirir."</p><cite>— Gaziantep Bakırcılar Çarşısı Maxim</cite></blockquote>
+<h2>3. Tasarımdan Koda: Yapısal Eşleşmeler ve Algoritmik Çeviri</h2>
+<p>Boynuzlu kazıklar boyunca akustik harmoniklere göre bakır sertliğinin değerlendirilmesi, <strong>Kirchoff-Love ince plaka özdeğerlerine</strong> , <strong>Chladni düğüm desenlerine</strong> ve gerçek zamanlı <strong>Modal Ses Sentezine</strong> şeffaf bir şekilde eşlenir.</p>
+<div class="table-wrap"><table class="craft-code-table"><thead><tr><th>Geleneksel Bakır İşleme Öğesi</th><th>Forge and Anvil'de uluslararası ve Akustik Rol</th><th>Fizikte Eşdeğer Yapı ve Modal Ses Kodu</th></tr></thead><tbody><tr><td>Bakır Levha Yarıçapı ve Duvar Kalınlığı</td><td>Temel perde ($f_0$) ve mod oranları basamaklarını belirler.</td><td>İnce plakalı diferansiyel özdeğer çözücü ( <code>plate_eigenvalues(n, m)</code>)</td></tr><tr><td>Soğuk dövme ( <em>Soğuk Dövme / Perdah</em> )</td><td>Yer değiştirmeleri esnekleşerek esnek rijitliği ve kontrol üst tonunun süresini artırır.</td><td>Sertlik bileşeni ve rezonans kalite faktörü ( <code>stiffness_k</code>, <code>q_factor</code>)</td></tr><tr><td>Isıl Ocak Tavlaması ( <em>Tavlama</em> )</td><td>Kristalin kaymayı gevşeterek, boğuk, düşük perdeli, sönümlü darbe sesleri üretir.</td><td>Yüksek frekanslı enerji bozunumunu söndürmenin toplamı ( <code>damping_alpha</code>)</td></tr><tr><td>Eşmerkezli Spiral Çekiç Yüzeyleri</td><td>Yerel sınır aralığını bozarak dejenere simetriyi düzgün bir şekilde kırar.</td><td><strong>Chladni özmodları</strong> boyunca düğüm oranlarının artması</td></tr><tr><td>Çekiç Başlığı Malzemesi (Çelik mi, Şimşir Ağacı mı)</td><td>Darbe genişliğini belirler: çelik, keskin üst frekansları harekete geçirir; tokmak ise sıcak basları sağlar.</td><td>Darbe darbe zarfı genişliği ( <em>Düşük geçişli çekirdekler</em> )</td></tr><tr><td>Çoklu Çırak Pazarı Poliritimleri</td><td>Dönmesinden kaynaklanan termal dağılım, kap bölümleri boyunca eşit ve düzgün bir şekilde koordine edilir.</td><td>Çok sesli ritmik döngü zamanlayıcı / algoritmik saat</td></tr><tr><td>İçi Boş Dövme Damar Boşluğu</td><td>Plakalarının halkalarının düşük bağlantılı hava parçaları Helmholtz bas ısısı sağlar.</td><td>Bağlantılı Geri Beslemeli Gecikme Ağı ( <strong>FDN Boşluk Filtresi</strong> )</td></tr></tbody></table></div>
+<div class="bridge-box"><span class="badge">Craft-to-Code Köprüsü</span>
+<p>Dövme bakır levhaya merkezden uzakta vurulduğunda, metalik çınlama rastgele bir bulanıklık olarak değil, çap ve alaşım sertliğiyle belirlenen ayrık <strong>öz modların temiz ve ağırlıklı toplamı olarak ortaya çıkar. Klasik</strong> <strong>Chladni kum çizgileri,</strong> radyal ve açısal levha modlarının sıfır genliği ($Z(r,\theta) = \sin(n\pi r) \cos(m\theta) = 0$) kestiği tam düğüm çizgilerini izler. <strong>Modal Sentez</strong> yazılımı, her fiziksel $(n,m)$ levha titreşimini temiz bir şekilde azalan sinüs osilatörleri bankasına eşler; böylece <em>tavlanmış yumuşaklık</em> ve <em>soğuk dövülmüş parlaklık</em><code>stiffness</code> arasında geçiş yapmak , kod içinde sertliği ( ) ve azalma oranlarını ayarlamaya indirgenir .</p>
+</div>
+<p>Aşağıdaki Python modeli bu akustik köprüyü net bir şekilde özetliyor: tavlama ve soğuk düzleştirme aşamaları boyunca bakır kap harmonik frekanslarını hesaplıyor ( <code>copper_modal_bank</code>), ardından çekiç darbesi yerleşiminin Chladni düğümleri arasında nasıl seçici olarak eşleştiğini değerlendiriyor ( <code>synthesize_hammer_strike</code>).</p>
+<div class="code-study"><div class="code-study-header"><span class="code-lang">PYTHON</span><span class="code-title">Dövme Bakır Chladni Özdeğerleri ve Modal Sentez Motoru</span></div><pre><code class="language-python"># Craft&amp;Code — Copper Modal Resonator Bank &amp; Work-Hardening Acoustics
+import math
+
+def copper_modal_bank(radius_cm=18.0, work_hardening=0.85, annealed=False):
+    &quot;&quot;&quot;Generates harmonic modal resonances across annealed vs cold-hardened states.&quot;&quot;&quot;
+    # Work-hardening boosts Young&#x27;s modulus stiffness while reducing internal damping
+    stiffness = 0.55 if annealed else (0.95 + 0.45 * work_hardening)
+    base_freq_hz = (420.0 / (radius_cm / 15.0) ** 1.4) * stiffness
+    decay_rate = 3.8 if annealed else (1.15 - 0.35 * work_hardening)
+
+    # Disk eigenmode indices (radial n, angular m) and Chladni pitch ratios
+    mode_ratios = [
+        ((1, 2), 1.00, 1.00),
+        ((2, 3), 2.38, 0.72),
+        ((3, 5), 4.42, 0.46),
+        ((4, 6), 7.15, 0.29),
+    ]
+    modes = []
+    for (n, m), ratio, base_amp in mode_ratios:
+        freq = round(base_freq_hz * ratio, 1)
+        amp = round(base_amp * (0.65 if annealed else 1.0), 3)
+        t60_sec = round(6.91 / (decay_rate * (1.0 + 0.15 * n)), 2)
+        modes.append({&quot;mode&quot;: (n, m), &quot;freq_hz&quot;: freq, &quot;amp&quot;: amp, &quot;decay_t60_s&quot;: t60_sec})
+    return modes
+
+def synthesize_hammer_strike(modes, time_sec, strike_r=0.45, strike_theta=0.3):
+    &quot;&quot;&quot;Evaluates instantaneous acoustic pressure amplitude for a spatial strike point.&quot;&quot;&quot;
+    sample = 0.0
+    for md in modes:
+        n, m = md[&quot;mode&quot;]
+        # Striking straight atop a Chladni nodal line excites zero amplitude for that mode
+        spatial_coupling = abs(math.sin(n * math.pi * strike_r) * math.cos(m * strike_theta))
+        envelope = math.exp(-3.5 * time_sec / max(md[&quot;decay_t60_s&quot;], 0.1))
+        sample += md[&quot;amp&quot;] * spatial_coupling * envelope * math.sin(2.0 * math.pi * md[&quot;freq_hz&quot;] * time_sec)
+    return round(sample, 5)</code></pre></div>
+<p>Dikkat <code>spatial_coupling = abs(math.sin(n * math.pi * strike_r) * math.cos(m * strike_theta))</code>: Düğüm halkasının tam tepesine vurmak, o harmonik sesi temiz bir şekilde bastırır; bu da usta perküsyoncuların ve demircilerin ses tınısını şekillendirmek için çekiç vuruş yarıçapını neden incelikle değiştirdiklerini sayısal olarak ortaya koyar.</p>
+<h2>4. Güncel Uygulamalar ve Bilimsel Vaka Çalışmaları</h2>
+<p>Anadolu'daki tarihi demircilik atölyeleri, modernist kinetik metal heykeller ve öncü akustik hesaplama alanlarında üç belirleyici dönüm noktası bulunmaktadır.</p>
+<h3>Vaka Çalışması 1: Gaziantep ve Kahramanmaraş'ta Toplu Çekiç Poliritmleri</h3>
+<p>Güney Anadolu'nun tarihi bakır çarşılarında, usta ve çırak ekipleri, ortak kazıkların üzerinde devasa dairesel kapları senkronize bir şekilde döverek, yapısal üretimi birbirine kenetlenen <strong>3/4 ve asimetrik aksak poliritmik saatlere</strong> dönüştürüyorlar . Sadece müzikal bir süsleme olmaktan ziyade, senkronize edilmiş alternatif vuruş koreografisi, düzensiz metal gerilimini eşit bir şekilde dengelerken, demircilerin her bir kadranda akustik kristalleşme değişikliklerini net bir şekilde duymalarını sağlıyor.</p>
+<h3>Vaka Çalışması 2: Harry Bertoia — <em>Ses Ortamı</em> Heykelleri (Pensilvanya, 1960–1978)</h3>
+<p>İtalyan-Amerikalı heykeltıraş ve tasarımcı <strong>Harry Bertoia,</strong> olgunluk dönemini Pensilvanya'daki ahırında dikey, şarkı söyleyen çubuklar ve berilyum-bakır gonglar döverek geçirdi ve efsanevi <strong>Sonambient</strong> ses heykellerini üretti. Hoparlör veya elektronik kullanmadan, pirinç ve bakır şaftlar üzerinde ısıl işlem ve dövme uç ağırlıklarını kullanarak, Bertoia yalnızca mikrotonal metalik akustik yoluyla titreşen dokunsal bronz ormanlar yarattı.</p>
+<h3>Vaka Çalışması 3: IRCAM <em>Modalys</em> ve Zimoun'un Mekanik Vurmalı Çalgı Mimarisi</h3>
+<p>Paris'teki <strong>IRCAM'da</strong> <strong>Modalys</strong> , fiziksel sistem tabanlı akustik programlama alanında rehberlik ediyor; Gerçek yapı WAV örneklerinin yerine, ağ geometrisi, kristal sertliği ve vuruş noktalarından sürdürülen, zengin metal tınıları üretir. Eş zamanlı olarak, İsviçreli ses sanatçısı <strong>Zimoun,</strong> üstte gösterilebilen temel DC motoru huş ağaç çubuklarına ve yansıma veren metal plakalara bağlayarak, mekanik darbeleri, eski bir çarşının dayanamayan çekiç darbelerini doğrudan hatırlatan mağara benzeri uzamsal poliritimlere dönüştürülüyor.</p>
+<h2>5. Kritik Sentez: Maddenin Direnci, Kodun Ufukları</h2>
+<p>Dijital DSP motorları, pırıl pırıl bronz gong halkalarını minik çipler üzerinde kusursuz bir şekilde sentezliyor. Ancak stüdyo hoparlörleri, kağıt koniler boyunca ses basıncını düzleştirerek, insan tenine değen ve ısıtılan, elle kaldırılan bir Anadolu bakır kasesinin içinde hissedilir şekilde tutulur, çok basınçlı basınç dalgalarını asla yakalayamaz.</p>
+<p><em>Finansal Programların akustiği, demircilere aydınlatıcı bir analitik ayna sunar; "yorgun bakır zifti"</em> haklarındaki sözlük bilgileri kristal özdeğerlerine ve düğüm haritalarına temiz bir şekilde değiştirilmesi. Gerçek rezonans, soğuk demir kazık disiplininin şeffaf geniş akustikle buluştuğu yerde en keskin şekilde ortaya çıkar.</p>
+<div class="curatorial-box"><span class="badge">Küratör Notu</span>
+<p>Bakırın akustik perdesinin tane sönmesinin habercisi olduğu bir anda, dövülmüş bakırı temiz bir şekilde tekrar kor haline getirmek olsun, ister <code>work_hardening</code>modal rezonans bankalarını kod içinde ayarlanabilir olsun, iki yapımcısı da tek bir yaşayan öğretmene sadakatle kulak verir: <strong>darbeye karşı geri şarkı söyleyen kristal yapı.</strong></p>
+</div>
+<hr class="editorial-divider">
+<h3>Kaynakça ve Daha Fazla Okuma Önerisi</h3>
+<ol>
+<li><strong>Belli, Oktay & Kayaoğlu, İ. Gündağ.</strong> <em>Anadolu'da Türk Bakırcılık Sanatının Gelişimi</em> . Sandoz Kültür Yayınları, İstanbul, 1993.</li>
+<li><strong>Chladni, Ernst Florens Friedrich.</strong> <em>Entdeckungen über die Theorie des Klanges</em> . Weidmanns Erben und Reich, Leipzig, 1787.</li>
+<li><strong>Bilbao, Stefan.</strong> <em>Sayısal Ses Sentezi: Müzik Akustiğinde Sonlu Fark Şemaları ve Simülasyon</em> . Wiley, Chichester, 2009.</li>
+<li><strong>Bertoia, Val ve Bertoia, Celia.</strong> <em>Harry Bertoia'nın Hayatı ve Eserleri</em> . Schiffer Yayıncılık, 2015.</li>
+<li><strong>Adrien, Jean-Marie.</strong> "Eksik Bağlantı: Modal Sentez." <em>Müzik Sinyallerinin Temsilleri</em> , MIT Press, 1991, s. 269–298.</li>
+</ol>
+  </div>
+</article>
+
+<!-- Image Management Modal (Upload, AI Topic Generation, Gallery & Inline Options) -->
+<div id="image-modal" class="modal-overlay">
+  <div class="modal-card" style="max-width: 780px; width: 94%; max-height: 92vh; overflow-y: auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+      <h3 id="image-modal-title" style="margin:0;">🖼️ Görsel Seç, Yükle veya AI ile Üret</h3>
+      <button type="button" onclick="closeImageModal()" style="background:none; border:none; font-size:1.35rem; cursor:pointer; color:var(--text-muted);">✕</button>
+    </div>
+
+    <!-- 3 Modal Tabs -->
+    <div class="image-picker-tabs">
+      <button type="button" id="tab-btn-upload" class="editor-btn active" onclick="switchImageTab('upload')">💻 Bilgisayardan Seç</button>
+      <button type="button" id="tab-btn-ai" class="editor-btn" onclick="switchImageTab('ai')">✨ AI ile Görsel Üret</button>
+      <button type="button" id="tab-btn-gallery" class="editor-btn" onclick="switchImageTab('gallery')">🖼️ Galeri &amp; URL</button>
+    </div>
+
+    <!-- Tab 1: Easy Computer Upload (Click / Drag-Drop / Ctrl+V Paste) -->
+    <div id="tab-upload-content">
+      <input type="file" id="local-file-input" accept="image/*" multiple style="display:none;" onchange="handleLocalFilesSelected(this.files)">
+      <div id="upload-dropzone" class="upload-dropzone" onclick="document.getElementById('local-file-input').click()">
+        <div class="upload-dropzone-icon">📁</div>
+        <div class="upload-dropzone-title">Bilgisayardan Resim Seçin veya Buraya Sürükleyip Bırakın</div>
+        <div class="upload-dropzone-sub">JPG, PNG, WEBP, SVG desteklenir • Panodan yapıştırmak için <code>Ctrl+V</code> de kullanabilirsiniz</div>
+        <button type="button" class="editor-btn primary" onclick="event.stopPropagation(); document.getElementById('local-file-input').click()">
+          <span>📂</span> <span>Dosya Seç</span>
+        </button>
+      </div>
+      <div id="upload-status-msg" style="margin-top:0.75rem; font-size:0.84rem; color:var(--text-secondary); display:none;"></div>
+      <div id="upload-results-grid" class="picker-gallery-grid" style="margin-top:0.85rem; display:none;"></div>
+    </div>
+
+    <!-- Tab 2: Topic-Aware AI Generation -->
+    <div id="tab-ai-content" style="display:none;">
+      <label for="ai-img-prompt">Konu / Sahne Tarifi (Boş bırakırsanız makale konusuna göre otomatik kurgulanır):</label>
+      <textarea id="ai-img-prompt" rows="2" placeholder="Örn: Selçuklu ceviz kündekâri atölyesinde sıcak ışık altında geometrik yıldız geçmeler ve altın vektör çizgileri..."></textarea>
+
+      <div class="ai-prompt-chips" style="margin-top:0.65rem;">
+        <button type="button" class="ai-chip" onclick="applyAiPreset('atelier')">🎨 Atölye &amp; Zanaat Makro</button>
+        <button type="button" class="ai-chip" onclick="applyAiPreset('bridge')">📐 Zanaat + Kod Geometrisi</button>
+        <button type="button" class="ai-chip" onclick="applyAiPreset('museum')">🏛️ Müze Enstalasyonu</button>
+        <button type="button" class="ai-chip" onclick="applyAiPreset('diagram')">🔬 Yapısal Doku &amp; Işık</button>
+      </div>
+
+      <div style="display:flex; gap:0.75rem; align-items:flex-end; flex-wrap:wrap; margin-bottom:0.85rem;">
+        <div style="flex:1; min-width:120px;">
+          <label for="ai-img-count">Adet:</label>
+          <select id="ai-img-count">
+            <option value="1">1 Görsel</option>
+            <option value="2" selected>2 Görsel</option>
+            <option value="3">3 Görsel</option>
+          </select>
+        </div>
+        <div style="flex:1; min-width:140px;">
+          <label for="ai-img-aspect">En-Boy Oranı:</label>
+          <select id="ai-img-aspect">
+            <option value="16:10" selected>16:10 Yatay (Yazı İçi / Kapak)</option>
+            <option value="1:1">1:1 Kare</option>
+            <option value="9:16">9:16 Dikey</option>
+          </select>
+        </div>
+        <button type="button" id="btn-generate-ai-images" class="editor-btn primary" onclick="generateAiArticleImages()" style="padding:0.55rem 1rem;">
+          <span>✨</span> <span>AI Görselleri Üret</span>
+        </button>
+      </div>
+
+      <div id="ai-generate-status" style="font-size:0.84rem; color:var(--text-secondary); margin-bottom:0.6rem; display:none;"></div>
+      <div id="ai-results-grid" class="picker-gallery-grid"></div>
+    </div>
+
+    <!-- Tab 3: Existing Gallery & Custom URL -->
+    <div id="tab-gallery-content" style="display:none;">
+      <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem; flex-wrap:wrap;">
+        <input type="text" id="gallery-search-input" placeholder="Galeride ara..." oninput="filterDynamicGallery(this.value)" style="flex:1; min-width:160px; margin-bottom:0;">
+      </div>
+      <div id="gallery-grid" class="picker-gallery-grid">
+        <!-- Populated via loadDynamicGallery() -->
+      </div>
+      <div style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid var(--border-subtle);">
+        <label for="img-url-input">Veya Doğrudan Görsel Bağlantısı (URL / /images/...):</label>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
+          <input type="text" id="img-url-input" placeholder="https://example.com/image.jpg veya /images/dosya.jpg" value="/images/dovme-bakir-cover.jpg" style="margin-bottom:0; flex:1;">
+          <button type="button" class="editor-btn" onclick="stageCustomUrl()">Önizle</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Staged Selection & Inline Placement Bar -->
+    <div class="staged-preview-bar" id="staged-preview-bar">
+      <div class="staged-preview-top">
+        <img id="staged-thumb" src="/images/dovme-bakir-cover.jpg" alt="Seçilen görsel">
+        <div style="flex:1; min-width:0;">
+          <div id="staged-label" style="font-size:0.84rem; font-weight:600; color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Seçili görsel hazır</div>
+          <div id="staged-url-display" style="font-size:0.74rem; font-family:var(--font-mono); color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">/images/dovme-bakir-cover.jpg</div>
+        </div>
+      </div>
+
+      <div id="inline-meta-fields" style="display:none;">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.65rem; margin-bottom:0.65rem;">
+          <div>
+            <label for="inline-caption-input">Görsel Alt Yazısı (Caption):</label>
+            <input type="text" id="inline-caption-input" placeholder="Görsel açıklaması..." style="margin-bottom:0;">
+          </div>
+          <div>
+            <label for="inline-credit-input">Kredi / Kaynak:</label>
+            <input type="text" id="inline-credit-input" value="Görsel: Craft&Code Stüdyo" style="margin-bottom:0;">
+          </div>
+        </div>
+
+        <div id="inline-position-wrap" style="display:none; margin-bottom:0.65rem;">
+          <label for="inline-position-select">Yazı İçi Konum (Hangi paragraf/başlıktan sonra eklensin?):</label>
+          <select id="inline-position-select"></select>
+          <label style="display:flex; align-items:center; gap:0.45rem; margin-top:0.55rem; font-size:0.82rem; cursor:pointer;">
+            <input type="checkbox" id="inline-sync-both-langs" checked>
+            <span>Hem Türkçe hem İngilizce metne aynı konuma ekle</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="editor-btn" onclick="closeImageModal()">Vazgeç</button>
+        <button type="button" id="apply-staged-btn" class="editor-btn primary" onclick="applyStagedImage()">✅ Uygula &amp; Kaydet</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Floating In-Browser Live Editor Toolbar (Admin / Localhost Only) -->
+<div id="editor-toolbar" class="editor-toolbar" style="display:none;">
+  <a href="/studio.html" class="editor-btn" style="text-decoration:none;">
+    <span>⚡</span>
+    <span>Stüdyo</span>
+  </a>
+
+  <button id="toggle-edit-btn" class="editor-btn" onclick="toggleEditMode()">
+    <span>✏️</span>
+    <span class="lang-tr" id="edit-btn-text-tr">Düzenleme Modunu Aç</span>
+    <span class="lang-en" id="edit-btn-text-en" style="display:none;">Enable Edit Mode</span>
+  </button>
+
+  <button class="editor-btn" onclick="startQuickInlineInsert()">
+    <span>➕</span>
+    <span class="lang-tr">Yazı İçine Görsel Ekle</span>
+    <span class="lang-en" style="display:none;">Insert Inline Image</span>
+  </button>
+
+  <button class="editor-btn" onclick="openImageModal('cover')">
+    <span>🖼️</span>
+    <span class="lang-tr">Kapak Görseli</span>
+    <span class="lang-en" style="display:none;">Cover Image</span>
+  </button>
+
+  <button class="editor-btn primary" onclick="saveAllChanges()">
+    <span>💾</span>
+    <span class="lang-tr">Kaydet</span>
+    <span class="lang-en" style="display:none;">Save</span>
+  </button>
+
+  
+</div>
+
+<script>
+  var isEditing = false;
+  var BASE_PATH_PREFIX = '';
+  var imageModalState = {
+    mode: 'cover', // 'cover' | 'insert' | 'replace-inline'
+    lang: 'tr',
+    afterIndex: 0,
+    figureEl: null,
+    stagedUrl: '/images/dovme-bakir-cover.jpg',
+    stagedAlt: '',
+    galleryCache: []
+  };
+
+  function resolveDisplayUrl(url) {
+    var u = String(url || '').trim();
+    if (!u) return '';
+    if (BASE_PATH_PREFIX && u.indexOf('/images/') === 0) {
+      return BASE_PATH_PREFIX + u;
+    }
+    return u;
+  }
+
+  function normalizeSavedUrl(url) {
+    var u = String(url || '').trim();
+    if (BASE_PATH_PREFIX && u.indexOf(BASE_PATH_PREFIX + '/') === 0) {
+      u = u.slice(BASE_PATH_PREFIX.length);
+    }
+    if (u.indexOf('/images/') === 0 && u.indexOf('?') !== -1) {
+      u = u.split('?')[0];
+    }
+    return u;
+  }
+
+  function getArticleSlug() {
+    var postEl = document.querySelector('article.post');
+    return postEl ? (postEl.getAttribute('data-slug') || '') : '';
+  }
+
+  function toggleEditMode() {
+    isEditing = !isEditing;
+    document.body.classList.toggle('editing-active', isEditing);
+
+    var btn = document.getElementById('toggle-edit-btn');
+    if (btn) btn.classList.toggle('active', isEditing);
+
+    var textTr = isEditing ? 'Düzenlemeyi Bitir' : 'Düzenleme Modunu Aç';
+    var textEn = isEditing ? 'Finish Editing' : 'Enable Edit Mode';
+    var trSpan = document.getElementById('edit-btn-text-tr');
+    var enSpan = document.getElementById('edit-btn-text-en');
+    if (trSpan) trSpan.innerText = textTr;
+    if (enSpan) enSpan.innerText = textEn;
+
+    refreshEditorImageControls();
+
+    var editableTargets = document.querySelectorAll('.editable, .editable-area p, .editable-area h2, .editable-area h3, .editable-area blockquote p, .editable-area figcaption strong, .editable-area figcaption .credit');
+    editableTargets.forEach(function(el) {
+      el.contentEditable = isEditing ? 'true' : 'false';
+    });
+
+    if (isEditing) {
+      showToast('✏️ Düzenleme modu aktif! Paragrafların arasındaki "+ Buraya Görsel Ekle" çizgilerine tıklayabilir veya metni düzenleyebilirsiniz.');
+    }
+  }
+
+  function getDirectContentBlocks(bodyEl) {
+    if (!bodyEl) return [];
+    var blocks = [];
+    Array.prototype.forEach.call(bodyEl.children, function(ch) {
+      if (ch.getAttribute('data-editor-ui') === '1') return;
+      blocks.push(ch);
+    });
+    return blocks;
+  }
+
+  function ensureFigureStructure(fig) {
+    if (!fig) return;
+    var cap = fig.querySelector('figcaption');
+    if (!cap) {
+      cap = document.createElement('figcaption');
+      var strong = document.createElement('strong');
+      var credit = document.createElement('span');
+      credit.className = 'credit';
+      cap.appendChild(strong);
+      cap.appendChild(credit);
+      fig.appendChild(cap);
+    } else {
+      if (!cap.querySelector('strong')) {
+        var existingText = cap.textContent.trim();
+        var s = document.createElement('strong');
+        s.textContent = existingText;
+        cap.insertBefore(s, cap.firstChild);
+      }
+      if (!cap.querySelector('span.credit')) {
+        var c = document.createElement('span');
+        c.className = 'credit';
+        cap.appendChild(c);
+      }
+    }
+    var st = cap.querySelector('strong');
+    var cr = cap.querySelector('span.credit');
+    if (st) st.contentEditable = isEditing ? 'true' : 'false';
+    if (cr) cr.contentEditable = isEditing ? 'true' : 'false';
+  }
+
+  function createInsertSlot(lang, afterIndex) {
+    var slot = document.createElement('div');
+    slot.className = 'inline-insert-slot';
+    slot.setAttribute('data-editor-ui', '1');
+    slot.setAttribute('contenteditable', 'false');
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'inline-insert-btn';
+    btn.innerText = '+ Buraya Görsel Ekle';
+    btn.onclick = function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      openImageModal('insert', { lang: lang, afterIndex: afterIndex });
+    };
+    slot.appendChild(btn);
+    return slot;
+  }
+
+  function moveFigureSibling(fig, direction) {
+    if (!fig || !fig.parentNode) return;
+    var bodyEl = fig.closest('.editable-area');
+    var lang = (bodyEl && bodyEl.id === 'en-body') ? 'en' : 'tr';
+    var parent = fig.parentNode;
+
+    // Collect non-UI element siblings
+    var siblings = Array.prototype.filter.call(parent.children, function(ch) {
+      return ch.getAttribute('data-editor-ui') !== '1';
+    });
+    var idx = siblings.indexOf(fig);
+    if (idx === -1) return;
+
+    if (direction < 0 && idx > 0) {
+      parent.insertBefore(fig, siblings[idx - 1]);
+    } else if (direction > 0 && idx < siblings.length - 1) {
+      parent.insertBefore(siblings[idx + 1], fig);
+    } else {
+      return;
+    }
+    refreshEditorImageControls();
+    saveAllChanges({ keepEditing: true, silentToast: '↕️ Görsel konumu güncellendi ve kaydedildi.' });
+  }
+
+  function createFigureToolbar(fig, lang) {
+    var bar = document.createElement('div');
+    bar.className = 'inline-figure-toolbar';
+    bar.setAttribute('data-editor-ui', '1');
+    bar.setAttribute('contenteditable', 'false');
+
+    var btnReplace = document.createElement('button');
+    btnReplace.type = 'button';
+    btnReplace.innerText = '🔄 Değiştir';
+    btnReplace.title = 'Bu görseli veya altyazıyı değiştir';
+    btnReplace.onclick = function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      openImageModal('replace-inline', { figureEl: fig, lang: lang });
+    };
+
+    var btnUp = document.createElement('button');
+    btnUp.type = 'button';
+    btnUp.innerText = '⬆️';
+    btnUp.title = 'Bir blok yukarı taşı';
+    btnUp.onclick = function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      moveFigureSibling(fig, -1);
+    };
+
+    var btnDown = document.createElement('button');
+    btnDown.type = 'button';
+    btnDown.innerText = '⬇️';
+    btnDown.title = 'Bir blok aşağı taşı';
+    btnDown.onclick = function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      moveFigureSibling(fig, 1);
+    };
+
+    var btnDel = document.createElement('button');
+    btnDel.type = 'button';
+    btnDel.className = 'danger';
+    btnDel.innerText = '🗑️';
+    btnDel.title = 'Görseli yazıdan kaldır';
+    btnDel.onclick = function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!confirm('Bu görseli yazıdan kaldırmak istiyor musunuz?')) return;
+      fig.remove();
+      refreshEditorImageControls();
+      var isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+      if (isLocal) {
+        saveAllChanges({ keepEditing: true, silentToast: '🗑️ Görsel yazıdan kaldırıldı ve kaydedildi.' });
+      } else {
+        showToast('🗑️ Görsel önizlemeden kaldırıldı.');
+      }
+    };
+
+    bar.appendChild(btnReplace);
+    bar.appendChild(btnUp);
+    bar.appendChild(btnDown);
+    bar.appendChild(btnDel);
+    return bar;
+  }
+
+  function refreshEditorImageControls() {
+    ['tr', 'en'].forEach(function(lang) {
+      var bodyEl = document.getElementById(lang + '-body');
+      if (!bodyEl) return;
+
+      bodyEl.querySelectorAll('[data-editor-ui="1"]').forEach(function(ui) {
+        ui.remove();
+      });
+
+      if (!isEditing) {
+        bodyEl.querySelectorAll('figcaption strong, figcaption .credit').forEach(function(el) {
+          el.contentEditable = 'false';
+        });
+        return;
+      }
+
+      var blocks = getDirectContentBlocks(bodyEl);
+      var firstSlot = createInsertSlot(lang, 0);
+      if (blocks.length > 0) {
+        bodyEl.insertBefore(firstSlot, blocks[0]);
+      } else {
+        bodyEl.appendChild(firstSlot);
+      }
+
+      blocks.forEach(function(block, idx) {
+        var slot = createInsertSlot(lang, idx + 1);
+        if (block.nextSibling) {
+          bodyEl.insertBefore(slot, block.nextSibling);
+        } else {
+          bodyEl.appendChild(slot);
+        }
+      });
+
+      bodyEl.querySelectorAll('figure.article-figure').forEach(function(fig) {
+        ensureFigureStructure(fig);
+        fig.appendChild(createFigureToolbar(fig, lang));
+      });
+    });
+  }
+
+  function startQuickInlineInsert() {
+    var activeLang = (typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en' : 'tr';
+    if (!isEditing) {
+      toggleEditMode();
+    }
+
+    var bodyEl = document.getElementById(activeLang + '-body');
+    var blocks = getDirectContentBlocks(bodyEl);
+    var afterIndex = blocks.length > 0 ? 1 : 0;
+
+    var sel = window.getSelection();
+    if (sel && sel.rangeCount > 0 && bodyEl) {
+      var node = sel.anchorNode;
+      while (node && node !== bodyEl) {
+        if (node.parentNode === bodyEl && node.getAttribute && node.getAttribute('data-editor-ui') !== '1') {
+          var foundIdx = blocks.indexOf(node);
+          if (foundIdx !== -1) {
+            afterIndex = foundIdx + 1;
+          }
+          break;
+        }
+        node = node.parentNode;
+      }
+    }
+
+    openImageModal('insert', { lang: activeLang, afterIndex: afterIndex });
+  }
+
+  function populatePositionSelect(lang, selectedIndex) {
+    var selectEl = document.getElementById('inline-position-select');
+    if (!selectEl) return;
+    selectEl.innerHTML = '';
+
+    var bodyEl = document.getElementById(lang + '-body');
+    var blocks = getDirectContentBlocks(bodyEl);
+
+    var optTop = document.createElement('option');
+    optTop.value = '0';
+    optTop.text = '0 — Yazının En Başı (İlk paragrafın üstü)';
+    selectEl.appendChild(optTop);
+
+    blocks.forEach(function(block, idx) {
+      var opt = document.createElement('option');
+      opt.value = String(idx + 1);
+      var tag = block.tagName.toLowerCase();
+      var preview = (block.innerText || block.textContent || '').replace(/\s+/g, ' ').trim();
+      if (tag === 'figure') preview = '[Mevcut Görsel] ' + preview;
+      if (preview.length > 68) preview = preview.slice(0, 68) + '…';
+      opt.text = (idx + 1) + ' — "' + (preview || tag) + '" sonrası';
+      selectEl.appendChild(opt);
+    });
+
+    var targetVal = String(Math.max(0, Math.min(blocks.length, selectedIndex || 0)));
+    selectEl.value = targetVal;
+  }
+
+  function openImageModal(mode, opts) {
+    opts = opts || {};
+    imageModalState.mode = mode || 'cover';
+    imageModalState.lang = opts.lang || ((typeof currentLang !== 'undefined' && currentLang === 'en') ? 'en' : 'tr');
+    imageModalState.afterIndex = typeof opts.afterIndex === 'number' ? opts.afterIndex : 0;
+    imageModalState.figureEl = opts.figureEl || null;
+
+    var titleEl = document.getElementById('image-modal-title');
+    var inlineMetaEl = document.getElementById('inline-meta-fields');
+    var posWrapEl = document.getElementById('inline-position-wrap');
+    var applyBtn = document.getElementById('apply-staged-btn');
+    var capInput = document.getElementById('inline-caption-input');
+    var credInput = document.getElementById('inline-credit-input');
+
+    if (imageModalState.mode === 'insert') {
+      titleEl.innerText = '➕ Yazı İçine Görsel Ekle (' + imageModalState.lang.toUpperCase() + ')';
+      inlineMetaEl.style.display = 'block';
+      posWrapEl.style.display = 'block';
+      applyBtn.innerText = '✅ Yazıya Ekle & Kaydet';
+      populatePositionSelect(imageModalState.lang, imageModalState.afterIndex);
+      capInput.value = '';
+      credInput.value = (imageModalState.lang === 'en') ? 'Visual: Craft&Code Studio' : 'Görsel: Craft&Code Stüdyo';
+      var curCover = normalizeSavedUrl(document.getElementById('cover-img-elem').getAttribute('src'));
+      stageSelectedImage(curCover, 'Mevcut kapak');
+    } else if (imageModalState.mode === 'replace-inline' && imageModalState.figureEl) {
+      titleEl.innerText = '🔄 Yazı İçi Görseli Değiştir';
+      inlineMetaEl.style.display = 'block';
+      posWrapEl.style.display = 'none';
+      applyBtn.innerText = '✅ Görseli Güncelle & Kaydet';
+      var figImg = imageModalState.figureEl.querySelector('img');
+      var figStrong = imageModalState.figureEl.querySelector('figcaption strong');
+      var figCredit = imageModalState.figureEl.querySelector('figcaption span.credit');
+      capInput.value = figStrong ? figStrong.innerText.trim() : '';
+      credInput.value = figCredit ? figCredit.innerText.trim() : '';
+      stageSelectedImage(figImg ? normalizeSavedUrl(figImg.getAttribute('src')) : '', figImg ? figImg.alt : '');
+    } else {
+      titleEl.innerText = '🖼️ Küratöryel Kapak Görseli Yönetimi';
+      inlineMetaEl.style.display = 'none';
+      posWrapEl.style.display = 'none';
+      applyBtn.innerText = '✅ Kapağa Uygula & Kaydet';
+      var cov = normalizeSavedUrl(document.getElementById('cover-img-elem').getAttribute('src'));
+      stageSelectedImage(cov, 'Mevcut kapak görseli');
+    }
+
+    document.getElementById('image-modal').classList.add('open');
+    switchImageTab(imageModalState.mode === 'cover' ? 'gallery' : 'upload');
+  }
+
+  function closeImageModal() {
+    document.getElementById('image-modal').classList.remove('open');
+  }
+
+  function switchImageTab(tab) {
+    document.getElementById('tab-upload-content').style.display = (tab === 'upload') ? 'block' : 'none';
+    document.getElementById('tab-ai-content').style.display = (tab === 'ai') ? 'block' : 'none';
+    document.getElementById('tab-gallery-content').style.display = (tab === 'gallery') ? 'block' : 'none';
+
+    document.getElementById('tab-btn-upload').classList.toggle('active', tab === 'upload');
+    document.getElementById('tab-btn-ai').classList.toggle('active', tab === 'ai');
+    document.getElementById('tab-btn-gallery').classList.toggle('active', tab === 'gallery');
+
+    if (tab === 'gallery') {
+      loadDynamicGallery();
+    }
+  }
+
+  function stageSelectedImage(url, label) {
+    var cleanUrl = normalizeSavedUrl(url);
+    imageModalState.stagedUrl = cleanUrl;
+    imageModalState.stagedAlt = label || '';
+    var thumb = document.getElementById('staged-thumb');
+    var lbl = document.getElementById('staged-label');
+    var urlDisp = document.getElementById('staged-url-display');
+    var urlInput = document.getElementById('img-url-input');
+    if (thumb) thumb.src = resolveDisplayUrl(cleanUrl);
+    if (lbl) lbl.innerText = label || cleanUrl.split('/').pop() || 'Görsel seçildi';
+    if (urlDisp) urlDisp.innerText = cleanUrl;
+    if (urlInput) urlInput.value = cleanUrl;
+
+    if (imageModalState.mode === 'insert') {
+      var capInput = document.getElementById('inline-caption-input');
+      if (capInput && !capInput.value.trim() && label && label.indexOf('Mevcut kapak') === -1) {
+        capInput.value = label;
+      }
+    }
+    highlightSelectedCards();
+  }
+
+  function stageCustomUrl() {
+    var val = document.getElementById('img-url-input').value.trim();
+    if (!val) return;
+    stageSelectedImage(val, 'Özel URL');
+  }
+
+  function highlightSelectedCards() {
+    var target = normalizeSavedUrl(imageModalState.stagedUrl);
+    document.querySelectorAll('#image-modal .picker-gallery-card').forEach(function(card) {
+      var cardUrl = normalizeSavedUrl(card.getAttribute('data-url') || '');
+      card.classList.toggle('selected', Boolean(target && cardUrl === target));
+    });
+  }
+
+  function createPickerCard(imgObj) {
+    var card = document.createElement('div');
+    card.className = 'picker-gallery-card';
+    card.setAttribute('data-url', imgObj.url);
+    card.onclick = function() {
+      stageSelectedImage(imgObj.url, imgObj.name || imgObj.filename);
+    };
+
+    var imgEl = document.createElement('img');
+    imgEl.src = resolveDisplayUrl(imgObj.url);
+    imgEl.alt = imgObj.name || imgObj.filename || '';
+
+    var labelEl = document.createElement('div');
+    labelEl.className = 'card-label';
+    labelEl.title = imgObj.filename || imgObj.name || '';
+    labelEl.innerText = imgObj.name || imgObj.filename || 'Görsel';
+
+    card.appendChild(imgEl);
+    card.appendChild(labelEl);
+    return card;
+  }
+
+  function renderGalleryGrid(images) {
+    var grid = document.getElementById('gallery-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    images.forEach(function(img) {
+      grid.appendChild(createPickerCard(img));
+    });
+    highlightSelectedCards();
+  }
+
+  function filterDynamicGallery(query) {
+    var q = String(query || '').toLowerCase().trim();
+    if (!q) {
+      renderGalleryGrid(imageModalState.galleryCache);
+      return;
+    }
+    var filtered = imageModalState.galleryCache.filter(function(img) {
+      return (img.name + ' ' + img.filename).toLowerCase().indexOf(q) !== -1;
+    });
+    renderGalleryGrid(filtered);
+  }
+
+  function loadDynamicGallery() {
+    fetch('/api/images/list')
+    .then(function(res) { return res.json(); })
+    .then(function(images) {
+      imageModalState.galleryCache = Array.isArray(images) ? images : [];
+      var q = document.getElementById('gallery-search-input');
+      filterDynamicGallery(q ? q.value : '');
+    })
+    .catch(function(err) { console.error('Gallery load error:', err); });
+  }
+
+  function handleLocalFilesSelected(fileList) {
+    if (!fileList || fileList.length === 0) return;
+    var isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    if (!isLocal) {
+      alert('ℹ️ Bilgisayardan görsel yükleme işlemi yerel stüdyo (http://localhost:8008) üzerinden çalışır.');
+      return;
+    }
+
+    var statusEl = document.getElementById('upload-status-msg');
+    var gridEl = document.getElementById('upload-results-grid');
+    statusEl.style.display = 'block';
+    statusEl.innerText = '⏳ Görsel yükleniyor ve hazırlanıyor...';
+
+    var files = Array.prototype.slice.call(fileList).filter(function(f) {
+      return f.type.indexOf('image/') === 0 || /\.(jpg|jpeg|png|webp|svg|gif|bmp)$/i.test(f.name);
+    });
+    if (files.length === 0) {
+      statusEl.innerText = '⚠️ Lütfen geçerli bir resim dosyası seçin.';
+      return;
+    }
+
+    var slug = getArticleSlug();
+    var uploadedCount = 0;
+
+    files.forEach(function(file, idx) {
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        fetch('/api/images/upload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            filename: file.name,
+            data_url: ev.target.result,
+            slug: slug
+          })
+        })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+          if (!data.ok || !data.image) {
+            throw new Error(data.error || 'Yükleme başarısız');
+          }
+          uploadedCount += 1;
+          gridEl.style.display = 'grid';
+          gridEl.insertBefore(createPickerCard(data.image), gridEl.firstChild);
+          if (idx === 0) {
+            stageSelectedImage(data.image.url, data.image.name);
+          }
+          statusEl.innerText = '✅ ' + uploadedCount + ' görsel yüklendi! Alt kısımdan başlık girip yazıya ekleyebilirsiniz.';
+        })
+        .catch(function(err) {
+          statusEl.innerText = '❌ Yükleme hatası: ' + err.message;
+        });
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function applyAiPreset(presetType) {
+    var titleEl = document.getElementById('tr-title');
+    var topicTitle = titleEl ? titleEl.innerText.trim() : getArticleSlug();
+    var promptEl = document.getElementById('ai-img-prompt');
+    var map = {
+      atelier: topicTitle + ' — geleneksel zanaat atölyesinde usta el işçiliği, sıcak ışık ve malzeme dokusu makro fotoğrafı',
+      bridge: topicTitle + ' — kadim zanaat malzemesi ile ince altın/camgöbeği algoritmik vektör geometrisinin birleşimi',
+      museum: topicTitle + ' — çağdaş müze sergisi atmosferinde dramatik aydınlatmalı küratöryel enstalasyon',
+      diagram: topicTitle + ' — yapısal kesit, simetri ve ışık kırılımını vurgulayan yüksek kontrastlı stüdyo kompozisyonu'
+    };
+    if (promptEl) promptEl.value = map[presetType] || topicTitle;
+  }
+
+  function generateAiArticleImages() {
+    var isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    if (!isLocal) {
+      alert('ℹ️ Yapay zekâ görsel üretimi yerel stüdyo (http://localhost:8008) üzerinden yürütülür.');
+      return;
+    }
+
+    var btn = document.getElementById('btn-generate-ai-images');
+    var statusEl = document.getElementById('ai-generate-status');
+    var gridEl = document.getElementById('ai-results-grid');
+
+    var promptVal = (document.getElementById('ai-img-prompt').value || '').trim();
+    var countVal = parseInt(document.getElementById('ai-img-count').value || '2', 10);
+    var aspectVal = document.getElementById('ai-img-aspect').value || '16:10';
+
+    btn.disabled = true;
+    btn.innerHTML = '<span>⏳</span> <span>Üretiliyor...</span>';
+    statusEl.style.display = 'block';
+    statusEl.innerText = '🎨 Konu bağlamı analiz ediliyor ve görseller üretiliyor (birkaç saniye sürebilir)...';
+
+    fetch('/api/studio/generate-images', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        slug: getArticleSlug(),
+        prompt: promptVal,
+        count: countVal,
+        aspect: aspectVal
+      })
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      btn.disabled = false;
+      btn.innerHTML = '<span>✨</span> <span>AI Görselleri Üret</span>';
+      if (!data.ok || !Array.isArray(data.images)) {
+        throw new Error(data.error || 'Görsel üretilemedi');
+      }
+      data.images.forEach(function(imgObj) {
+        gridEl.insertBefore(createPickerCard(imgObj), gridEl.firstChild);
+      });
+      if (data.images.length > 0) {
+        var first = data.images[0];
+        stageSelectedImage(first.url, promptVal ? promptVal.slice(0, 72) : first.name);
+        var engNote = first.engine === 'procedural-atelier'
+          ? ' (Çevrimdışı algoritmik atölye sentezi)'
+          : ' (AI Difüzyon)';
+        statusEl.innerText = '✨ ' + data.images.length + ' görsel üretildi' + engNote + '! Beğendiğinize tıklayıp yazıya ekleyebilirsiniz.';
+      }
+    })
+    .catch(function(err) {
+      btn.disabled = false;
+      btn.innerHTML = '<span>✨</span> <span>AI Görselleri Üret</span>';
+      statusEl.innerText = '❌ Görsel üretimi başarısız: ' + err.message;
+    });
+  }
+
+  function buildFigureElement(url, caption, credit, alt) {
+    var fig = document.createElement('figure');
+    fig.className = 'article-figure';
+
+    var img = document.createElement('img');
+    img.src = resolveDisplayUrl(url);
+    img.alt = alt || caption || 'Craft&Code Görseli';
+    img.setAttribute('loading', 'lazy');
+    fig.appendChild(img);
+
+    var figcap = document.createElement('figcaption');
+    var st = document.createElement('strong');
+    st.innerText = caption || '';
+    var cr = document.createElement('span');
+    cr.className = 'credit';
+    cr.innerText = credit || '';
+    figcap.appendChild(st);
+    figcap.appendChild(cr);
+    fig.appendChild(figcap);
+    return fig;
+  }
+
+  function insertFigureIntoBody(lang, afterIndex, url, caption, credit, alt) {
+    var bodyEl = document.getElementById(lang + '-body');
+    if (!bodyEl) return null;
+
+    var blocks = getDirectContentBlocks(bodyEl);
+    var fig = buildFigureElement(url, caption, credit, alt);
+    var clampedIdx = Math.max(0, Math.min(blocks.length, afterIndex));
+
+    if (clampedIdx === 0) {
+      if (blocks.length > 0) {
+        bodyEl.insertBefore(fig, blocks[0]);
+      } else {
+        bodyEl.appendChild(fig);
+      }
+    } else if (clampedIdx >= blocks.length) {
+      bodyEl.appendChild(fig);
+    } else {
+      bodyEl.insertBefore(fig, blocks[clampedIdx]);
+    }
+    return fig;
+  }
+
+  function applyStagedImage() {
+    var chosenUrl = normalizeSavedUrl(imageModalState.stagedUrl);
+    if (!chosenUrl) {
+      alert('Lütfen önce bir görsel seçin, yükleyin veya üretin.');
+      return;
+    }
+
+    var captionVal = (document.getElementById('inline-caption-input').value || '').trim();
+    var creditVal = (document.getElementById('inline-credit-input').value || '').trim();
+    var isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+    if (imageModalState.mode === 'cover') {
+      document.getElementById('cover-img-elem').src = resolveDisplayUrl(chosenUrl);
+      closeImageModal();
+      if (isLocal) {
+        saveAllChanges({ keepEditing: isEditing, silentToast: '🖼️ Kapak görseli güncellendi ve kaydedildi!' });
+      } else {
+        showToast('🖼️ Kapak görseli güncellendi!');
+      }
+      return;
+    }
+
+    if (imageModalState.mode === 'replace-inline' && imageModalState.figureEl) {
+      var fig = imageModalState.figureEl;
+      ensureFigureStructure(fig);
+      var figImg = fig.querySelector('img');
+      if (figImg) {
+        figImg.src = resolveDisplayUrl(chosenUrl);
+        if (captionVal) figImg.alt = captionVal;
+      }
+      var figStrong = fig.querySelector('figcaption strong');
+      var figCredit = fig.querySelector('figcaption span.credit');
+      if (figStrong) figStrong.innerText = captionVal;
+      if (figCredit) figCredit.innerText = creditVal;
+
+      closeImageModal();
+      refreshEditorImageControls();
+      if (isLocal) {
+        saveAllChanges({ keepEditing: isEditing, silentToast: '🖼️ Yazı içi görsel güncellendi ve kaydedildi!' });
+      } else {
+        showToast('🖼️ Görsel güncellendi!');
+      }
+      return;
+    }
+
+    if (imageModalState.mode === 'insert') {
+      var posSelect = document.getElementById('inline-position-select');
+      var afterIndex = posSelect ? parseInt(posSelect.value || '0', 10) : imageModalState.afterIndex;
+      var syncBoth = document.getElementById('inline-sync-both-langs').checked;
+
+      var inserted = insertFigureIntoBody(
+        imageModalState.lang,
+        afterIndex,
+        chosenUrl,
+        captionVal,
+        creditVal,
+        imageModalState.stagedAlt
+      );
+
+      if (syncBoth) {
+        var otherLang = imageModalState.lang === 'tr' ? 'en' : 'tr';
+        var otherCredit = (otherLang === 'en' && creditVal === 'Görsel: Craft&Code Stüdyo')
+          ? 'Visual: Craft&Code Studio'
+          : creditVal;
+        insertFigureIntoBody(otherLang, afterIndex, chosenUrl, captionVal, otherCredit, imageModalState.stagedAlt);
+      }
+
+      closeImageModal();
+      refreshEditorImageControls();
+      if (inserted && inserted.scrollIntoView) {
+        inserted.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (isLocal) {
+        saveAllChanges({ keepEditing: isEditing, silentToast: '✅ Görsel yazıya eklendi ve kaydedildi!' });
+      } else {
+        showToast('✅ Görsel önizlemeye eklendi!');
+      }
+    }
+  }
+
+  function serializeCleanBodyHtml(bodyId) {
+    var bodyEl = document.getElementById(bodyId);
+    if (!bodyEl) return '';
+    var clone = bodyEl.cloneNode(true);
+    clone.querySelectorAll('[data-editor-ui="1"], .inline-insert-slot, .inline-figure-toolbar').forEach(function(el) {
+      el.remove();
+    });
+    clone.querySelectorAll('[contenteditable]').forEach(function(el) {
+      el.removeAttribute('contenteditable');
+    });
+    return clone.innerHTML;
+  }
+
+  function showToast(msg) {
+    var toast = document.getElementById('toast');
+    toast.innerText = msg;
+    toast.style.display = 'block';
+    setTimeout(function() {
+      toast.style.display = 'none';
+    }, 3500);
+  }
+
+  function saveAllChanges(opts) {
+    opts = opts || {};
+    var isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    if (!isLocal) {
+      alert('ℹ️ Doğrudan metin ve görsel düzenleme işlemleri kendi bilgisayarınızdaki yerel stüdyo (http://localhost:8008) üzerinden yapılır.');
+      return;
+    }
+
+    var slug = getArticleSlug();
+    var coverImg = normalizeSavedUrl(document.getElementById('cover-img-elem').getAttribute('src'));
+
+    var payload = {
+      slug: slug,
+      cover_image: coverImg,
+      tr: {
+        title: document.getElementById('tr-title').innerText.trim(),
+        subtitle: document.getElementById('tr-subtitle').innerText.trim(),
+        caption: document.getElementById('tr-caption').innerText.trim(),
+        credit: document.getElementById('tr-credit').innerText.trim(),
+        html: serializeCleanBodyHtml('tr-body')
+      },
+      en: {
+        title: document.getElementById('en-title').innerText.trim(),
+        subtitle: document.getElementById('en-subtitle').innerText.trim(),
+        caption: document.getElementById('en-caption').innerText.trim(),
+        credit: document.getElementById('en-credit').innerText.trim(),
+        html: serializeCleanBodyHtml('en-body')
+      }
+    };
+
+    fetch('/api/save-draft', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if (data.ok) {
+        showToast(opts.silentToast || '✅ Değişiklikler ve görseller başarıyla dosyaya kaydedildi!');
+        if (isEditing && !opts.keepEditing) toggleEditMode();
+      } else {
+        alert('Kaydetme hatası: ' + (data.error || 'Bilinmeyen hata'));
+      }
+    })
+    .catch(function(err) {
+      console.error(err);
+      alert('Kaydetme hatası: ' + err.message);
+    });
+  }
+
+  function publishCurrentArticle(slug) {
+    var isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    if (!isLocal) {
+      alert('ℹ️ Bu yazı şu an zaten GitHub Pages üzerinde yayındadır.\nYeni taslakları yayına alma ve düzenleme işlemleri kendi bilgisayarınızdaki yerel stüdyo (http://localhost:8008) üzerinden yapılır.');
+      return;
+    }
+
+    if (!confirm('Bu yazıyı onaylayıp yayına almak istiyor musunuz?')) return;
+    fetch('/api/studio/publish', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ slug: slug })
+    })
+    .then(function(res) {
+      if (!res.ok) throw new Error('Sunucu yanıt vermedi (' + res.status + ')');
+      return res.json();
+    })
+    .then(function(data) {
+      if (data.ok) {
+        showToast('🚀 Yazı başarıyla yayına alındı!');
+        setTimeout(function() { window.location.reload(); }, 600);
+      } else {
+        alert('Hata: ' + data.error);
+      }
+    })
+    .catch(function(err) { alert('İşlem başarısız: ' + err.message); });
+  }
+
+  function unpublishCurrentArticle(slug) {
+    var isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    if (!isLocal) {
+      alert('ℹ️ Yazıyı taslağa alma işlemi kendi bilgisayarınızdaki yerel stüdyo (http://localhost:8008) üzerinden yapılır.');
+      return;
+    }
+
+    if (!confirm('Bu yazıyı yayından çekip tekrar taslak moduna almak istiyor musunuz?')) return;
+    fetch('/api/studio/unpublish', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ slug: slug })
+    })
+    .then(function(res) {
+      if (!res.ok) throw new Error('Sunucu yanıt vermedi (' + res.status + ')');
+      return res.json();
+    })
+    .then(function(data) {
+      if (data.ok) {
+        showToast('↩️ Yazı tekrar taslağa alındı.');
+        setTimeout(function() { window.location.reload(); }, 600);
+      } else {
+        alert('Hata: ' + data.error);
+      }
+    })
+    .catch(function(err) { alert('İşlem başarısız: ' + err.message); });
+  }
+
+  // Only display editor controls to the author (localhost or admin)
+  document.addEventListener('DOMContentLoaded', function() {
+    var isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    var isAdmin = isLocal || sessionStorage.getItem('craft_studio_auth') === 'granted' || window.location.search.indexOf('admin=1') !== -1;
+    if (isAdmin) {
+      var tb = document.getElementById('editor-toolbar');
+      if (tb) tb.style.display = 'flex';
+      var imgTrig = document.getElementById('img-change-trigger');
+      if (imgTrig) imgTrig.style.display = 'inline-flex';
+      if (window.location.search.indexOf('edit=1') !== -1 && !isEditing) {
+        toggleEditMode();
+      }
+    }
+
+    // Drag & drop upload support
+    var dropzone = document.getElementById('upload-dropzone');
+    if (dropzone) {
+      dropzone.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+      });
+      dropzone.addEventListener('dragleave', function() {
+        dropzone.classList.remove('dragover');
+      });
+      dropzone.addEventListener('drop', function(e) {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        if (e.dataTransfer && e.dataTransfer.files) {
+          handleLocalFilesSelected(e.dataTransfer.files);
+        }
+      });
+    }
+
+    // Paste image support while modal is open
+    document.addEventListener('paste', function(e) {
+      var modal = document.getElementById('image-modal');
+      if (!modal || !modal.classList.contains('open')) return;
+      if (!e.clipboardData || !e.clipboardData.items) return;
+      var pastedFiles = [];
+      for (var i = 0; i < e.clipboardData.items.length; i++) {
+        var item = e.clipboardData.items[i];
+        if (item.kind === 'file' && item.type.indexOf('image/') === 0) {
+          var f = item.getAsFile();
+          if (f) pastedFiles.push(f);
+        }
+      }
+      if (pastedFiles.length > 0) {
+        e.preventDefault();
+        switchImageTab('upload');
+        handleLocalFilesSelected(pastedFiles);
+      }
+    });
+  });
+</script>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Craft&Code</strong> — Kadim Zanaat & Çağdaş Sanat Araştırmaları
+      </div>
+      <div>
+        <span class="lang-tr">Geleneksel ile güncelin kesiştiği bağımsız araştırma yayını.</span>
+        <span class="lang-en" style="display:none;">An independent publication at the intersection of craft and computation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast-msg">✅ Değişiklikler başarıyla kaydedildi!</div>
+
+  <script>
+    var currentLang = localStorage.getItem('craft_code_lang') || 'tr';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('craft_code_lang', lang);
+      
+      document.querySelectorAll('.lang-tr').forEach(function(el) {
+        el.style.display = (lang === 'tr') ? '' : 'none';
+      });
+      document.querySelectorAll('.lang-en').forEach(function(el) {
+        el.style.display = (lang === 'en') ? '' : 'none';
+      });
+
+      var btnTr = document.getElementById('btn-tr');
+      var btnEn = document.getElementById('btn-en');
+      if (btnTr && btnEn) {
+        if (lang === 'tr') {
+          btnTr.classList.add('active');
+          btnEn.classList.remove('active');
+        } else {
+          btnEn.classList.add('active');
+          btnTr.classList.remove('active');
+        }
+      }
+      document.documentElement.lang = lang;
+
+      var searchInput = document.getElementById('topics-search-input');
+      if (searchInput) {
+        searchInput.placeholder = (lang === 'tr')
+          ? 'Konu, zanaat veya etiket ara...'
+          : 'Search topics, crafts, or tags...';
+      }
+    }
+
+    function normalizeSearchText(str) {
+      return (str || '')
+        .toLocaleLowerCase('tr')
+        .replace(/ç/g, 'c')
+        .replace(/ğ/g, 'g')
+        .replace(/ı/g, 'i')
+        .replace(/ö/g, 'o')
+        .replace(/ş/g, 's')
+        .replace(/ü/g, 'u')
+        .replace(/â/g, 'a')
+        .replace(/î/g, 'i')
+        .replace(/û/g, 'u')
+        .trim();
+    }
+
+    function toggleTopicsMenu(event) {
+      if (event) event.stopPropagation();
+      var dropdown = document.getElementById('topics-dropdown');
+      var trigger = document.getElementById('topics-trigger');
+      var input = document.getElementById('topics-search-input');
+      if (!dropdown || !trigger) return;
+
+      var willOpen = !dropdown.classList.contains('open');
+      dropdown.classList.toggle('open', willOpen);
+      trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+
+      if (willOpen && input) {
+        setTimeout(function() {
+          input.focus();
+          input.select();
+        }, 30);
+      }
+    }
+
+    function closeTopicsMenu() {
+      var dropdown = document.getElementById('topics-dropdown');
+      var trigger = document.getElementById('topics-trigger');
+      if (dropdown) dropdown.classList.remove('open');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    }
+
+    function filterTopicsMenu(rawQuery) {
+      var q = normalizeSearchText(rawQuery);
+      var items = document.querySelectorAll('#topics-list .topics-item');
+      var visibleCount = 0;
+
+      items.forEach(function(item) {
+        var haystack = item.getAttribute('data-search') || '';
+        var match = !q || haystack.indexOf(q) !== -1;
+        item.style.display = match ? '' : 'none';
+        if (match) visibleCount += 1;
+      });
+
+      var emptyEl = document.getElementById('topics-empty');
+      if (emptyEl) {
+        emptyEl.style.display = (visibleCount === 0) ? 'block' : 'none';
+      }
+    }
+
+    function toggleLanguage() {
+      setLanguage(currentLang === 'tr' ? 'en' : 'tr');
+    }
+
+    document.addEventListener('click', function(e) {
+      var dropdown = document.getElementById('topics-dropdown');
+      if (dropdown && dropdown.classList.contains('open') && !dropdown.contains(e.target)) {
+        closeTopicsMenu();
+      }
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeTopicsMenu();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+      setLanguage(currentLang);
+
+      // Studio button is completely hidden from public visitors
+      var isLocal = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+      var isAdmin = isLocal || sessionStorage.getItem('craft_studio_auth') === 'granted' || window.location.search.indexOf('admin=1') !== -1;
+      if (isAdmin) {
+        var sBtn = document.getElementById('nav-studio-btn');
+        if (sBtn) sBtn.style.display = 'inline-flex';
+      }
+    });
+
+    // Secret shortcut: Pressing Ctrl+Shift+S (or Cmd+Shift+S) toggles Studio button
+    document.addEventListener('keydown', function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'S' || e.key === 's')) {
+        var sBtn = document.getElementById('nav-studio-btn');
+        if (sBtn) {
+          sBtn.style.display = (sBtn.style.display === 'none') ? 'inline-flex' : 'none';
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

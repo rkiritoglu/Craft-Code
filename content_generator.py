@@ -7,6 +7,7 @@ and explicit Craft-to-Code structural translations.
 """
 
 import json
+from datetime import datetime
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent
@@ -95,6 +96,240 @@ MASTER_TOPIC_CATALOG = [
         "title_en": "Echoes of the Anvil: Coppersmithing and Algorithmic Acoustic Resonance",
         "thesis": "Bakır levhayı çekiç vuruşlarının ritmiyle sertleştirip form verme zanaatı; fiziksel modelleme sentezi ve mikrotonal rezonans frekanslarıyla çalışan ses heykelleriyle kesişiyor.",
         "cases": "Gaziantep ve Kahramanmaraş Kazancılar Çarşısı çekiç poliritimleri, Harry Bertoia Sonambient, IRCAM Modalys."
+    },
+    {
+        "id": "telkari-fraktal-kafes",
+        "slug": "telkari-ve-algoritmik-kafesler",
+        "category": "Gümüş Telkâri & Fraktal Geometri",
+        "craft_domain": "telkari gumus mardin midyat filigre kafes",
+        "title": "Gümüşün Özyinelemesi: Midyat Telkâri Zanaatı ve Fraktal L-Sistem Kafesleri",
+        "title_en": "Silver Recursion: Anatolian Telkari Filigree and Fractal L-System Lattices",
+        "thesis": "Mardin ve Midyat atölyelerinde iki ince gümüş telin burulup damla ve vav kıvrımlarına bükülmesiyle oluşan kendi kendine yeten kafes strüktürleri; L-sistem büyüme gramerleri ve minimal yüzey optimizasyonuyla aynı kuralları izler.",
+        "thesis_en": "In Mardin and Midyat ateliers, twisting fine silver wires into self-supporting filigree scrolls mirrors Lindenmayer (L-system) growth grammars and computational lattice optimization.",
+        "cases": "Midyat Telkâri Ustaları, Aristid Lindenmayer L-Sistemleri, Neri Oxman & Nervous System Fraktal Takı Tasarımları.",
+        "cases_en": "Midyat Filigree Masters, Aristid Lindenmayer L-Systems, Nervous System Generative Lattice Fabrication.",
+        "cover_image": "/images/dovme-bakir-cover.jpg"
+    },
+    {
+        "id": "mukarnas-parametrik-geometri",
+        "slug": "mukarnas-ve-parametrik-geometri",
+        "category": "Taş Mukarnas & Parametrik Geometri",
+        "craft_domain": "mukarnas tas yontma selcuklu kubbe geometri",
+        "title": "Taşın Özyinelemeli Gökyüzü: Selçuklu Mukarnasları ve İzdüşüm Algoritmaları",
+        "title_en": "Recursive Stone Vaults: Seljuk Muqarnas and Planar Projection Algorithms",
+        "thesis": "İki boyutlu bir düzlemsel şablonun (tumar) katman katman yükselerek üç boyutlu bir kubbe geçişine dönüştüğü Selçuklu mukarnas zanaatı; Gıyaseddin Cemşid el-Kâşî'nin 15. yüzyıl algoritmik tarifinden çağdaş parametrik kabuk çözücülerine uzanır.",
+        "thesis_en": "Seljuk stone muqarnas vaults translate 2D planar projection scrolls into self-supporting 3D stalactite domes—bridging Al-Kashi's 15th-century algorithmic treatise with contemporary parametric shell solvers.",
+        "cases": "Divriği Ulu Camii, Gıyaseddin el-Kâşî Miftâhu'l-Hisâb, Topkapı Tomarı & ETH Block Research Group.",
+        "cases_en": "Divriği Great Mosque, Jamshid al-Kashi's Key of Arithmetic, Topkapi Scroll & ETH Block Research Group.",
+        "cover_image": "/images/selcuklu-cini-cover.jpg"
+    },
+    {
+        "id": "origami-katlama-algoritmalari",
+        "slug": "origami-ve-katlama-algoritmalari",
+        "category": "Origami & Hesaplamalı Katlama",
+        "craft_domain": "origami kirigami kagit katlama geometri",
+        "title": "Düzlemden Hacme: Japon Origami Zanaatı ve Hesaplamalı Katlama Algoritmaları",
+        "title_en": "From Plane to Volume: Origami Craft and Computational Folding Algorithms",
+        "thesis": "Tek bir kesiksiz kâğıt yaprağını kat çizgileriyle karmaşık üç boyutlu mekanizmalara dönüştüren origami ve kirigami; düz-katlanabilirlik teoremleri ve uzay teleskoplarından yumuşak robotiğe uzanan katlama kodlarının temelidir.",
+        "thesis_en": "Origami and kirigami transform uncut sheets into load-bearing 3D mechanisms solely via crease topology—grounding flat-foldability theorems, deployable space arrays, and soft robotic actuators.",
+        "cases": "Koryo Miura (Miura-ori), Robert J. Lang (TreeMaker), Erik Demaine (MIT Computational Origami).",
+        "cases_en": "Koryo Miura (Miura-ori), Robert J. Lang (TreeMaker), Erik Demaine (MIT Computational Origami).",
+        "cover_image": "/images/hat-sanati-cover.jpg"
+    },
+    {
+        "id": "sedefkarlik-yapisal-renk",
+        "slug": "sedefkarlik-ve-yapisal-renk-fotonigi",
+        "category": "Sedefkârlık & Yapısal Renk Fiziği",
+        "craft_domain": "sedef kakma ahsap istiridye isik girisim",
+        "title": "Işığın Kakması: Osmanlı Sedefkârlığı ve İnce Film Girişimi Shaderları",
+        "title_en": "Inlaid Iridescence: Ottoman Mother-of-Pearl Craft and Thin-Film Interference Shaders",
+        "thesis": "Sedefkârların abanoz ve ceviz yüzeylere gömdüğü deniz kabuğu plakalarının gökkuşağı parıltısı boyadan değil, nano ölçekli aragonit katmanlarının ışığı kırmasından gelir; bu da doğrudan fiziksel tabanlı BRDF shader matematiğidir.",
+        "thesis_en": "The iridescence of mother-of-pearl inlaid into walnut and ebony arises not from pigment but from nanoscale aragonite wave interference—directly anticipating thin-film BRDF shaders in computer graphics.",
+        "cases": "Sedefkâr Mehmed Ağa & Sultanahmet Rahleleri, Belcher Nanokristal Sedef Araştırmaları, Thin-Film BRDF Shaderları.",
+        "cases_en": "Sedefkar Mehmed Agha, Belcher Biomineral Nacre Studies, Physically Based Thin-Film BRDF Shaders.",
+        "cover_image": "/images/kundekari-ahsap-cover.jpg"
+    },
+    {
+        "id": "ciltcilik-veri-mimarisi",
+        "slug": "osmanli-ciltciligi-ve-veri-mimarisi",
+        "category": "Şemse Ciltçilik & Bilgi Mimarisi",
+        "craft_domain": "cilt kitap deri semse miklep varak",
+        "title": "Bilginin Deri Zırhı: Osmanlı Şemse Ciltçiliği ve Topolojik Veri Paketleme",
+        "title_en": "Armored Knowledge: Ottoman Bookbinding Architecture and Topological Data Packaging",
+        "thesis": "Şiraze örgüsü, miklep kapağı ve soğuk kalıp şemse basımıyla yüzyıllarca bozulmadan kalan Osmanlı yazma ciltleri; mekanik hata toleransı, katlanabilir bellek mimarisi ve uzun ömürlü veri kapsülleme ilkelerinin fiziksel atasıdır.",
+        "thesis_en": "Ottoman manuscript bindings—uniting sewn shiraze headbands, protective miklep flaps, and blind-tooled leather—embody mechanical fault tolerance, hinge kinematics, and long-horizon archival packaging.",
+        "cases": "Herat ve Saray Nakkaşhanesi Ciltleri, Türk-İslam Şiraze Dikiş Topolojisi, MIT Archival DNA & Cold Storage.",
+        "cases_en": "Herat & Ottoman Court Binderies, Shiraze Structural Sewing Topology, Cold Archival Data Encoding.",
+        "cover_image": "/images/hat-sanati-cover.jpg"
+    },
+    {
+        "id": "tas-baski-fotolitografi",
+        "slug": "litografiden-silikon-fotolitografiye",
+        "category": "Taş Baskı & Silikon Fotolitografi",
+        "craft_domain": "litografi tasbaski baski kimya yariletken",
+        "title": "Yağ ile Suyun Çip Devrimi: Kireçtaşı Litografiden EUV Silikon Fotolitografiye",
+        "title_en": "From Limestone to Silicon: Stone Lithography and Extreme-UV Photolithography",
+        "thesis": "Alois Senefelder'in 1796'da Bavyera kireçtaşında keşfettiği yağ ve suyun birbirini itme kimyası, iki yüzyıl içinde nanometre ölçeğinde işlemci devrelerini ışınla basan silikon fotolitografinin kavramsal ve terminolojik omurgasını kurdu.",
+        "thesis_en": "The oil-and-water repulsion discovered by Alois Senefelder on Bavarian limestone in 1796 evolved directly into the optical resist chemistry printing nanometer transistor masks in modern semiconductor fabs.",
+        "cases": "Alois Senefelder Taş Baskı Atölyesi, Bell Labs Fotoresist Devrimi, ASML EUV Maske Litografisi.",
+        "cases_en": "Alois Senefelder Stone Lithography, Bell Labs Photoresist Chemistry, ASML EUV Mask Lithography.",
+        "cover_image": "/images/selcuklu-cini-cover.jpg"
+    },
+    {
+        "id": "kececilik-stokastik-aglar",
+        "slug": "anadolu-kecesi-ve-stokastik-aglar",
+        "category": "Keçecilik & Stokastik Elyaf Ağları",
+        "craft_domain": "kece yun tepme islak kece stokastik",
+        "title": "Düğüm Olmadan Bağlanmak: Anadolu Keçeciliği ve Stokastik Perkolasyon Ağları",
+        "title_en": "Bonding Without Nodes: Anatolian Felting and Stochastic Percolation Networks",
+        "thesis": "Çözgü ve atkı olmadan, yalnızca yün pullarının ısı, sabun ve ritmik tepme altında rastlantısal kenetlenmesiyle oluşan keçe; dokuma matrisinin aksine perkolasyon teorisi ve rasgele ağ mekaniğiyle modellenir.",
+        "thesis_en": "Unlike gridded weaving, wet wool felting locks microscopic keratin scales through heat, soap, and rhythmic agitation—forming emergent non-woven load networks governed by stochastic percolation theory.",
+        "cases": "Tire ve Afyon Keçe Atölyeleri, Broadbent & Hammersley Perkolasyon Teorisi, Rastgele Lifli Kompozit Simülasyonları.",
+        "cases_en": "Tire and Afyon Felting Workshops, Broadbent & Hammersley Percolation Theory, Random Fiber Network Mechanics.",
+        "cover_image": "/images/weaving-and-code-cover.jpg"
+    },
+    {
+        "id": "igne-oyasi-dugum-teorisi",
+        "slug": "igne-oyasi-ve-topolojik-dugum-teorisi",
+        "category": "İğne Oyası & Düğüm Topolojisi",
+        "craft_domain": "igne oyasi dantel dugum hiperbolik topoloji",
+        "title": "İlmekteki Eğrilik: Anadolu İğne Oyası, Düğüm Teorisi ve Hiperbolik Geometri",
+        "title_en": "Curvature in Every Stitch: Anatolian Needle Lace, Knot Theory, and Hyperbolic Geometry",
+        "thesis": "Tek bir iğne ve ipek iplikle boşlukta üç boyutlu çiçek ve dalgalar ören Anadolu iğne oyası, her ilmekte ilmek sayısını artırarak Öklid dışı hiperbolik yüzeyler ve düğüm değişmezleri inşa eder.",
+        "thesis_en": "Anatolian needle lace constructs rigid three-dimensional petals and ruffles in thin air using a single thread—physically realizing knot invariants and negative-curvature hyperbolic surfaces via stitch-rate expansion.",
+        "cases": "Nallıhan & Gönen İğne Oyaları, Daina Taimina (Hyperbolic Crochet), Veronika Irvine (Tesselace / Bobbin Lace Graphs).",
+        "cases_en": "Nallihan & Gonen Needle Lace, Daina Taimina (Hyperbolic Geometry), Veronika Irvine (Lace Topology Graphs).",
+        "cover_image": "/images/weaving-and-code-cover.jpg"
+    },
+    {
+        "id": "vitray-revzen-radyosite",
+        "slug": "revzen-vitray-ve-isik-radyositesi",
+        "category": "Alçı Revzen & Global Aydınlatma",
+        "craft_domain": "revzen vitray alci cam isik golge",
+        "title": "Alçı Kafesten Işık Taşımına: Osmanlı Revzenleri ve Radyosite Simülasyonları",
+        "title_en": "Luminous Lattices: Ottoman Gypsum Revzen Windows and Radiosity Path Tracing",
+        "thesis": "Osmanlı yapılarındaki çift katmanlı alçı revzen pencereler, güneşin gün içindeki açısına göre renkli camları dışarıdan içeriye hesaplanmış gölge konileriyle süzer; bu optik mimari bilgisayar grafiklerindeki radyosite ve foton taşıma algoritmalarının tarihsel öncüsüdür.",
+        "thesis_en": "Double-layered Ottoman gypsum revzen windows filter angled daylight through sculpted plaster cones and tinted glass—offering an architectural precursor to radiosity and bidirectional path tracing.",
+        "cases": "Süleymaniye Camii Revzen-i Menkuşları, Cornell Box & Radyosite Denklemi, James Kajiya Rendering Equation.",
+        "cases_en": "Suleymaniye Mosque Revzen Windows, Cornell Box & Radiosity Transport, James Kajiya Rendering Equation.",
+        "cover_image": "/images/cam-ufleme-cover.jpg"
+    },
+    {
+        "id": "urushi-lake-katmanlama",
+        "slug": "urushi-lake-ve-cok-katmanli-pbr",
+        "category": "Urushi Lake & PBR Materyal Modelleri",
+        "craft_domain": "urushi lake cila vernik polimer katman",
+        "title": "Özsuyunun Derinliği: Japon Urushi Lake Zanaatı ve Çok Katmanlı PBR Materyaller",
+        "title_en": "Subsurface Depth: Japanese Urushi Lacquerware and Multi-Layer PBR Clearcoat Shaders",
+        "thesis": "Nemli odalarda (muro) günlerce bekletilerek kürlenen onlarca mikro incelikteki urushi reçine katmanı, ışığı yüzeyin altında kırıp geri yansıtır; çağdaş PBR rendering motorlarındaki çok katmanlı clearcoat ve subsurface scattering modelleri bu derinliği koda çevirir.",
+        "thesis_en": "Dozens of micron-thin urushi tree-sap layers cured in humid muro chambers refract and scatter light beneath a glossy top film—mirroring multi-layer clearcoat and subsurface shaders in modern PBR engines.",
+        "cases": "Wajima-nuri Lake Ustaları, Muro Enzim Polimerizasyonu, Disney Principled BRDF & Multi-Lobe Clearcoat Modelleri.",
+        "cases_en": "Wajima-nuri Lacquer Masters, Muro Enzymatic Polymerization, Disney Principled BRDF & Multi-Layer Clearcoat.",
+        "cover_image": "/images/kintsugi-porselen-macro.jpg"
+    },
+    {
+        "id": "luthiyelik-akustik-fea",
+        "slug": "geleneksel-luthiyelik-ve-akustik-fea",
+        "category": "Lüthiyelik & Akustik Optimizasyon",
+        "craft_domain": "lutiye ud keman ses tahtasi balkon akustik",
+        "title": "Ses Tahtasını Dinlemek: Geleneksel Lüthiyelik ve Sonlu Elemanlar (FEA) Akustiği",
+        "title_en": "Tuning the Soundboard: Traditional Lutherie and Finite-Element Acoustic Optimization",
+        "thesis": "Ud ve keman yapımcısının ladin ses tahtasını parmak ucuyla vurarak incelttiği (tap tuning) ve tekne dilimlerini eğdiği süreç; günümüzde sonlu elemanlar analizi (FEA) ile doğal özfrekansları optimize edilen topo-akustik tasarımlarla örtüşür.",
+        "thesis_en": "As luthiers tap-tune spruce soundboards and bend curved oud ribs by ear, they perform iterative structural optimization directly comparable to finite-element eigenmode tuning in computational acoustics.",
+        "cases": "İstanbul Ud Yapım Geleneği & Stradivari Cremona Ekolü, Carleen Hutchins Plaka Modları, Topoloji Optimizasyonuyla Akustik Tasarım.",
+        "cases_en": "Istanbul Oud & Cremona Violin Making, Carleen Hutchins Free-Plate Modes, FEA Topology Acoustic Optimization.",
+        "cover_image": "/images/kundekari-ahsap-cover.jpg"
+    },
+    {
+        "id": "comlekci-carki-nurbs",
+        "slug": "comlekci-carki-ve-nurbs-geometrisi",
+        "category": "Çömlekçi Çarkı & Dönel NURBS Yüzeyler",
+        "craft_domain": "comlek canak cark kil avanos nurbs gcode",
+        "title": "Dönel Simetrinin Hızı: Avanos Çömlekçi Çarkı ve Parametrik NURBS Kil",
+        "title_en": "Velocity of Revolution: Avanos Potter's Wheel and Parametric NURBS Clay Paths",
+        "thesis": "Ayakla döndürülen çarkın merkezkaç ivmesiyle ellerin yukarı doğru çektiği dönel kâse profili, matematikteki yüzey devrimi (surface of revolution) ve NURBS eğrilerinin doğrudan fiziksel karşılığıdır.",
+        "thesis_en": "Rising clay walls sculpted between steady hands and a spinning kick-wheel trace an exact surface of revolution—translating seamlessly into NURBS spline profiles and spiral G-code clay extrusion.",
+        "cases": "Avanos Kızılırmak Çanak Ustaları, Unfold (L'Artisan Électronique), Olivier van Herpt Fonksiyonel 3D Seramik.",
+        "cases_en": "Avanos Kick-Wheel Potters, Unfold (L'Artisan Electronique), Olivier van Herpt Functional 3D Ceramics.",
+        "cover_image": "/images/kintsugi-porselen-macro.jpg"
+    },
+    {
+        "id": "kagit-yapimi-lif-dinamigi",
+        "slug": "el-yapimi-kagit-ve-lif-dinamigi",
+        "category": "Aharlı Kâğıt & Lif Dinamiği",
+        "craft_domain": "kagit ahar washi seluloz lif muhre",
+        "title": "Selülozun Belleği: Aharlı Osmanlı Kâğıdı, Washi ve Hesaplamalı Kâğıt Elektroniği",
+        "title_en": "Memory of Cellulose: Burnished Ottoman Paper, Washi, and Computational Paper Interfaces",
+        "thesis": "Süspansiyon teknesindeki eleğin ritmik sarsılışıyla selüloz liflerini yönlendiren Washi ve yumurta akı-nişastayla mührelenen Osmanlı ahar kâğıdı; hem lif yönelim tensörlerinin hem de esnek kâğıt elektroniğinin zeminini hazırlar.",
+        "thesis_en": "Sifting cellulose fibers in nagashizuki vats and burnishing Ottoman starch-sized sheets with agate stones creates anisotropic fiber tensors that today anchor flexible paper electronics and interactive interfaces.",
+        "cases": "Osmanlı Ahar ve Mühre Zanaatı, Kurotani Washi Geleneği, Jie Qi & MIT High-Low Tech (Electronic Popables).",
+        "cases_en": "Ottoman Ahar Sizing & Agate Burnishing, Kurotani Washi Tradition, Jie Qi & MIT High-Low Tech Paper Computing.",
+        "cover_image": "/images/ebru-cover.jpg"
+    },
+    {
+        "id": "gordes-dugumu-hucresel-otomat",
+        "slug": "gordes-dugumu-ve-hucresel-otomatlar",
+        "category": "Halı Düğümü & Hücresel Otomatlar",
+        "craft_domain": "hali gordes dugum simetri piksel gramer",
+        "title": "Piksellerden Önce İlmekler: Gördes Çift Düğümü, Simetri Grupları ve Hücresel Otomatlar",
+        "title_en": "Knots Before Pixels: Anatolian Gordes Knotting, Wallpaper Groups, and Cellular Automata",
+        "thesis": "Her ilmeği koordinatlı bir voksel gibi bağlanan Türk (Gördes) çift düğümlü halılar; kristalografi simetri gruplarını (wallpaper groups) ve komşu hücre durumuna göre ilerleyen tek boyutlu hücresel otomat kurallarını dokur.",
+        "thesis_en": "Every Turkish Gordes double-knot locks yarn into an addressable physical voxel—encoding crystallographic wallpaper symmetry groups and rule-based 1D cellular automata centuries before bitmap screens.",
+        "cases": "Uşak, Bergama ve Gördes Halı Geometrisi, Belkıs Balpınar Art-Kilim, Stephen Wolfram & Kural 30 Örüntüleri.",
+        "cases_en": "Usak and Gordes Carpet Geometry, Belkis Balpinar Art-Kilims, Wallpaper Groups & 1D Cellular Automata.",
+        "cover_image": "/images/weaving-and-code-cover.jpg"
+    },
+    {
+        "id": "sam-celigi-difuzyon",
+        "slug": "sam-celigi-ve-difuzyon-algoritmalari",
+        "category": "Şam Çeliği & Reaksiyon-Difüzyon",
+        "craft_domain": "sam celigi wootz pota katlama alan turing",
+        "title": "Kılıçtaki Turing Deseni: Wootz Şam Çeliği ve Kaotik Katlama Haritaları",
+        "title_en": "Turing Patterns in Steel: Wootz Damascus Metallurgy and Chaotic Folding Maps",
+        "thesis": "Yüksek karbonlu pota çeliğinin yüzlerce kez ısıtılıp katlanmasıyla ortaya çıkan akışkan su dalgası hareleri; dinamik sistemlerdeki Fırıncı Haritası (Baker's Map) karıştırma kaosunu ve Gray-Scott reaksiyon-difüzyon dalgalarını metalde dondurur.",
+        "thesis_en": "Watered silk ribbons forged inside crucible Wootz Damascus steel crystallize chaotic Baker's Map stretching-and-folding alongside metallic carbide banding akin to reaction-diffusion dynamics.",
+        "cases": "Kadim Pota Çeliği (Wootz), Verhoeven & Pendray Karbür Bantlaşması, Alan Turing Morfogenez & Fırıncı Haritası.",
+        "cases_en": "Crucible Wootz Steel Forging, Verhoeven & Pendray Carbide Banding, Alan Turing Morphogenesis & Baker's Map.",
+        "cover_image": "/images/dovme-bakir-cover.jpg"
+    },
+    {
+        "id": "sepet-oruculugu-filament",
+        "slug": "sepet-oruculugu-ve-robotik-filament",
+        "category": "Sepet Örücülüğü & Robotik Filament",
+        "craft_domain": "sepet orucu hasir kagome egrilik filament",
+        "title": "Eğriliğin Zanaatı: Üç Eksenli Sepet Örücülüğü ve Robotik Filament Sarımı",
+        "title_en": "Weaving Curvature: Triaxial Basketry and Robotic Filament Winding",
+        "thesis": "Saz ve kamış şeritlerini üç eksende örerken şeritler arasına beşgen veya yedigen tekillikler ekleyerek düzlemi kubbe ya da eyer formuna büken sepetçilik; Gauss eğriliği teoremi ve robotik karbon-fiber sarımının doğrudan ilham kaynağıdır.",
+        "thesis_en": "Inserting pentagonal or heptagonal defects into triaxial kagome basket weaving bends flat bamboo strips into doubly curved domes and saddles—embodying Gauss's Theorema Egregium and robotic filament winding.",
+        "cases": "Anadolu Saz-Kamış Sepetçiliği & Japon Kagome Örgüsü, Alison Martin (Triaxial Weave Topologies), ICD/ITKE Stuttgart Filament Pavyonları.",
+        "cases_en": "Kagome Triaxial Basketry, Alison Martin Mathematical Weaving, ICD/ITKE Stuttgart Robotic Filament Pavilions.",
+        "cover_image": "/images/kundekari-ahsap-cover.jpg"
+    },
+    {
+        "id": "minyatur-izometrik-projeksiyon",
+        "slug": "osmanli-minyaturu-ve-izometrik-projeksiyon",
+        "category": "Osmanlı Minyatürü & İzometrik Projeksiyon",
+        "craft_domain": "minyatur nakis projeksiyon aksiyometrik vektor",
+        "title": "Perspektifsiz Hakikat: Osmanlı Minyatürü ve Çok Odaklı İzometrik Projeksiyon",
+        "title_en": "Truth Beyond Perspective: Ottoman Miniature Painting and Parallel Isometric Projection",
+        "thesis": "Rönesans'ın tek kaçış noktalı optik perspektifini reddedip her nesneyi ölçek bozulması olmadan paralel aksonometrik düzlemde gösteren Osmanlı minyatürü; modern CAD tasarımlarının, izometrik oyun motorlarının ve bilgi görselleştirmenin görsel grameridir.",
+        "thesis_en": "Rejecting single-vanishing-point illusion to project cities, interiors, and time simultaneously along parallel oblique planes, Ottoman miniature painting anticipates isometric CAD projections and modern spatial interfaces.",
+        "cases": "Matrakçı Nasuh (Beyân-ı Menâzil) & Nakkaş Levni, Orhan Pamuk Benim Adım Kırmızı, İzometrik CAD & Pixel-Art Projeksiyonları.",
+        "cases_en": "Matrakci Nasuh & Levni Imperial Ateliers, Parallel Oblique Projection Math, Isometric CAD & Spatial Graphics.",
+        "cover_image": "/images/hat-sanati-cover.jpg"
+    },
+    {
+        "id": "usturlap-stereografik-kod",
+        "slug": "usturlap-zanaati-ve-stereografik-projeksiyon",
+        "category": "Usturlap Oymacılığı & Stereografik Projeksiyon",
+        "craft_domain": "usturlap pirinc astronomi stereografik projeksiyon",
+        "title": "Avuçtaki Evren: Pirinç Usturlap Zanaatı ve Stereografik Projeksiyon Algoritmaları",
+        "title_en": "Cosmos in Brass: Astrolabe Engraving and Stereographic Projection Algorithms",
+        "thesis": "Üç boyutlu gök küresini tek bir pirinç disk üzerine daireleri ve açıları bozmadan izdüşüren usturlap oymacılığı; küresel trigonometri, konformal haritacılık ve çağdaş gökyüzü shaderlarının en zarif mekanik bilgisayarıdır.",
+        "thesis_en": "Mapping the three-dimensional celestial vault onto interchangeable engraved brass plates without distorting circles or angles, the medieval astrolabe operates as a conformal analog computer grounded in stereographic projection.",
+        "cases": "İcliyye el-Usturlâbî & El-Bîrûnî Risaleleri, Konformal Stereografik Haritalama, Gerçek Zamanlı Ephemeris & Skybox Shaderları.",
+        "cases_en": "Al-Ijliya & Al-Biruni Astrolabe Treatises, Conformal Stereographic Mapping, Real-Time Ephemeris Shaders.",
+        "cover_image": "/images/dovme-bakir-cover.jpg"
     }
 ]
 
@@ -588,7 +823,9 @@ def init_memory():
         initial_data = {
             "covered_slugs": ["dokuma-tezgahindan-koda"],
             "covered_keywords": ["dokuma", "jakar", "tezgah", "tekstil"],
-            "active_proposals": ["kintsugi-glitch", "ebru-algoritmalar", "selcuklu-cini-3d"]
+            "active_proposals": ["kintsugi-glitch", "ebru-algoritmalar", "selcuklu-cini-3d"],
+            "seen_proposals": [],
+            "dismissed_proposals": [],
         }
         MEMORY_FILE.write_text(json.dumps(initial_data, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -603,69 +840,230 @@ def load_memory():
     init_memory()
     try:
         data = json.loads(MEMORY_FILE.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            data = {}
     except Exception:
-        data = {"covered_slugs": [], "covered_keywords": [], "active_proposals": []}
+        data = {}
+
+    for key in ("covered_slugs", "covered_keywords", "active_proposals", "seen_proposals", "dismissed_proposals"):
+        if not isinstance(data.get(key), list):
+            data[key] = []
 
     # Synchronize with actual files on disk
     disk_slugs = get_covered_slugs()
-    data["covered_slugs"] = list(set(data.get("covered_slugs", [])).union(disk_slugs))
+    data["covered_slugs"] = sorted(set(data["covered_slugs"]).union(disk_slugs))
     return data
 
 def save_memory(data):
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     MEMORY_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
+def get_proposal_stats():
+    """Returns summary counts of catalog topics versus covered and available ones."""
+    mem = load_memory()
+    covered = set(mem.get("covered_slugs", []))
+    dismissed = set(mem.get("dismissed_proposals", []))
+
+    total_catalog = len(MASTER_TOPIC_CATALOG)
+    unwritten = [item for item in MASTER_TOPIC_CATALOG if item["slug"] not in covered]
+    available = [item for item in unwritten if item["id"] not in dismissed]
+    return {
+        "total_catalog": total_catalog,
+        "covered_count": total_catalog - len(unwritten),
+        "unwritten_count": len(unwritten),
+        "available_count": len(available),
+    }
+
 def get_active_proposals():
     mem = load_memory()
     covered = set(mem.get("covered_slugs", []))
+    dismissed = set(mem.get("dismissed_proposals", []))
+    seen = set(mem.get("seen_proposals", []))
 
-    # Retrieve proposal objects from catalog
+    catalog_by_id = {item["id"]: item for item in MASTER_TOPIC_CATALOG}
     active_ids = mem.get("active_proposals", [])
-    results = []
-    for item in MASTER_TOPIC_CATALOG:
-        if item["id"] in active_ids and item["slug"] not in covered:
-            results.append(item)
 
-    # If fewer than 3, refresh to fill
-    if len(results) < 3:
-        results = refresh_proposals()
+    results = []
+    seen_active = set()
+    for tid in active_ids:
+        item = catalog_by_id.get(tid)
+        if item and item["slug"] not in covered and tid not in dismissed and tid not in seen_active:
+            results.append(item)
+            seen_active.add(tid)
+
+    available = [
+        item for item in MASTER_TOPIC_CATALOG
+        if item["slug"] not in covered and item["id"] not in dismissed
+    ]
+    target_count = min(3, len(available))
+
+    if len(results) < target_count:
+        results_ids = {item["id"] for item in results}
+        unseen_fill = [
+            item for item in available
+            if item["id"] not in results_ids and item["id"] not in seen
+        ]
+        seen_fill = [
+            item for item in available
+            if item["id"] not in results_ids and item["id"] in seen
+        ]
+        for item in unseen_fill + seen_fill:
+            results.append(item)
+            results_ids.add(item["id"])
+            if len(results) == target_count:
+                break
+
+        new_active_ids = [item["id"] for item in results]
+        mem["active_proposals"] = new_active_ids
+        seen_list = list(mem.get("seen_proposals", []))
+        for tid in new_active_ids:
+            if tid not in seen_list:
+                seen_list.append(tid)
+        mem["seen_proposals"] = seen_list
+        save_memory(mem)
+    elif [item["id"] for item in results] != active_ids:
+        mem["active_proposals"] = [item["id"] for item in results]
+        save_memory(mem)
 
     return results
 
-def refresh_proposals():
+def refresh_proposals(return_meta=False):
     """
-    Intelligently generates 3 non-overlapping, fresh topic proposals
-    by strictly excluding already written crafts and topics!
+    Intelligently generates up to 3 non-overlapping, fresh topic proposals
+    by strictly excluding already written, dismissed, and recently seen topics.
     """
     mem = load_memory()
     covered = set(mem.get("covered_slugs", []))
-    current_active_ids = set(mem.get("active_proposals", []))
+    dismissed = set(mem.get("dismissed_proposals", []))
+    seen = set(mem.get("seen_proposals", []))
+    current_active_ids = list(mem.get("active_proposals", []))
+    current_active_set = set(current_active_ids)
 
-    # Candidates that have NOT been written yet
-    available_candidates = [
+    unwritten = [
         item for item in MASTER_TOPIC_CATALOG
         if item["slug"] not in covered
     ]
+    available = [
+        item for item in unwritten
+        if item["id"] not in dismissed
+    ]
 
-    # Prioritize candidates not currently active
-    fresh_candidates = [c for c in available_candidates if c["id"] not in current_active_ids]
+    restored_dismissed = False
+    if not available and unwritten:
+        mem["dismissed_proposals"] = []
+        dismissed = set()
+        available = list(unwritten)
+        restored_dismissed = True
 
+    if not available:
+        changed = bool(current_active_ids)
+        mem["active_proposals"] = []
+        save_memory(mem)
+        if return_meta:
+            return {
+                "proposals": [],
+                "count": 0,
+                "total_available": 0,
+                "changed": changed,
+                "cycled": False,
+                "restored_dismissed": restored_dismissed,
+                "exhausted": True,
+                "message": "Katalogdaki tüm konular zaten yazılmış veya taslağa alınmış.",
+            }
+        return []
+
+    target_count = min(3, len(available))
     selected = []
-    for c in fresh_candidates:
-        selected.append(c)
-        if len(selected) == 3:
-            break
+    selected_ids = set()
+    cycled = False
 
-    if len(selected) < 3:
-        for c in available_candidates:
-            if c not in selected:
-                selected.append(c)
-            if len(selected) == 3:
+    # 1. Pick unseen topics not currently shown on the desk
+    for item in available:
+        if item["id"] not in current_active_set and item["id"] not in seen:
+            selected.append(item)
+            selected_ids.add(item["id"])
+            if len(selected) == target_count:
                 break
 
-    mem["active_proposals"] = [s["id"] for s in selected]
+    # 2. If unseen pool is exhausted, start a fresh cycle across non-active topics
+    if len(selected) < target_count:
+        other_not_active = [
+            item for item in available
+            if item["id"] not in current_active_set and item["id"] not in selected_ids
+        ]
+        if other_not_active:
+            cycled = True
+            seen = set()
+            for item in other_not_active:
+                selected.append(item)
+                selected_ids.add(item["id"])
+                if len(selected) == target_count:
+                    break
+
+    # 3. Only if total available is too small to fill 3 distinct slots from outside current_active
+    if len(selected) < target_count:
+        for item in available:
+            if item["id"] not in selected_ids:
+                selected.append(item)
+                selected_ids.add(item["id"])
+                if len(selected) == target_count:
+                    break
+
+    new_active_ids = [s["id"] for s in selected]
+    changed = (set(new_active_ids) != current_active_set) or (new_active_ids != current_active_ids)
+
+    seen_list = [] if cycled else list(mem.get("seen_proposals", []))
+    for tid in new_active_ids:
+        if tid not in seen_list:
+            seen_list.append(tid)
+
+    mem["active_proposals"] = new_active_ids
+    mem["seen_proposals"] = seen_list
     save_memory(mem)
+
+    if return_meta:
+        count = len(selected)
+        total_available = len(available)
+        if restored_dismissed:
+            msg = f"🔄 Kaldırılan öneriler sıfırlandı ve {count} konu önerisi masanıza getirildi! (Havuzda {total_available} konu)"
+        elif not changed:
+            msg = f"ℹ️ Havuzda yalnızca {total_available} keşfedilmemiş konu kaldığı için mevcut {count} öneri korunuyor."
+        elif cycled:
+            msg = f"🔁 Katalogdaki tüm öneriler gezildi; yeni turdan {count} konu önerisi getirildi (Havuzda {total_available} konu)."
+        else:
+            msg = f"✨ {count} yeni ve keşfedilmemiş konu önerisi masanıza getirildi! (Havuzda {total_available} konu)"
+
+        return {
+            "proposals": selected,
+            "count": count,
+            "total_available": total_available,
+            "changed": changed,
+            "cycled": cycled,
+            "restored_dismissed": restored_dismissed,
+            "exhausted": False,
+            "message": msg,
+        }
+
     return selected
+
+def dismiss_proposal(topic_id):
+    """Persists dismissal of a topic proposal so it won't reappear on refresh."""
+    if not isinstance(topic_id, str) or not topic_id.strip():
+        raise ValueError("Missing topic_id")
+    topic_id = topic_id.strip()
+    valid_ids = {item["id"] for item in MASTER_TOPIC_CATALOG}
+    if topic_id not in valid_ids:
+        raise ValueError(f"Unknown topic id: {topic_id}")
+
+    mem = load_memory()
+    if topic_id in mem.get("active_proposals", []):
+        mem["active_proposals"] = [tid for tid in mem["active_proposals"] if tid != topic_id]
+    if topic_id not in mem.get("dismissed_proposals", []):
+        mem.setdefault("dismissed_proposals", []).append(topic_id)
+    save_memory(mem)
+
+def _yaml_escape(value):
+    return str(value or "").replace("\\", "\\\\").replace('"', '\\"').replace("\r\n", " ").replace("\n", " ")
 
 def generate_topic_draft(topic_key):
     """Generates rich bilingual markdown draft files for an approved topic."""
@@ -692,7 +1090,10 @@ def generate_topic_draft(topic_key):
         "kundekari-ve-parametrik-ahsap": "/images/kundekari-ahsap-cover.jpg",
         "dovme-bakir-ve-akustik-rezonans": "/images/dovme-bakir-cover.jpg",
     }
-    cover_image = img_map.get(slug, "/images/kintsugi-porselen-macro.jpg")
+    cover_image = match.get("cover_image") or img_map.get(slug, "/images/kintsugi-porselen-macro.jpg")
+    thesis_en = match.get("thesis_en", match["thesis"])
+    cases_en = match.get("cases_en", match["cases"])
+    today_str = datetime.now().strftime("%Y-%m-%d")
 
     essay = TOPIC_ESSAYS.get(topic_key)
     if essay:
@@ -706,7 +1107,7 @@ def generate_topic_draft(topic_key):
         en_caption = essay["cover_caption_en"]
     else:
         tr_subtitle = match["thesis"]
-        en_subtitle = match["thesis"]
+        en_subtitle = thesis_en
         base_tag = match["category"].split("&")[0].strip()
         tr_tags = json.dumps([base_tag, "Çağdaş Sanat", "Generatif Kod", "Yeni Medya"], ensure_ascii=False)
         en_tags = json.dumps([base_tag, "Contemporary Art", "Generative Code", "New Media"], ensure_ascii=False)
@@ -757,7 +1158,7 @@ Zanaatın bedensel sabrı ile kodun soyutlama gücü buluştuğunda; teknoloji g
 2. **Ingold, Tim.** *Making: Anthropology, Archaeology, Art and Architecture*. Routledge, 2013.
 3. **Craft&Code Araştırma Arşivi**, 2026."""
 
-        en_body = f"""{match['thesis']}
+        en_body = f"""{thesis_en}
 
 ## 1. Historical Roots: Craft Geography and Workshop Lineages
 Every ancient craft represents the vanguard material chemistry, spatial geometry, and tactile intelligence of its epoch—shaped across centuries of disciplined guild inquiry.
@@ -786,7 +1187,7 @@ def craft_parameter_bridge(material_coeff, steps=12):
 ```
 
 ## 4. Contemporary Practice & Case Studies
-{match['cases']}
+{cases_en}
 
 ## 5. Critical Synthesis
 Where traditional craft meets open computation, material empathy anchors technological imagination.
@@ -802,15 +1203,15 @@ When embodied atelier intuition meets formal computational abstraction, neither 
 3. **Craft&Code Editorial Archive**, 2026."""
 
     tr_md = f"""---
-title: "{match['title']}"
-subtitle: "{tr_subtitle}"
-summary: "{match['thesis']}"
-slug: "{slug}"
-date: "2026-11-14"
+title: "{_yaml_escape(match['title'])}"
+subtitle: "{_yaml_escape(tr_subtitle)}"
+summary: "{_yaml_escape(match['thesis'])}"
+slug: "{_yaml_escape(slug)}"
+date: "{today_str}"
 author: "Craft&Code Araştırma Masası"
 tags: {tr_tags}
-cover_image: "{cover_image}"
-cover_caption: "{tr_caption}"
+cover_image: "{_yaml_escape(cover_image)}"
+cover_caption: "{_yaml_escape(tr_caption)}"
 cover_credit: "Görsel: Craft&Code / Yapay Zekâ & Küratöryel Konsept Tasarımı"
 draft: true
 ---
@@ -821,15 +1222,15 @@ draft: true
     tr_file.write_text(tr_md, encoding="utf-8")
 
     en_md = f"""---
-title: "{match['title_en']}"
-subtitle: "{en_subtitle}"
-summary: "{match['thesis']}"
-slug: "{slug}"
-date: "2026-11-14"
+title: "{_yaml_escape(match['title_en'])}"
+subtitle: "{_yaml_escape(en_subtitle)}"
+summary: "{_yaml_escape(thesis_en)}"
+slug: "{_yaml_escape(slug)}"
+date: "{today_str}"
 author: "Craft&Code Editorial Desk"
 tags: {en_tags}
-cover_image: "{cover_image}"
-cover_caption: "{en_caption}"
+cover_image: "{_yaml_escape(cover_image)}"
+cover_caption: "{_yaml_escape(en_caption)}"
 cover_credit: "Visual: Craft&Code / AI & Curatorial Concept Synthesis"
 draft: true
 ---
@@ -842,8 +1243,11 @@ draft: true
     mem = load_memory()
     if slug not in mem["covered_slugs"]:
         mem["covered_slugs"].append(slug)
+        mem["covered_slugs"] = sorted(set(mem["covered_slugs"]))
     if topic_key in mem.get("active_proposals", []):
         mem["active_proposals"].remove(topic_key)
+    if topic_key in mem.get("dismissed_proposals", []):
+        mem["dismissed_proposals"].remove(topic_key)
     save_memory(mem)
 
     return slug

@@ -1,13 +1,14 @@
 {
   "covered_slugs": [
-    "kok-boyacilik-ve-biyo-tasarim",
-    "ebru-ve-sivi-algoritmalar",
     "cam-ufleme-ve-isik-kirilmasi",
+    "dokuma-tezgahindan-koda",
+    "dovme-bakir-ve-akustik-rezonans",
+    "ebru-ve-sivi-algoritmalar",
     "hat-sanati-ve-robotik-kaligrafi",
-    "selcuklu-cini-ve-3d-baski",
-    "kundekari-ve-parametrik-ahsap",
     "kintsugi-ve-dijital-kusur",
-    "dokuma-tezgahindan-koda"
+    "kok-boyacilik-ve-biyo-tasarim",
+    "kundekari-ve-parametrik-ahsap",
+    "selcuklu-cini-ve-3d-baski"
   ],
   "covered_keywords": [
     "dokuma",
@@ -16,6 +17,14 @@
     "tekstil"
   ],
   "active_proposals": [
-    "dovme-bakir-ses"
-  ]
+    "telkari-fraktal-kafes",
+    "mukarnas-parametrik-geometri",
+    "origami-katlama-algoritmalari"
+  ],
+  "seen_proposals": [
+    "telkari-fraktal-kafes",
+    "mukarnas-parametrik-geometri",
+    "origami-katlama-algoritmalari"
+  ],
+  "dismissed_proposals": []
 }

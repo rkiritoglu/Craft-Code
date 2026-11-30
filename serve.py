@@ -5,6 +5,7 @@ Supports in-browser live editing, dynamic gallery, live preview, topic generatio
 """
 
 import argparse
+from datetime import datetime
 import http.server
 import socketserver
 import os
@@ -14,11 +15,14 @@ import re
 import shutil
 import subprocess
 import threading
+import urllib.parse
 import urllib.request
 import webbrowser
 from pathlib import Path
-from build import build_site
-from content_generator import generate_topic_draft, refresh_proposals
+from build import BASE_PATH, build_site, html_to_markdown
+from content_generator import dismiss_proposal, generate_topic_draft, refresh_proposals
+from image_generator import generate_topic_images, save_uploaded_image
+from shorts_generator import get_shorts_storyboard, render_shorts_video, save_shorts_storyboard
 
 ROOT_DIR = Path(__file__).resolve().parent
 DIST_DIR = ROOT_DIR / "dist"
@@ -35,47 +39,56 @@ class CraftCodeHandler(http.server.SimpleHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store, no-cache, must-revalidate')
         super().end_headers()
 
+    def _send_json(self, status_code, payload):
+        self.send_response(status_code)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(json.dumps(payload, ensure_ascii=False).encode('utf-8'))
+
+    def _read_json_body(self):
+        content_len = int(self.headers.get('Content-Length', 0))
+        if content_len <= 0:
+            return {}
+        raw = self.rfile.read(content_len).decode('utf-8')
+        return json.loads(raw) if raw.strip() else {}
+
     def do_GET(self):
-        if self.path in ['/tr', '/tr/', '/en', '/en/']:
+        parsed_url = urllib.parse.urlparse(self.path)
+        route = parsed_url.path
+        qs = urllib.parse.parse_qs(parsed_url.query)
+
+        if route in ['/tr', '/tr/', '/en', '/en/']:
             self.path = '/index.html'
             super().do_GET()
             return
 
-        if self.path == '/api/health':
-            self.send_response(200)
-            self.send_header('Content-Type', 'application/json')
-            self.end_headers()
-            self.wfile.write(json.dumps({"ok": True, "app": "craft-and-code"}).encode('utf-8'))
+        if route == '/api/health':
+            self._send_json(200, {"ok": True, "app": "craft-and-code"})
             return
 
         # Dynamic Gallery API: Returns ALL images in public/images
-        if self.path == '/api/images/list':
+        if route == '/api/images/list':
             try:
                 images = []
                 if IMAGES_DIR.exists():
                     for f in sorted(IMAGES_DIR.iterdir(), key=lambda x: x.stat().st_mtime, reverse=True):
-                        if f.suffix.lower() in ['.jpg', '.jpeg', '.png', '.webp']:
+                        if f.suffix.lower() in ['.jpg', '.jpeg', '.png', '.webp', '.svg']:
                             name = f.stem.replace("-", " ").replace("_", " ").title()
                             images.append({
                                 "url": f"/images/{f.name}",
                                 "name": name,
-                                "filename": f.name
+                                "filename": f.name,
+                                "is_raster": f.suffix.lower() != '.svg'
                             })
 
-                self.send_response(200)
-                self.send_header('Content-Type', 'application/json')
-                self.end_headers()
-                self.wfile.write(json.dumps(images).encode('utf-8'))
+                self._send_json(200, images)
                 return
             except Exception as e:
-                self.send_response(500)
-                self.send_header('Content-Type', 'application/json')
-                self.end_headers()
-                self.wfile.write(json.dumps({"error": str(e)}).encode('utf-8'))
+                self._send_json(500, {"error": str(e)})
                 return
 
         # List all generated Shorts videos
-        if self.path == '/api/studio/list-shorts':
+        if route == '/api/studio/list-shorts':
             try:
                 shorts_list = []
                 v_dir = PUBLIC_DIR / "videos"
@@ -87,16 +100,33 @@ class CraftCodeHandler(http.server.SimpleHTTPRequestHandler):
                         except Exception:
                             pass
                 shorts_list.sort(key=lambda x: x.get("slug", ""))
-                self.send_response(200)
-                self.send_header('Content-Type', 'application/json')
-                self.end_headers()
-                self.wfile.write(json.dumps(shorts_list).encode('utf-8'))
+                self._send_json(200, shorts_list)
                 return
             except Exception as e:
-                self.send_response(500)
-                self.send_header('Content-Type', 'application/json')
-                self.end_headers()
-                self.wfile.write(json.dumps({"error": str(e)}).encode('utf-8'))
+                self._send_json(500, {"error": str(e)})
+                return
+
+        # Get Shorts storyboard & article images for interactive preview/editing
+        if route == '/api/studio/shorts-storyboard':
+            try:
+                slug = (qs.get("slug") or [""])[0].strip()
+                if not slug:
+                    raise ValueError("Slug parametresi eksik.")
+                reset = (qs.get("reset") or ["0"])[0] == "1"
+                storyboard_data = get_shorts_storyboard(slug, force_reset=reset)
+                self._send_json(200, {"ok": True, **storyboard_data})
+                return
+            except Exception as e:
+                self._send_json(500, {"ok": False, "error": str(e)})
+                return
+
+        # Git sync status for one-click GitHub Pages update
+        if route == '/api/studio/git-status':
+            try:
+                self._send_json(200, {"ok": True, **get_git_sync_status()})
+                return
+            except Exception as e:
+                self._send_json(500, {"ok": False, "error": _scrub_git_secrets(str(e))})
                 return
 
         super().do_GET()
@@ -129,21 +159,49 @@ class CraftCodeHandler(http.server.SimpleHTTPRequestHandler):
         # 2. Studio: Refresh Topics with Editorial Memory (No Duplicates)
         if self.path == '/api/studio/refresh-proposals':
             try:
-                refresh_proposals()
+                result = refresh_proposals(return_meta=True)
                 build_site(include_drafts=True)
 
+                payload = {"ok": True, **result}
                 self.send_response(200)
-                self.send_header('Content-Type', 'application/json')
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
                 self.end_headers()
-                self.wfile.write(json.dumps({"ok": True}).encode('utf-8'))
-                print("  🔄 Refreshed topic proposals with non-overlapping themes.")
+                self.wfile.write(json.dumps(payload, ensure_ascii=False).encode('utf-8'))
+                print(f"  🔄 Refreshed topic proposals: {result.get('count', 0)} active ({result.get('total_available', 0)} available).")
                 return
             except Exception as e:
                 print(f"  ❌ Error refreshing topics: {e}")
                 self.send_response(500)
-                self.send_header('Content-Type', 'application/json')
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
                 self.end_headers()
-                self.wfile.write(json.dumps({"ok": False, "error": str(e)}).encode('utf-8'))
+                self.wfile.write(json.dumps({"ok": False, "error": str(e)}, ensure_ascii=False).encode('utf-8'))
+                return
+
+        # 2b. Studio: Persist Dismissed Topic Proposal
+        if self.path == '/api/studio/dismiss-proposal':
+            try:
+                content_len = int(self.headers.get('Content-Length', 0))
+                raw_body = self.rfile.read(content_len).decode('utf-8') if content_len > 0 else "{}"
+                data = json.loads(raw_body)
+                topic_id = data.get('topic_id') if isinstance(data, dict) else None
+                if not isinstance(topic_id, str) or not topic_id.strip():
+                    raise ValueError("Geçerli bir topic_id gönderilmedi.")
+
+                dismiss_proposal(topic_id.strip())
+                build_site(include_drafts=True)
+
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": True, "topic_id": topic_id.strip()}, ensure_ascii=False).encode('utf-8'))
+                print(f"  🗑️ Dismissed topic proposal: {topic_id.strip()}")
+                return
+            except Exception as e:
+                print(f"  ❌ Error dismissing topic proposal: {e}")
+                self.send_response(500)
+                self.send_header('Content-Type', 'application/json; charset=utf-8')
+                self.end_headers()
+                self.wfile.write(json.dumps({"ok": False, "error": str(e)}, ensure_ascii=False).encode('utf-8'))
                 return
 
         # 3. Studio: Delete Topic / Article
@@ -274,43 +332,108 @@ class CraftCodeHandler(http.server.SimpleHTTPRequestHandler):
                 self.wfile.write(json.dumps({"ok": False, "error": str(e)}).encode('utf-8'))
                 return
 
-        # 4c. Studio: Generate YouTube Shorts Video
+        # 4c. Studio: Save Shorts Storyboard (Without Rendering Video Yet)
+        if self.path == '/api/studio/save-shorts-storyboard':
+            try:
+                data = self._read_json_body()
+                slug = (data.get('slug') or '').strip()
+                if not slug:
+                    raise ValueError("Slug parameter missing")
+                category = data.get('category', '')
+                scenes = data.get('scenes')
+                saved = save_shorts_storyboard(slug, category, scenes)
+                self._send_json(200, {"ok": True, **saved})
+                print(f"  🎞️ Saved Shorts storyboard: {slug} ({len(saved['scenes'])} scenes)")
+                return
+            except Exception as e:
+                print(f"  ❌ Error saving Shorts storyboard: {e}")
+                self._send_json(500, {"ok": False, "error": str(e)})
+                return
+
+        # 4d. Studio: Generate YouTube Shorts Video (Supports Custom Storyboard & SEO)
         if self.path == '/api/studio/generate-shorts':
             try:
-                content_len = int(self.headers.get('Content-Length', 0))
-                data = json.loads(self.rfile.read(content_len).decode('utf-8'))
-                slug = data.get('slug')
+                data = self._read_json_body()
+                slug = (data.get('slug') or '').strip()
                 if not slug:
                     raise ValueError("Slug parameter missing")
 
-                from shorts_generator import render_shorts_video
-                meta = render_shorts_video(slug)
+                meta = render_shorts_video(
+                    slug,
+                    custom_storyboard=data.get('storyboard'),
+                    custom_category=data.get('category'),
+                    custom_youtube_title=data.get('youtube_title'),
+                    custom_youtube_description=data.get('youtube_description'),
+                )
                 build_site(include_drafts=True)
 
-                self.send_response(200)
-                self.send_header('Content-Type', 'application/json')
-                self.end_headers()
-                self.wfile.write(json.dumps({"ok": True, "meta": meta}).encode('utf-8'))
+                self._send_json(200, {"ok": True, "meta": meta})
                 print(f"  🎬 Generated YouTube Shorts video: {slug}")
                 return
             except Exception as e:
                 print(f"  ❌ Error generating Shorts: {e}")
-                self.send_response(500)
-                self.send_header('Content-Type', 'application/json')
-                self.end_headers()
-                self.wfile.write(json.dumps({"ok": False, "error": str(e)}).encode('utf-8'))
+                self._send_json(500, {"ok": False, "error": str(e)})
                 return
 
-        # 5. In-Browser Editor: Save Draft Edits
+        # 4e. Image Upload from Computer (Base64 Data URL -> public/images + dist/images)
+        if self.path == '/api/images/upload':
+            try:
+                data = self._read_json_body()
+                filename = data.get('filename', 'image.png')
+                data_url = data.get('data_url', '')
+                slug = data.get('slug', '')
+                img_info = save_uploaded_image(filename, data_url, slug=slug)
+                self._send_json(200, {"ok": True, "image": img_info})
+                print(f"  📤 Uploaded image: {img_info['filename']}")
+                return
+            except Exception as e:
+                print(f"  ❌ Error uploading image: {e}")
+                self._send_json(500, {"ok": False, "error": str(e)})
+                return
+
+        # 4f. Topic-Aware AI Image Generation (+ Offline Procedural Fallback)
+        if self.path == '/api/studio/generate-images':
+            try:
+                data = self._read_json_body()
+                slug = data.get('slug', '')
+                prompt = data.get('prompt', '')
+                count = int(data.get('count', 2) or 2)
+                aspect = data.get('aspect', '16:10')
+                images = generate_topic_images(slug=slug, user_prompt=prompt, count=count, aspect=aspect)
+                self._send_json(200, {"ok": True, "images": images})
+                print(f"  ✨ Generated {len(images)} topic images for '{slug or 'custom'}'")
+                return
+            except Exception as e:
+                print(f"  ❌ Error generating images: {e}")
+                self._send_json(500, {"ok": False, "error": str(e)})
+                return
+
+        # 5. In-Browser Editor: Save Draft Edits (Frontmatter + Inline Body HTML -> Markdown)
         if self.path == '/api/save-draft':
             try:
-                content_len = int(self.headers.get('Content-Length', 0))
-                data = json.loads(self.rfile.read(content_len).decode('utf-8'))
+                data = self._read_json_body()
 
                 slug = data.get('slug')
-                cover_image = data.get('cover_image')
+                cover_image = str(data.get('cover_image') or '').strip()
+                if BASE_PATH and cover_image.startswith(f"{BASE_PATH}/"):
+                    cover_image = cover_image[len(BASE_PATH):]
+                if cover_image.startswith("/images/") and "?" in cover_image:
+                    cover_image = cover_image.split("?", 1)[0]
+
                 tr_data = data.get('tr', {})
                 en_data = data.get('en', {})
+
+                tr_body_md = None
+                if isinstance(tr_data.get("html"), str) and tr_data["html"].strip():
+                    converted = html_to_markdown(tr_data["html"])
+                    if converted.strip():
+                        tr_body_md = converted
+
+                en_body_md = None
+                if isinstance(en_data.get("html"), str) and en_data["html"].strip():
+                    converted = html_to_markdown(en_data["html"])
+                    if converted.strip():
+                        en_body_md = converted
 
                 matches = list(CONTENT_DIR.glob(f"**/{slug}.md"))
                 for m in matches:
@@ -318,45 +441,171 @@ class CraftCodeHandler(http.server.SimpleHTTPRequestHandler):
                         update_markdown_file(m, {
                             "title": tr_data.get("title"),
                             "subtitle": tr_data.get("subtitle"),
-                            "cover_image": cover_image,
+                            "cover_image": cover_image or None,
                             "cover_caption": tr_data.get("caption"),
                             "cover_credit": tr_data.get("credit")
-                        })
+                        }, new_body=tr_body_md)
                     elif "/en/" in str(m):
                         update_markdown_file(m, {
                             "title": en_data.get("title"),
                             "subtitle": en_data.get("subtitle"),
-                            "cover_image": cover_image,
+                            "cover_image": cover_image or None,
                             "cover_caption": en_data.get("caption"),
                             "cover_credit": en_data.get("credit")
-                        })
+                        }, new_body=en_body_md)
 
                 build_site(include_drafts=True)
 
-                self.send_response(200)
-                self.send_header('Content-Type', 'application/json')
-                self.end_headers()
-                self.wfile.write(json.dumps({"ok": True}).encode('utf-8'))
+                self._send_json(200, {"ok": True})
                 print(f"  💾 Saved draft edits: {slug}")
                 return
             except Exception as e:
                 print(f"  ❌ Error saving draft: {e}")
-                self.send_response(500)
-                self.send_header('Content-Type', 'application/json')
-                self.end_headers()
-                self.wfile.write(json.dumps({"ok": False, "error": str(e)}).encode('utf-8'))
+                self._send_json(500, {"ok": False, "error": str(e)})
+                return
+
+        # 6. Studio: One-click Git commit & push to GitHub Pages
+        if self.path == '/api/studio/sync-github':
+            try:
+                data = self._read_json_body()
+                msg = data.get('message', '') if isinstance(data, dict) else ''
+                res = sync_repo_to_github(commit_message=msg)
+                self._send_json(200, {"ok": True, **res})
+                print(f"  ☁️ GitHub sync completed: pushed={res.get('pushed')}")
+                return
+            except Exception as e:
+                err_safe = _scrub_git_secrets(str(e))
+                print(f"  ❌ Error syncing to GitHub: {err_safe}")
+                self._send_json(500, {"ok": False, "error": err_safe})
                 return
 
         self.send_error(404, "Endpoint not found")
 
-def update_markdown_file(filepath, updates):
+
+def _scrub_git_secrets(text):
+    cleaned = re.sub(r"(https?://[^:/@\s]+):[^@\s]+@", r"\1:***@", str(text or ""))
+    cleaned = re.sub(r"\b(?:ghp|github_pat)_[A-Za-z0-9_]+\b", "***", cleaned)
+    return cleaned
+
+
+def _run_git(args, cwd=ROOT_DIR, timeout=45):
+    return subprocess.run(
+        ["git", *args],
+        cwd=str(cwd),
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        timeout=timeout,
+    )
+
+
+def get_git_sync_status(repo_dir=ROOT_DIR):
+    branch_res = _run_git(["branch", "--show-current"], cwd=repo_dir)
+    branch = branch_res.stdout.strip() or "main"
+
+    status_res = _run_git(["status", "--porcelain", "-uall"], cwd=repo_dir)
+    lines = [line for line in status_res.stdout.splitlines() if line.strip()]
+    changed_count = len(lines)
+    changed_files = lines[:20]
+
+    rev_res = _run_git(["rev-list", "--count", "@{u}..HEAD"], cwd=repo_dir)
+    if rev_res.returncode == 0 and rev_res.stdout.strip().isdigit():
+        unpushed_commits = int(rev_res.stdout.strip())
+    else:
+        unpushed_commits = 0
+
+    log_res = _run_git(["log", "-1", "--format=%h • %cr • %s"], cwd=repo_dir)
+    last_commit = _scrub_git_secrets(log_res.stdout.strip()) if log_res.returncode == 0 else ""
+
+    return {
+        "branch": branch,
+        "changed_count": changed_count,
+        "changed_files": changed_files,
+        "unpushed_commits": unpushed_commits,
+        "needs_sync": (changed_count > 0) or (unpushed_commits > 0),
+        "last_commit": last_commit,
+        "live_url": "https://rkiritoglu.github.io/Craft-Code/",
+        "actions_url": "https://github.com/rkiritoglu/Craft-Code/actions",
+    }
+
+
+def sync_repo_to_github(commit_message="", repo_dir=ROOT_DIR, run_build=True):
+    repo_path = Path(repo_dir).resolve()
+    if run_build and repo_path == ROOT_DIR.resolve():
+        build_site(include_drafts=True)
+
+    msg = str(commit_message or "").strip()
+    if not msg:
+        msg = f"Site güncellemesi ({datetime.now().strftime('%Y-%m-%d %H:%M')})"
+
+    status_res = _run_git(["status", "--porcelain", "-uall"], cwd=repo_path)
+    if status_res.returncode != 0:
+        raise RuntimeError(_scrub_git_secrets(status_res.stderr or status_res.stdout or "git status başarısız oldu."))
+
+    dirty_lines = [line for line in status_res.stdout.splitlines() if line.strip()]
+    committed = False
+
+    if dirty_lines:
+        add_res = _run_git(["add", "-A"], cwd=repo_path)
+        if add_res.returncode != 0:
+            raise RuntimeError(_scrub_git_secrets(add_res.stderr or add_res.stdout or "git add başarısız oldu."))
+
+        uname = _run_git(["config", "user.name"], cwd=repo_path).stdout.strip()
+        uemail = _run_git(["config", "user.email"], cwd=repo_path).stdout.strip()
+        commit_cmd = ["commit", "-m", msg]
+        if not uname or not uemail:
+            commit_cmd = [
+                "-c", "user.name=Craft&Code",
+                "-c", "user.email=craftandcode@example.com",
+                "commit", "-m", msg,
+            ]
+        commit_res = _run_git(commit_cmd, cwd=repo_path)
+        if commit_res.returncode != 0:
+            raise RuntimeError(_scrub_git_secrets(commit_res.stderr or commit_res.stdout or "git commit başarısız oldu."))
+        committed = True
+
+    rev_res = _run_git(["rev-list", "--count", "@{u}..HEAD"], cwd=repo_path)
+    if rev_res.returncode == 0 and rev_res.stdout.strip().isdigit():
+        unpushed = int(rev_res.stdout.strip())
+    else:
+        unpushed = 1 if committed else 0
+
+    if not committed and unpushed == 0:
+        return {
+            "pushed": False,
+            "committed": False,
+            "message": "✅ Canlı site zaten güncel; gönderilecek yeni değişiklik yok.",
+            **get_git_sync_status(repo_path),
+        }
+
+    branch = _run_git(["branch", "--show-current"], cwd=repo_path).stdout.strip() or "main"
+    push_res = _run_git(["push", "origin", f"HEAD:{branch}"], cwd=repo_path, timeout=60)
+    if push_res.returncode != 0:
+        _run_git(["pull", "--rebase", "--autostash", "origin", branch], cwd=repo_path, timeout=60)
+        push_res = _run_git(["push", "origin", f"HEAD:{branch}"], cwd=repo_path, timeout=60)
+        if push_res.returncode != 0:
+            raise RuntimeError(_scrub_git_secrets(push_res.stderr or push_res.stdout or "Git push başarısız oldu."))
+
+    short_sha = _run_git(["rev-parse", "--short", "HEAD"], cwd=repo_path).stdout.strip()
+    return {
+        "pushed": True,
+        "committed": committed,
+        "commit": short_sha,
+        "message": "🚀 Değişiklikler GitHub'a gönderildi! Yaklaşık 1 dakika içinde canlı sitede yayınlanacak.",
+        **get_git_sync_status(repo_path),
+    }
+
+def _escape_yaml_scalar(value):
+    return str(value).replace("\\", "\\\\").replace('"', '\\"').replace("\r\n", " ").replace("\n", " ")
+
+def update_markdown_file(filepath, updates, new_body=None):
     text = filepath.read_text(encoding="utf-8")
     fm_match = re.match(r"^---\s*\n(.*?)\n---\s*\n(.*)$", text, re.DOTALL)
     if not fm_match:
         return
 
     fm_lines = fm_match.group(1).splitlines()
-    body = fm_match.group(2)
+    body = (new_body.strip() + "\n") if (isinstance(new_body, str) and new_body.strip()) else fm_match.group(2)
     new_fm_lines = []
     handled_keys = set()
 
@@ -365,14 +614,14 @@ def update_markdown_file(filepath, updates):
             key, val = line.split(":", 1)
             key_strip = key.strip()
             if key_strip in updates and updates[key_strip] is not None:
-                new_fm_lines.append(f'{key_strip}: "{updates[key_strip]}"')
+                new_fm_lines.append(f'{key_strip}: "{_escape_yaml_scalar(updates[key_strip])}"')
                 handled_keys.add(key_strip)
                 continue
         new_fm_lines.append(line)
 
     for k, v in updates.items():
         if k not in handled_keys and v is not None:
-            new_fm_lines.append(f'{k}: "{v}"')
+            new_fm_lines.append(f'{k}: "{_escape_yaml_scalar(v)}"')
 
     new_text = "---\n" + "\n".join(new_fm_lines) + "\n---\n" + body
     filepath.write_text(new_text, encoding="utf-8")
