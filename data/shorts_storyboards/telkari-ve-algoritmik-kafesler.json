@@ -1,0 +1,54 @@
+{
+  "slug": "telkari-ve-algoritmik-kafesler",
+  "category": "Gümüş Telkâri",
+  "scenes": [
+    {
+      "headline": "Gümüşün Özyinelemesi: Telkâri",
+      "caption": "Mardin ve Midyat atölyelerinde iki ince gümüş tel burulup damla ve vav kıvrımlarına dönüştürülür.",
+      "voice": "Mardin ve Midyat ustalarının saç teli inceliğinde gümüşten ördüğü kafesler bir büyüme algoritması olabilir mi?",
+      "image": "telkari-ve-algoritmik-ka-mardin-telkari-1-139373-0da5.jpg",
+      "image_url": "/images/telkari-ve-algoritmik-ka-mardin-telkari-1-139373-0da5.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Mezopotamya'dan Midyat Çarşısına",
+      "caption": "Beş bin yıllık gümüş tel işçiliği, Süryani ve Anadolu ustalarının elinde kendi kendini taşıyan ağlara dönüştü.",
+      "voice": "Beş bin yıllık Mezopotamya mirası, Midyat ustalarının elinde taşıyıcı çerçeveye gerek duymayan dantel strüktürlere evrildi.",
+      "image": "telkari-ve-algoritmik-ka-mardin-telkari-2-204853-1b31.jpg",
+      "image_url": "/images/telkari-ve-algoritmik-ka-mardin-telkari-2-204853-1b31.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Kıvrım Modülleri ve Kaynak Tozu",
+      "caption": "İki burgulu kıl tel haddeden çekilir; damla, mekik ve vav birimleri kükürt ve toz kaynakla birleştirilir.",
+      "voice": "Önce iki gümüş tel burularak örselenir; ardından vav ve damla kıvrımları ısı altında tek parçaya kaynatılır.",
+      "image": "telkari-ve-algoritmik-ka-mardin-telkari-3-353673-c1b2.jpg",
+      "image_url": "/images/telkari-ve-algoritmik-ka-mardin-telkari-3-353673-c1b2.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Fraktal L-Sistem Büyüme Kodu",
+      "caption": "Telkârinin temel kıvrım kuralları, doğadaki dallanmayı üreten Aristid Lindenmayer L-Sistem grameriyle birebir örtüşür.",
+      "voice": "Aynı vav ve damla motifini küçülterek eklemek, yazılımda fraktal El Sistem büyüme kurallarının ta kendisidir.",
+      "image": "telkari-ve-algoritmik-ka-mardin-telkari-1-139373-0da5.jpg",
+      "image_url": "/images/telkari-ve-algoritmik-ka-mardin-telkari-1-139373-0da5.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Minimal Yüzey & Algoritmik Takı",
+      "caption": "Nervous System ve Neri Oxman, hücresel ağları 3D metal baskıyla telkâri hafifliğine taşıyor.",
+      "voice": "Günümüzde üretken tasarım stüdyoları bu hücresel kıvrımları üç boyutlu metal yazıcılarla yeni yapılara dönüştürüyor.",
+      "image": "telkari-ve-algoritmik-ka-mardin-telkari-2-204853-1b31.jpg",
+      "image_url": "/images/telkari-ve-algoritmik-ka-mardin-telkari-2-204853-1b31.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Gümüş Telden Fraktal Koda",
+      "caption": "Midyat telkâri zanaatı ve özyinelemeli kafes geometrisi araştırması Craft & Code'da.",
+      "voice": "İki ince gümüş telden fraktal koda uzanan bu inceleme Craft and Code'da. Takipte kalın.",
+      "image": "telkari-ve-algoritmik-ka-mardin-telkari-3-353673-c1b2.jpg",
+      "image_url": "/images/telkari-ve-algoritmik-ka-mardin-telkari-3-353673-c1b2.jpg",
+      "cta": true
+    }
+  ]
+}

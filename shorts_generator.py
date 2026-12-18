@@ -39,6 +39,9 @@ FONT_SERIF = str(FONTS_DIR / "google-noto/NotoSerif-Bold.ttf")
 WIDTH = 1080
 HEIGHT = 1920
 FPS = 25
+SCENE_LEAD_IN_SEC = 0.15
+SCENE_TAIL_PAD_SEC = 0.20
+MIN_SCENE_DURATION = 1.5
 
 # Color Palette
 COLOR_BG_DARK = (14, 13, 12)
@@ -109,9 +112,9 @@ def generate_ambient_track(duration_sec, output_path):
             sample_r += shimmer
             
             # Fade out at the very end
-            fade_dur = 2.0
-            if t > duration_sec - fade_dur:
-                fade = (duration_sec - t) / fade_dur
+            fade_dur = min(2.0, duration_sec)
+            if fade_dur > 0 and t > duration_sec - fade_dur:
+                fade = max(0.0, (duration_sec - t) / fade_dur)
                 sample_l *= fade
                 sample_r *= fade
                 
@@ -138,6 +141,11 @@ def normalize_phonetics_tr(text):
         ("Jacquard", "Jakar"),
         ("Navier-Stokes", "Navye Stoks"),
         ("Navier Stokes", "Navye Stoks"),
+        ("Raymarching", "Reymarçing"),
+        ("raymarching", "reymarçing"),
+        ("caustics", "kostik"),
+        ("Caustics", "Kostik"),
+        ("METAFONT", "Metafont"),
         ("3D", "üç boyutlu"),
         ("3d", "üç boyutlu"),
         ("Wabi-Sabi", "Vabi Sabi"),
@@ -147,17 +155,64 @@ def normalize_phonetics_tr(text):
         ("Sidewalk", "Saydvolk"),
         ("Peter Lu", "Piitır Lu"),
         ("Sougwen Chung", "Sovgen Çang"),
+        ("Natsai Audrey Chieza", "Natsai Odri Çieza"),
+        ("Faber Futures", "Feybır Fyüçırs"),
+        ("Streptomyces coelicolor", "Streptomiçes selikolor"),
+        ("Streptomyces", "Streptomiçes"),
+        ("Rubia tinctorum", "Rubya tinktorum"),
+        ("Harry Bertoia", "Heri Bertoya"),
+        ("Sonambient", "Sonambiyent"),
+        ("IRCAM", "İrkam"),
+        ("Modalys", "Modalis"),
+        ("Chladni", "Kladni"),
+        ("Zimoun", "Zimun"),
+        ("DOBAG", "Dobag"),
+        ("G3DP", "Ge üç de pe"),
+        ("Studio RAP", "Stüdyo Rap"),
+        ("ETH Zürih", "E te ha Zürih"),
+        ("EPFL", "E pe fe le"),
+        ("Anni Albers", "Ani Albers"),
+        ("Ada Lovelace", "Eyda Lavleys"),
+        ("Phillip Stearns", "Filip Störns"),
+        ("Rachel Sussman", "Reyçıl Sasman"),
+        ("Rosa Menkman", "Roza Menkman"),
+        ("Bouke de Vries", "Buke dö Vris"),
+        ("Neri Oxman", "Neri Oksman"),
+        ("Angelo Barovier", "Ancelo Baroviyer"),
         ("p5.js", "pe beş cey es"),
         ("GLSL shader", "grafik şeydır"),
         ("GLSL", "ce el es el"),
         ("shader", "şeydır"),
+        ("MIT", "Em Ay Ti"),
+        ("pH", "pe haş"),
+        ("Al³⁺", "alüminyum şapı"),
+        ("Fe²⁺", "demir tuzu"),
+        ("Cu²⁺", "bakır tuzu"),
+        ("1100°C", "bin yüz derece"),
+        ("1000°C", "bin derece"),
+        ("650°C", "altı yüz elli derece"),
         ("15. yüzyıl", "on beşinci yüzyıl"),
         ("15. Yüzyıl", "on beşinci yüzyıl"),
+        ("13. yüzyıl", "on üçüncü yüzyıl"),
+        ("13. Yüzyıl", "on üçüncü yüzyıl"),
+        ("16. yüzyıl", "on altıncı yüzyıl"),
+        ("18. yüzyıl", "on sekizinci yüzyıl"),
         ("15.", "on beşinci"),
+        ("13.", "on üçüncü"),
         ("1804'te", "bin sekiz yüz dörtte"),
         ("1804", "bin sekiz yüz dört"),
+        ("1450'lerde", "bin dört yüz ellilerde"),
+        ("1291'de", "bin iki yüz doksan birde"),
+        ("1299", "bin iki yüz doksan dokuz"),
+        ("1251", "bin iki yüz elli bir"),
+        ("1155", "bin yüz elli beş"),
+        ("1981'de", "bin dokuz yüz seksen birde"),
+        ("2007'de", "iki bin yedide"),
+        ("2011'de", "iki bin on birde"),
+        ("2023'te", "iki bin yirmi üçte"),
         ("7 eksenli", "yedi eksenli"),
         ("7 eksen", "yedi eksen"),
+        ("8-bit", "sekiz bit"),
         ("AxiDraw", "Aksi Drov"),
         ("YouTube", "Yuutub"),
         ("Shorts", "Şorts"),
@@ -172,40 +227,196 @@ EDGE_TTS_BIN = ROOT_DIR / ".venv" / "bin" / "edge-tts"
 PIPER_BIN = ROOT_DIR / ".venv" / "bin" / "piper"
 PIPER_MODEL = ROOT_DIR / "models" / "tr_TR-dfki-medium.onnx"
 
-def synthesize_speech(text, output_path):
+DEFAULT_VOICE_ID = "belgesel-erkek"
+
+VOICE_PRESETS = {
+    "belgesel-erkek": {
+        "id": "belgesel-erkek",
+        "label": "🎙️ Belgeselci Erkek — Tok & Dengeli",
+        "gender": "Erkek",
+        "edge_voice": "tr-TR-AhmetNeural",
+        "pitch": "-2Hz",
+        "rate": "-2%",
+        "volume": "+10%",
+        "words_per_sec": 2.00,
+        "ffmpeg_af": "bass=g=3:f=110,equalizer=f=3500:t=q:w=1.0:g=-1.5,acompressor=threshold=-16dB:ratio=2.5:attack=20:release=150,volume=1.15",
+        "description": "Sıcak, tok ve güven veren klasik belgesel anlatımı.",
+    },
+    "neseli-bayan": {
+        "id": "neseli-bayan",
+        "label": "😊 Neşeli Bayan — Enerjik & Sıcak",
+        "gender": "Bayan",
+        "edge_voice": "tr-TR-EmelNeural",
+        "pitch": "+7Hz",
+        "rate": "+5%",
+        "volume": "+10%",
+        "words_per_sec": 2.30,
+        "ffmpeg_af": "equalizer=f=220:t=q:w=1.2:g=1.5,treble=g=2.0:f=4800,acompressor=threshold=-16dB:ratio=2.5:attack=20:release=150,volume=1.15",
+        "description": "Canlı, gülümseyen ve merak uyandıran kadın anlatıcı.",
+    },
+    "kurator-bayan": {
+        "id": "kurator-bayan",
+        "label": "🏛️ Küratör Bayan — Zarif & Akıcı",
+        "gender": "Bayan",
+        "edge_voice": "tr-TR-EmelNeural",
+        "pitch": "+1Hz",
+        "rate": "-2%",
+        "volume": "+10%",
+        "words_per_sec": 2.10,
+        "ffmpeg_af": "equalizer=f=240:t=q:w=1.2:g=1.2,equalizer=f=3600:t=q:w=1.0:g=-1.0,acompressor=threshold=-16dB:ratio=2.5:attack=20:release=150,volume=1.15",
+        "description": "Müze ve sergi rehberi havasında duru kadın sesi.",
+    },
+    "masalsi-bayan": {
+        "id": "masalsi-bayan",
+        "label": "✨ Hikâye Anlatıcısı Bayan — Yumuşak & Şiirsel",
+        "gender": "Bayan",
+        "edge_voice": "tr-TR-EmelNeural",
+        "pitch": "-3Hz",
+        "rate": "-5%",
+        "volume": "+10%",
+        "words_per_sec": 1.95,
+        "ffmpeg_af": "bass=g=2:f=150,equalizer=f=3800:t=q:w=1.0:g=-1.5,acompressor=threshold=-16dB:ratio=2.5:attack=20:release=150,volume=1.15",
+        "description": "Masalsı, yumuşak ve duygusal hikâye anlatımı.",
+    },
+    "hikayeci-erkek": {
+        "id": "hikayeci-erkek",
+        "label": "📖 Derin Anlatıcı Erkek — Gizemli & Ağırlıklı",
+        "gender": "Erkek",
+        "edge_voice": "tr-TR-AhmetNeural",
+        "pitch": "-6Hz",
+        "rate": "-6%",
+        "volume": "+10%",
+        "words_per_sec": 1.88,
+        "ffmpeg_af": "bass=g=4:f=100,equalizer=f=3400:t=q:w=1.0:g=-2.0,acompressor=threshold=-16dB:ratio=2.5:attack=20:release=150,volume=1.15",
+        "description": "Ağırbaşlı, gizemli ve derin sinematik ton.",
+    },
+    "dinamik-erkek": {
+        "id": "dinamik-erkek",
+        "label": "⚡ Dinamik Sunucu Erkek — Canlı & Akıcı",
+        "gender": "Erkek",
+        "edge_voice": "tr-TR-AhmetNeural",
+        "pitch": "+4Hz",
+        "rate": "+5%",
+        "volume": "+10%",
+        "words_per_sec": 2.22,
+        "ffmpeg_af": "bass=g=1.5:f=130,treble=g=1.8:f=4500,acompressor=threshold=-16dB:ratio=2.5:attack=20:release=150,volume=1.15",
+        "description": "Tempolu, modern ve yüksek enerjili anlatım.",
+    },
+}
+
+
+def get_voice_preset(voice_id=None):
+    """Returns the voice preset dictionary matching voice_id, falling back to DEFAULT_VOICE_ID."""
+    key = str(voice_id or "").strip()
+    if key in VOICE_PRESETS:
+        return VOICE_PRESETS[key]
+    return VOICE_PRESETS[DEFAULT_VOICE_ID]
+
+
+def list_voice_presets():
+    """Returns serializable Shorts voice preset metadata for Studio UI selectors."""
+    return [
+        {
+            "id": p["id"],
+            "label": p["label"],
+            "gender": p["gender"],
+            "edge_voice": p["edge_voice"],
+            "words_per_sec": p["words_per_sec"],
+            "description": p["description"],
+        }
+        for p in VOICE_PRESETS.values()
+    ]
+
+
+def synthesize_voice_preview(voice_id=None, sample_text=None):
+    """Synthesizes a temporary MP3 preview for the chosen voice preset and returns raw MP3 bytes."""
+    preset = get_voice_preset(voice_id)
+    text = str(sample_text or "").strip() or (
+        "Merhaba, Craft ve Code atölyesine hoş geldiniz. Bugün kadim zanaatların gizli hikâyesini keşfediyoruz."
+    )
+    phonetic_text = normalize_phonetics_tr(text)
+    if not EDGE_TTS_BIN.exists():
+        raise RuntimeError("Edge-TTS ikili dosyası bulunamadı.")
+
+    with tempfile.TemporaryDirectory(prefix="voice_preview_") as td:
+        mp3_temp = Path(td) / "preview_raw.mp3"
+        mp3_out = Path(td) / "preview_eq.mp3"
+        cmd = [
+            str(EDGE_TTS_BIN),
+            "--voice", preset["edge_voice"],
+            "--pitch", preset["pitch"],
+            "--rate", preset["rate"],
+            "--volume", preset["volume"],
+            "--text", phonetic_text,
+            "--write-media", str(mp3_temp),
+        ]
+        res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=20)
+        if res.returncode != 0 or not mp3_temp.exists() or mp3_temp.stat().st_size <= 500:
+            err = res.stderr.decode("utf-8", errors="ignore").strip()
+            raise RuntimeError(f"Ses önizlemesi oluşturulamadı: {err or 'Bağlantı hatası'}")
+
+        cmd_conv = [
+            "ffmpeg", "-y", "-i", str(mp3_temp),
+            "-af", preset["ffmpeg_af"],
+            "-c:a", "libmp3lame", "-b:a", "128k",
+            str(mp3_out),
+        ]
+        subprocess.run(cmd_conv, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return mp3_out.read_bytes()
+
+
+def _finalize_speech_audio(src_path, af_chain, output_path):
+    """Applies EQ/compression and trims dead leading/trailing silence so scene duration matches spoken audio."""
+    trim_filter = (
+        f"{af_chain},"
+        "silenceremove=start_periods=1:start_duration=0:start_threshold=-50dB,"
+        "areverse,"
+        "silenceremove=start_periods=1:start_duration=0:start_threshold=-50dB,"
+        "areverse"
+    )
+    subprocess.run(
+        ["ffmpeg", "-y", "-i", str(src_path), "-af", trim_filter, str(output_path)],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    if not output_path.exists() or get_audio_duration(output_path) < 0.3:
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", str(src_path), "-af", af_chain, str(output_path)],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+
+
+def synthesize_speech(text, output_path, voice_id=None):
     """
-    Synthesizes authentic, natural, deep male Turkish narration ("tok erkek sesi").
-    1. Primary Engine: Microsoft Neural Voice (tr-TR-AhmetNeural).
-       Provides broadcast-grade human Turkish pronunciation, nuanced pauses, and warm baritone tone.
+    Synthesizes expressive Turkish narration using the selected VOICE_PRESETS profile.
+    1. Primary Engine: Microsoft Neural Voice (Edge-TTS with preset pitch, rate & EQ).
     2. Fallback Engine: Piper Neural TTS (offline ONNX model: tr_TR-dfki-medium).
     """
+    preset = get_voice_preset(voice_id)
     phonetic_text = normalize_phonetics_tr(text)
 
-    # 1. Primary Engine: Microsoft Neural Ahmet (Ultra-realistic natural Turkish male voice)
+    # 1. Primary Engine: Microsoft Neural Voice
     if EDGE_TTS_BIN.exists():
         try:
             mp3_temp = output_path.with_suffix(".mp3")
             cmd = [
                 str(EDGE_TTS_BIN),
-                "--voice", "tr-TR-AhmetNeural",
-                "--pitch", "-2Hz",
-                "--rate", "-2%",
-                "--volume", "+10%",
+                "--voice", preset["edge_voice"],
+                "--pitch", preset["pitch"],
+                "--rate", preset["rate"],
+                "--volume", preset["volume"],
                 "--text", phonetic_text,
                 "--write-media", str(mp3_temp)
             ]
             res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=20)
             if res.returncode == 0 and mp3_temp.exists() and mp3_temp.stat().st_size > 500:
-                # Gentle broadcast warmth without artificial pitch-distortion:
-                cmd_conv = [
-                    "ffmpeg", "-y", "-i", str(mp3_temp),
-                    "-af", "bass=g=3:f=110,equalizer=f=3500:t=q:w=1.0:g=-1.5,acompressor=threshold=-16dB:ratio=2.5:attack=20:release=150,volume=1.15",
-                    str(output_path)
-                ]
-                subprocess.run(cmd_conv, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                _finalize_speech_audio(mp3_temp, preset["ffmpeg_af"], output_path)
                 if mp3_temp.exists():
                     mp3_temp.unlink()
-                print("    ✓ Voice generated with Microsoft Neural Ahmet (Doğal Tok Türkçe Erkek Sesi)")
+                print(f"    ✓ Voice generated with {preset['label']} ({preset['edge_voice']})")
                 return
         except Exception as ee:
             print(f"    [Edge-TTS Notice] {ee}, attempting local fallback...")
@@ -228,12 +439,8 @@ def synthesize_speech(text, output_path):
                 timeout=30
             )
             if res.returncode == 0 and raw_temp.exists() and raw_temp.stat().st_size > 1000:
-                cmd_filter = [
-                    "ffmpeg", "-y", "-i", str(raw_temp),
-                    "-af", "bass=g=4:f=110,equalizer=f=3200:t=q:w=1.0:g=-2,acompressor=threshold=-15dB:ratio=3:attack=15:release=120,volume=1.2",
-                    str(output_path)
-                ]
-                subprocess.run(cmd_filter, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                piper_af = "bass=g=4:f=110,equalizer=f=3200:t=q:w=1.0:g=-2,acompressor=threshold=-15dB:ratio=3:attack=15:release=120,volume=1.2"
+                _finalize_speech_audio(raw_temp, piper_af, output_path)
                 if raw_temp.exists():
                     raw_temp.unlink()
                 print("    ✓ Voice generated with Piper Neural TTS fallback")
@@ -503,39 +710,108 @@ def _heal_truncated_scenes(raw_scenes, default_scenes):
     return healed
 
 
+def _extract_prose_chunks(content):
+    """Extracts clean Turkish narrative sentences grouped under H2 sections for 6-scene fallback storyboards."""
+    cleaned = re.sub(r"^---\s*\n.*?\n---\s*\n", "", content or "", flags=re.DOTALL)
+    cleaned = re.sub(r"```[\s\S]*?```", " ", cleaned)
+    cleaned = re.sub(r":::[a-zA-Z0-9_-]*", " ", cleaned)
+    sections = []
+    cur_title = ""
+    cur_lines = []
+    for line in cleaned.splitlines():
+        st = line.strip()
+        if not st or st.startswith("![") or st.startswith("|") or st in ("---", "***"):
+            continue
+        m_h2 = re.match(r"^##\s+(.+)$", st)
+        if m_h2:
+            if cur_lines:
+                sections.append((cur_title, " ".join(cur_lines)))
+                cur_lines = []
+            cur_title = re.sub(r"^\d+\.\s*", "", m_h2.group(1).strip())
+            continue
+        if st.startswith("#"):
+            continue
+        plain = re.sub(r"\*\*|\*|`|\[([^\]]+)\]\([^)]+\)", lambda m: m.group(1) if m.group(1) else "", st)
+        plain = re.sub(r"^>\s*", "", plain).strip()
+        if len(plain) > 35:
+            cur_lines.append(plain)
+    if cur_lines:
+        sections.append((cur_title, " ".join(cur_lines)))
+    return sections
+
+
+def _pick_spoken_excerpt(text, target_words=16):
+    """Picks 1-2 crisp complete sentences totaling close to target_words (~8-9s spoken per scene)."""
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", " ".join(str(text or "").split())) if len(s.strip()) > 12]
+    if not sents:
+        return ""
+    chosen = []
+    words = 0
+    for s in sents:
+        sw = len(s.split())
+        if chosen and words + sw > target_words + 6:
+            if words < target_words - 4:
+                clauses = re.split(r"[;:]\s+", s)
+                if len(clauses) > 1 and words + len(clauses[0].split()) <= target_words + 8:
+                    chosen.append(clauses[0].rstrip(",;:") + ".")
+            break
+        if not chosen and sw > target_words + 8:
+            # Trim single overly long sentence cleanly at clause punctuation if available
+            clauses = re.split(r"[;:]\s+", s)
+            if len(clauses) > 1 and len(clauses[0].split()) >= 10:
+                return clauses[0].rstrip(",;:") + "."
+        chosen.append(s)
+        words += sw
+        if words >= target_words - 3:
+            break
+    return " ".join(chosen)
+
+
 def build_storyboard(slug, fm, content):
-    """Creates an engaging 4-scene storyboard customized for YouTube Shorts."""
+    """Creates an engaging 6-scene (~60s) storyboard customized for YouTube Shorts."""
     title = fm.get("title", "Craft & Code")
     summary = fm.get("summary", "")
     category = fm.get("tags", "Sanat & Teknoloji")
     if isinstance(category, str) and category.startswith("["):
         category = category.strip("[]'\" ").split(",")[0].strip("'\" ")
-        
-    # Map curated storylines for each craft
+
+    # Curated ~60-second (6-scene, ~94-100 source words -> ~56-60s) storylines
     storyboards = {
         "kintsugi-ve-dijital-kusur": [
             {
                 "headline": "Kırığın Poetikası: Kintsugi",
                 "caption": "Kusuru gizlemek yerine altınla parlatmak... Kırık bir ayıp değil, nesnenin en dürüst hafızasıdır.",
-                "voice": "Kusuru gizlemek yerine altınla parlatmak... Kintsugi ve dijital glitch sanatı.",
+                "voice": "Kusuru gizlemek yerine altınla parlatmak... Kırılan nesne çöpe mi gider, yoksa en dürüst hafızasına mı dönüşür?",
                 "image": "kintsugi-porselen-macro.jpg"
             },
             {
-                "headline": "15. Yüzyıl Japon Felsefesi",
-                "caption": "Wabi-Sabi öğretisinde kırılan çay kasesi altın tozuyla birleştirilir; çatlak nesnenin ruhuna dönüşür.",
-                "voice": "15. yüzyıl Japonya'sında kırılan porselenler altın tozu ve reçineyle onarılırdı. Kırık nesnenin onurlu hafızasıydı.",
+                "headline": "15. Yüzyıl Muromachi & Wabi-Sabi",
+                "caption": "Şogun Ashikaga Yoshimasa'nın çay kâsesi, demir zımbalar yerine altın lake maki-e sanatıyla ölümsüzleşti.",
+                "voice": "On beşinci yüzyılda Şogun Yoşimasa'nın çay kâsesi, metal zımba yerine Vabi Sabi estetiğiyle altınla birleştirildi.",
                 "image": "kintsugi-glitch-cover.jpg"
             },
             {
-                "headline": "Dijital Glitch & Veri Onarımı",
-                "caption": "Yeni medya sanatçıları bozuk 3D ağları ve kayıp pikselleri altın neon hatlarla onararak glitch'i yüceltiyor.",
-                "voice": "Bugün yeni medya sanatçıları, bozuk 3D ağları ve kayıp veri bloklarını altın neon kodlarla onarıyor.",
+                "headline": "Ki-Urushi ve Muro Simyası",
+                "caption": "Urushi reçinesi kuru havada değil, %80 nemli dolaplarda enzimlerle sertleşir; ardından 24 ayar kinpun serpilir.",
+                "voice": "Urushi reçinesi yüzde seksen nemli dolaplarda haftalarca sertleşir; ardından kırığa yirmi dört ayar altın tozu serpilir.",
+                "image": "kintsugi-porselen-macro.jpg"
+            },
+            {
+                "headline": "3D Ağlarda Açık Sınır Kodu",
+                "caption": "3 boyutlu taramalarda tek üçgene ait kenarlar, kırığın topolojik haritasını milimetrik olarak ele verir.",
+                "voice": "Üç boyutlu taramalarda algoritmalar ağdaki açık sınır kenarlarını bularak o yarığı altın poligon dikişiyle mühürler.",
+                "image": "kintsugi-glitch-cover.jpg"
+            },
+            {
+                "headline": "Glitch Art & Kentsel Kintsugi",
+                "caption": "Rosa Menkman dosya hatalarını yüceltirken, Rachel Sussman kent asfaltındaki çatlakları altın reçineyle dolduruyor.",
+                "voice": "Roza Menkman dijital kod hatalarını estetik kılarken, Reyçıl Sasman kent asfaltındaki yaraları altınla onarıyor.",
                 "image": "kintsugi-porselen-macro.jpg"
             },
             {
                 "headline": "Yaralarımızı Kodlamak",
-                "caption": "Geleceğin teknolojisi, geçmişin kırık hafızasını silmeden onunla birlikte inşa edilmelidir.",
-                "voice": "Zanaat ve kodun kesişimindeki tüm araştırmalar Craft and Code'da. Takipte kalın.",
+                "caption": "Kusur nesnenin sonu değil, biricikliğinin başladığı yerdir. Araştırmanın tamamı Craft & Code'da.",
+                "voice": "Kusuru silmeyen bu teknoloji ve zanaat diyaloğu Craft and Code'da. Takipte kalın.",
                 "image": "kintsugi-glitch-cover.jpg",
                 "cta": True
             }
@@ -543,26 +819,38 @@ def build_storyboard(slug, fm, content):
         "dokuma-tezgahindan-koda": [
             {
                 "headline": "Delikli Kartlardan Koda",
-                "caption": "Bilgisayarın ilk somut dili silikonda değil; ahşap bir el dokuma tezgâhında doğdu.",
-                "voice": "İlk bilgisayar kodu silikon çiplerde değil, bir el dokuma tezgâhında yazıldı desek?",
+                "caption": "Bilgisayarın ilk somut dili silikonda değil; ahşap bir el dokuma tezgâhının ikili geriliminde doğdu.",
+                "voice": "İlk bilgisayar kodu silikonda değil, taşradaki ahşap bir el dokuma tezgâhında yazıldı desek?",
                 "image": "weaving-and-code-cover.jpg"
             },
             {
-                "headline": "Jacquard Tezgâhı ve İkili Kod",
-                "caption": "1804'te Joseph Marie Jacquard, delikli kartlarla çözgü ve atkıyı 0 ve 1 ikili sistemine dönüştürdü.",
-                "voice": "Jacquard delikli kartları, kumaş desenlerini sıfır ve bir ikili koduna dönüştüren ilk yazılımdı.",
+                "headline": "Çözgü, Atkı ve İkili Mantık",
+                "caption": "Dikey her çözgü teli, yatay atkı sırasının ya üstündedir (1) ya altında (0); üçüncü durum yoktur.",
+                "voice": "Dokuma saf bir ikili cebirdir. Her çözgü ipliği, mekik geçerken ya yukarı kalkar yani bir, ya sıfır olur.",
                 "image": "weaving-and-code-cover.jpg"
             },
             {
-                "headline": "Dokunan Pikseller & Enstalasyon",
-                "caption": "Çağdaş sanatçılar geleneksel el tezgâhlarında dijital algoritmaları ve veri akışlarını dokuyor.",
-                "voice": "Bugün sanatçılar, pikselleri ve generatif kodları yün ipliklerle fiziksel hafızaya işliyor.",
+                "headline": "Jacquard Tezgâhı & Ada Lovelace",
+                "caption": "1804'te Jacquard delikli kartlarla dokumayı programladı; Ada Lovelace bu mantığı Analitik Motor'a taşıdı.",
+                "voice": "Bin sekiz yüz dörtte Jakar delikli kartları buldu. Eyda Lavleys ise ilk algoritmayı bu tezgâhtan ilhamla kurdu.",
+                "image": "weaving-and-code-cover.jpg"
+            },
+            {
+                "headline": "Örgü Matris Cebiri ve Bauhaus",
+                "caption": "Anni Albers'ın ızgaraları ve tahşiye-armür planı, bugünkü D = L x P x T ikili matris çarpımının ta kendisidir.",
+                "voice": "Bezayağı, dimi ve saten örgüler matris cebriyle hesaplanır. Pikseller, dokuma ilmeklerinin doğrudan sayısal torunudur.",
+                "image": "weaving-and-code-cover.jpg"
+            },
+            {
+                "headline": "İşlemeli 8-Bit Bilgisayar",
+                "caption": "Ebru Kurbak bakır iplikle 8-bit bilgisayar örerken, Phillip Stearns RAM çökmelerini yün halılara dokuyor.",
+                "voice": "Ebru Kurbak iletken ipliklerle nakışlı bilgisayar örerken, Filip Störns bellek çökmelerini yüne dokuyor.",
                 "image": "weaving-and-code-cover.jpg"
             },
             {
                 "headline": "Kadim Zanaat & Sayısal Gelecek",
-                "caption": "Dokuma ve hesaplamalı sanatın kadim bağlarını keşfetmek için bizi takip edin.",
-                "voice": "Zanaat ile kodun büyüleyici hikâyesi Craft and Code'da. Takipte kalın.",
+                "caption": "Geçmiş ile gelecek, aynı kumaşın çözgüsü ve atkısıdır. Araştırmanın tamamı Craft & Code'da.",
+                "voice": "İplikten koda uzanan bu büyüleyici hikâye Craft and Code'da. Bizi takip edin.",
                 "image": "weaving-and-code-cover.jpg",
                 "cta": True
             }
@@ -570,26 +858,38 @@ def build_storyboard(slug, fm, content):
         "selcuklu-cini-ve-3d-baski": [
             {
                 "headline": "Parametrik Selçuklu Çinisi",
-                "caption": "Batı'dan 500 yıl önce keşfedilen girih geometrisi, bugün robotik 3D kil ekstrüzyonu ile birleşiyor.",
-                "voice": "Selçuklu ustalarının yüzyıllar önce keşfettiği geometri, robotik 3D kil baskıyla yeniden doğuyor.",
+                "caption": "Batı'dan 500 yıl önce keşfedilen girih geometrisi, bugün robotik 3D kil baskısıyla yeniden doğuyor.",
+                "voice": "Selçuklu ustalarının beş yüz yıl önce çözdüğü geometri, bugün robotik üç boyutlu kil yazıcılarla canlanıyor.",
                 "image": "selcuklu-cini-cover.jpg"
             },
             {
-                "headline": "Yarı-Kristal Girih Matematiği",
-                "caption": "Harvard fizikçisi Peter Lu, Selçuklu çinilerinde modern Penrose karolarından yüzyıllar önce yarı-kristal desenler buldu.",
-                "voice": "Selçuklu mimarisindeki girih karoları, modern kuasi-kristal fiziğinin ilk somut örnekleriydi.",
-                "image": "selcuklu-cini-cover.jpg"
+                "headline": "Konya Karatay'dan Topkapı Tomarı'na",
+                "caption": "1251 Karatay Medresesi kubbesi ve Topkapı Tomarı, tek kelime yazı olmadan kör pergel çizgileriyle kurulmuştu.",
+                "voice": "Konya Karatay ustaları ölçüleri yazıyla değil, Topkapı Tomarı'ndaki kör pergel izleriyle aktarırdı.",
+                "image": "selcuklu-cini-girih-mozaik.jpg"
             },
             {
-                "headline": "Robotik Kil & Parametrik Cephe",
-                "caption": "Çağdaş mimarlar 7 eksenli robot kollarıyla Selçuklu geometrisini akıllı cephe panellerine dönüştürüyor.",
-                "voice": "Günümüzde robot kollar, kadim çini çamurunu parametrik kodlarla sıkarak yaşayan cepheler üretiyor.",
-                "image": "selcuklu-cini-cover.jpg"
+                "headline": "Kesme Çini & Metal Oksit Simyası",
+                "caption": "Bakır turkuazı ve kobalt levhalar elde yontulur; arka kenarları harca kilitlensin diye pahlanır.",
+                "voice": "Kuvarslı hamur pişince turkuaz ve kobalt karolar elde yontulur; harca kilitlensin diye arkadan eğimli kesilir.",
+                "image": "selcuklu-cini-girih-mozaik.jpg"
+            },
+            {
+                "headline": "Yarı-Kristal Altın Oran Kodu",
+                "caption": "2007'de Peter Lu, beş girih karosunun Penrose'dan yüzyıllar önce aperiyodik kristal kurduğunu kanıtladı.",
+                "voice": "Fizikçi Piitır Lu, beş girih karosunun altın oranla bölünerek tekrarsız yarı kristal desen kurduğunu kanıtladı.",
+                "image": "selcuklu-cini-robotik-kil.jpg"
+            },
+            {
+                "headline": "Robotik Kil & Akıllı Cepheler",
+                "caption": "Ronald Rael ve Studio RAP, robotik kil kollarıyla kadim çini modüllerini parametrik cephelere dönüştürüyor.",
+                "voice": "Stüdyo Rap ve Ronald Rael, aynı özyinelemeli kodu kil yazıcılara verip yaşayan cepheler inşa ediyor.",
+                "image": "selcuklu-cini-robotik-kil.jpg"
             },
             {
                 "headline": "Kadim Mimari & Robotik",
-                "caption": "Çini sanatından robotik üretime; tüm makale ve araştırmalar sitemizde.",
-                "voice": "Geçmişin bilgisi geleceğin robotlarıyla buluşuyor. Detaylar Craft and Code'da.",
+                "caption": "Sınırlı kurallardan sonsuz mekân düzeni örme sanatı: tüm vaka ve kodlar Craft & Code'da.",
+                "voice": "Selçuklu taşından robotik kile uzanan bu mimari serüven Craft and Code'da. Takipte kalın.",
                 "image": "selcuklu-cini-cover.jpg",
                 "cta": True
             }
@@ -597,26 +897,38 @@ def build_storyboard(slug, fm, content):
         "ebru-ve-sivi-algoritmalar": [
             {
                 "headline": "Sıvı Algoritmalar: Ebru",
-                "caption": "Ebru, dünyanın ilk generatif sanatıdır. Sanatçı tuvale değil; akışkanlar dinamiğine müdahale eder.",
-                "voice": "Ebru sanatı, dünyanın bilinen ilk generatif kodlama pratiği olabilir mi?",
+                "caption": "Ebru, dünyanın ilk generatif sanatıdır. Usta fırçayı kâğıda değdirmez; akışkanın parametrelerini kurar.",
+                "voice": "Ebru sanatı, dünyanın en eski generatif kodlama pratiği olabilir mi? Usta boyayı değil, suyu programlar.",
                 "image": "ebru-cover.jpg"
             },
             {
-                "headline": "Kitre ve Yüzey Gerilimi",
-                "caption": "Mikro-akışkan matematiği ve Navier-Stokes denklemleri asırlardır ebru teknesinde hesaplanıyor.",
-                "voice": "Kitre ve yüzey gerilimi, doğanın kendi diferansiyel denklemlerini boyalarla çözmesini sağlar.",
+                "headline": "Semerkand'dan Osmanlı Ekolüne",
+                "caption": "1608 tarihli ilk risaleden Necmeddin Okyay'ın çiçekli ebrusuna kadar su yüzeyi kopyalanamaz şifreler üretti.",
+                "voice": "Bin altı yüz sekizde yazılan risaleden Necmeddin Okyay'a kadar her ebru, kopyalanamaz tekil bir izdi.",
+                "image": "ebru-tekne-vektor.jpg"
+            },
+            {
+                "headline": "Kitre ve Sığır Ödünün Fiziği",
+                "caption": "Kitre zamkı viskoz bir yatak kurarken, sığır ödü yüzey gerilimini kırarak boya halkalarını dengeler.",
+                "voice": "Kitre suyu yoğunlaştırır. Sığır ödü ise yüzey gerilimini kırıp her boya damlasının çapını milimetrik ayarlar.",
+                "image": "ebru-tekne-vektor.jpg"
+            },
+            {
+                "headline": "Lu & Jaffer Akış Denklemleri",
+                "caption": "Her yeni damla önceki halkaları alan koruyarak dışa iter; tarak çekimi ise eksponansiyel sürükleme yaratır.",
+                "voice": "Akışkanlar matematiğinde her damla önceki halkaları dışa iter, tarak dişleri sıvıyı eksponansiyel kıvırır.",
                 "image": "ebru-cover.jpg"
             },
             {
-                "headline": "Generatif Vektör Alanları",
-                "caption": "Yeni medya kodlayıcıları p5.js ve shader simülasyonlarıyla dijital ebru dalgaları yaratıyor.",
-                "voice": "Günümüzde kodlayıcılar, GLSL shader simülasyonlarıyla ebruyu veri pigmentlerine dönüştürüyor.",
-                "image": "ebru-cover.jpg"
+                "headline": "Veri Pigmentleri & Projeksiyon",
+                "caption": "Garip Ay ebru teknesini projeksiyonla canlandırırken, Refik Anadol verileri dijital akışkanlara dönüştürüyor.",
+                "voice": "Garip Ay tekneyi ışıkla sahneye taşırken, Refik Anadol verileri aynı akışkan kodlarla heykelleştiriyor.",
+                "image": "ebru-tekne-vektor.jpg"
             },
             {
                 "headline": "Doğanın Akışkan Kodu",
-                "caption": "Ebru ve hesaplamalı akışkanların felsefi diyaloğu sitemizde yayında.",
-                "voice": "Doğanın ve kodun akışkan uyumu Craft and Code'da. Takipte kalın.",
+                "caption": "Ebru ve hesaplamalı akışkanlar dinamiği incelemesinin tamamı Craft & Code'da.",
+                "voice": "Su üzerine nakış ile akışkan kodlarının buluşması Craft and Code'da. Bizi takip edin.",
                 "image": "ebru-cover.jpg",
                 "cta": True
             }
@@ -624,37 +936,361 @@ def build_storyboard(slug, fm, content):
         "hat-sanati-ve-robotik-kaligrafi": [
             {
                 "headline": "Kamış Kalemin Nefesi",
-                "caption": "Hat sanatındaki 'nokta' tabanlı oran matematiği ile robotik kaligrafi kollarının düeti.",
-                "voice": "Kamış kalemin geometrik nefesi ve robotik kolların insan makine kaligrafisi.",
+                "caption": "Hüsn-i hat, coşkulu bir el izinin ötesinde sıkı 'nokta' modülü ve kat açısı geometrisi barındırır.",
+                "voice": "Özgür görünen klasik hat sanatı, aslında yüzyıllardır işlenen en sıkı geometrik oran sistemlerinden biridir.",
                 "image": "hat-sanati-cover.jpg"
             },
             {
-                "headline": "Aklâm-ı Sitte Nokta Geometrisi",
-                "caption": "Geleneksel hat sanatında her harf, kamış kalemin tek bir noktasının altın oranıyla belirlenir.",
-                "voice": "Hat sanatında her harf, kamış kalemin bastığı nokta ölçüsüyle parametrik olarak hesaplanır.",
-                "image": "hat-sanati-cover.jpg"
+                "headline": "İbn Mukle ve Osmanlı Ekolü",
+                "caption": "İbn Mukle'nin Aklâm-ı Sitte sistemi her harfi nokta birimine bağlarken, Şeyh Hamdullah ritmi zirveye taşıdı.",
+                "voice": "İbn Mukle her harfi kalem ucunun eşkenar nokta birimiyle ölçtü. Osmanlı ustaları bu orana nefes kattı.",
+                "image": "hat-sanati-kamis-nokta.jpg"
             },
             {
-                "headline": "Yapay Zekâ ve Robotik Kaligrafi",
-                "caption": "Çağdaş sanatçılar Sougwen Chung ve generatif kollar, insan hattatın nefesini robotik fırçaya aktarıyor.",
-                "voice": "Yapay zekâ ve robot kollar, hattatın el hareketlerini eşzamanlı generatif çizgilere dönüştürüyor.",
-                "image": "hat-sanati-cover.jpg"
+                "headline": "Kat Açısı, Lika ve Aharlı Kâğıt",
+                "caption": "38 derecelik kat kesimi kalın-ince geçişi kurarken, mühreli aharlı kâğıt ve ham ipek lika akışı dengeler.",
+                "voice": "Otuz sekiz derece kesilen kamış çizgiyi inceltip kalınlaştırır. Mühreli aharlı kâğıt ve ipek lika akışı korur.",
+                "image": "hat-sanati-kamis-nokta.jpg"
+            },
+            {
+                "headline": "Bézier Eğrileri ve METAFONT",
+                "caption": "Donald Knuth, harf omurgasını kat açılı bir kalemin kübik eğri yörüngesi olarak dijital koda dönüştürdü.",
+                "voice": "Donald Knuth dijital tipografide harfleri boyamak yerine, merkez omurgada gezen sanal bir kamış kalem kodladı.",
+                "image": "hat-sanati-robotik-vektor.jpg"
+            },
+            {
+                "headline": "Sougwen Chung & Robotik Düet",
+                "caption": "Sougwen Chung'ın robot kolları fırça ivmesini öğrenirken, AxiDraw çiziciler hakiki is mürekkebiyle yazıyor.",
+                "voice": "Sovgen Çang fırçayla çizerken, yapay zekâlı robot kollar onun el hafızasını okuyup kâğıtta karşılık veriyor.",
+                "image": "hat-sanati-robotik-vektor.jpg"
             },
             {
                 "headline": "Bedenin ve Kodun Hattı",
-                "caption": "Geleneksel hat ile robotik kaligrafinin tüm detayları Craft and Code'da.",
-                "voice": "Kadim harflerin kodla dansı Craft and Code'da. Bizi takip etmeyi unutmayın.",
+                "caption": "Kamış kalemden kübik Bézier eğrilerine uzanan tam dosya Craft & Code'da.",
+                "voice": "Kadim harflerin ve robotik çizicilerin ortak geometrisi Craft and Code'da. Takipte kalın.",
                 "image": "hat-sanati-cover.jpg",
                 "cta": True
             }
-        ]
+        ],
+        "kok-boyacilik-ve-biyo-tasarim": [
+            {
+                "headline": "Toprağın Moleküler Rengi",
+                "caption": "Endüstriyel renk sabit bir hex kodudur; kök boyacılıkta ise renk kazan başında canlı bir kimyasal çıktıdır.",
+                "voice": "Bugün renk ekranda sabit bir kod; oysa kadim boyahanelerde köklerle anbean hesaplanan canlı bir kimyaydı.",
+                "image": "kok-boya-cover.jpg"
+            },
+            {
+                "headline": "Türk Kırmızısı ve Lonca Sırları",
+                "caption": "Rubia tinctorum köklerinden doğan Edirne Kırmızısı'nın 17 aşamalı tarifi devlet sırrı gibi korundu.",
+                "voice": "Boyacı kökünden gelen Türk Kırmızısı öyle kalıcıydı ki, Avrupalı ustalar bu reçete için Anadolu'ya geldi.",
+                "image": "kok-boya-geleneksel-kazan.jpg"
+            },
+            {
+                "headline": "Mordan Şelatlama ve İndigo Küpü",
+                "caption": "Aynı kök şapla kızıl, demirle mor olur; indigo ise havadaki oksijenle kırk saniyede laciverde döner.",
+                "voice": "Şap alizarini kızıl yaparken, demir tuzu aynı kazanı morartır. İndigo ise havayla temas edince laciverde kilitlenir.",
+                "image": "kok-boya-geleneksel-kazan.jpg"
+            },
+            {
+                "headline": "Kazandan Bakteriyel Difüzyon Koduna",
+                "caption": "Kazan pH eşiği ve daldırma doygunluğu, 2 boyutlu reaksiyon-difüzyon algoritmalarıyla birebir örtüşür.",
+                "voice": "Metal iyonu ve pe haş dengesi, yazılımda saf bir veri dönüştürme hattı ve difüzyon ağı gibidir.",
+                "image": "kok-boya-bakteriyel-algoritma.jpg"
+            },
+            {
+                "headline": "Faber Futures & Akustik Bakteriler",
+                "caption": "DOBAG Anadolu köklerini diriltirken, Natsai Audrey Chieza bakterileri pH ile programlayıp ipek boyuyor.",
+                "voice": "Dobag projesi kök tariflerini kurtarırken, Natsai Odri Çieza bakterileri pe haşla yönetip susuz ipek boyuyor.",
+                "image": "kok-boya-bakteriyel-algoritma.jpg"
+            },
+            {
+                "headline": "Doğanın Zehirsiz Renk Kodu",
+                "caption": "Boya kazanı kimyasından biyo-algoritmalara tüm analiz Craft & Code'da yayında.",
+                "voice": "Rengi maddenin metabolizmasından çağıran bu hikâye Craft and Code'da. Bizi takip edin.",
+                "image": "kok-boya-cover.jpg",
+                "cta": True
+            }
+        ],
+        "cam-ufleme-ve-isik-kirilmasi": [
+            {
+                "headline": "Ateşin Viskozitesi: Cam Zanaatı",
+                "caption": "Cam ne katıdır ne sıvı; 1100°C ateşte yerçekimiyle yarışan amorf bir katıdır.",
+                "voice": "Cam ne tam katıdır ne sıvı; bin yüz derece potada otuz saniyede katılaşan sıcak bir akışkandır.",
+                "image": "cam-ufleme-cover.jpg"
+            },
+            {
+                "headline": "Murano Adası'ndan Beykoz'a",
+                "caption": "1291'de Murano'da doğan cristallo ve Beykoz Çeşm-i Bülbül sarmalları optik biliminin önünü açtı.",
+                "voice": "Venedik cam fırınlarını Murano Adası'na kapattı; Angelo Barovier'in berrak kristali teleskopların önünü açtı.",
+                "image": "cam-ufleme-murano-atolye.jpg"
+            },
+            {
+                "headline": "Çelik Boru ve Buhar Yastığı",
+                "caption": "Usta boruyu sürekli çevirir; ıslak armut ağacındaki buhar yastığı kor camı çizmeden merkezler.",
+                "voice": "Usta boruyu hiç durmadan döndürür; ıslak armut ağacı kalıptaki buhar yastığı camı çizmeden kusursuz merkezler.",
+                "image": "cam-ufleme-murano-atolye.jpg"
+            },
+            {
+                "headline": "Snell Kırılması & GLSL Raymarching",
+                "caption": "Cam fitillerinin kırdığı ışık ağları, GLSL shader'larda RGB kırılması ve kostik olarak kodlanır.",
+                "voice": "Kaburgalı camın masaya düşürdüğü ışık ağları, reymarçing kodunda renk kanallarını kıran Snell yasasıyla çizilir.",
+                "image": "cam-ufleme-caustics-raymarching.jpg"
+            },
+            {
+                "headline": "Neri Oxman & 3D Şeffaf Cam Baskı",
+                "caption": "Neri Oxman'ın G3DP yazıcısı 1165 derecelik erimiş camı G-Code yörüngeleriyle duvarlara örüyor.",
+                "voice": "Em Ay Ti'da Neri Oksman erimiş camı kalıpsız biçimde üç boyutlu nozulla akıtıp ışık sütunları üretiyor.",
+                "image": "cam-ufleme-caustics-raymarching.jpg"
+            },
+            {
+                "headline": "Nefes, Ateş ve Vektör",
+                "caption": "Fırının termodinamiğinden gerçek zamanlı ışık simülasyonuna tam dosya Craft & Code'da.",
+                "voice": "Ateşin optik kuralları ile shader kodlarının buluşması Craft and Code'da. Takipte kalın.",
+                "image": "cam-ufleme-cover.jpg",
+                "cta": True
+            }
+        ],
+        "kundekari-ve-parametrik-ahsap": [
+            {
+                "headline": "Çivisiz ve Tutkalsız Geometri",
+                "caption": "Hakikî kündekâri tek bir çivi ya da tutkal olmadan ahşap parçaları 800 yıl ayakta tutar.",
+                "voice": "Sekiz yüz yıl boyunca tek bir çivi ya da tutkal sürmeden sapasağlam kalan ahşabın sırrı nedir?",
+                "image": "kundekari-ahsap-cover.jpg"
+            },
+            {
+                "headline": "Konya Alâeddin ve Beyşehir Mirası",
+                "caption": "1155 Konya Alâeddin ve 1299 Beyşehir Eşrefoğlu minberleri hakikî geçme ustalığının yaşayan anıtlarıdır.",
+                "voice": "Bin yüz elli beş tarihli Konya Alaeddin ve Beyşehir minberleri, yüzlerce yıldız parçasıyla hâlâ dimdiktir.",
+                "image": "kundekari-ve-parametrik-ahsap-ai-48712-1.jpg"
+            },
+            {
+                "headline": "Dolgu, Kayıt ve Lamba Sırrı",
+                "caption": "Oluklu kayıtlar, zıvanalı yıldız dolguların içinde mevsimsel genleşme payı bırakarak çatlamayı önler.",
+                "voice": "Ahşap yazın şişer, kışın büzülür. Usta dolguları kayıt oluğunda iki milimetre boşlukla serbest bırakmıştır.",
+                "image": "kundekari-ahsap-cover.jpg"
+            },
+            {
+                "headline": "Higroskopik Tolerans Algoritması",
+                "caption": "Kerestenin nem genleşme katsayısı, parametrik doğramacılıkta CNC lamba oluğu derinliğini otomatik hesaplar.",
+                "voice": "Bu nefes payı bugün ahşap kodlarında higroskopik tolerans olarak hesaplanıp robotik frezeye aktarılıyor.",
+                "image": "kundekari-ve-parametrik-ahsap-ai-48712-1.jpg"
+            },
+            {
+                "headline": "ETH Zürih & 7 Eksenli Robotik",
+                "caption": "Gramazio Kohler ve EPFL IBOIS, vidaya ihtiyaç duymadan geçme ahşap kubbeler ören robotlar geliştiriyor.",
+                "voice": "E te ha Zürih araştırmacıları yedi eksenli robotlarla çivisiz kırlangıç eklemler oyup ahşap kabuklar kuruyor.",
+                "image": "kundekari-ahsap-cover.jpg"
+            },
+            {
+                "headline": "Nefes Alan Strüktürler",
+                "caption": "Tutkalın hapsettiğini geometri özgürleştirir. Tüm analiz ve Python eklem kodu Craft & Code'da.",
+                "voice": "Ahşabın hareketini koda katan bu kadim zanaat hikâyesi Craft and Code'da. Bizi takip edin.",
+                "image": "kundekari-ve-parametrik-ahsap-ai-48712-1.jpg",
+                "cta": True
+            }
+        ],
+        "dovme-bakir-ve-akustik-rezonans": [
+            {
+                "headline": "Çekicin Yankısı: Dövme Bakır",
+                "caption": "Kazancılar Çarşısı'nda bakıra inen her çekiç darbesi, hem formu kurar hem rezonans tınısını akort eder.",
+                "voice": "Kazancılar Çarşısı'ndaki çekiç darbelerinin aslında bakırın ses frekansını akort eden bir perküsyon olduğunu biliyor muydunuz?",
+                "image": "dovme-bakir-cover.jpg"
+            },
+            {
+                "headline": "Anadolu Bakır Ocakları ve Perdah",
+                "caption": "Gaziantep ve Kahramanmaraş çarşılarında ustalar, metali ateş ve sık halkalı perdah çekiçleriyle sertleştirir.",
+                "voice": "Gaziantep ustaları bakırı yekpare levhadan yükseltir; sık vurulan perdah darbeleri kabı hem sertleştirir hem çanlaştırır.",
+                "image": "dovme-bakir-ve-akustik-r-img-20221115-wa0011-506209-612d.jpg"
+            },
+            {
+                "headline": "Tavlama Ateşi ve Kulakla Teşhis",
+                "caption": "Soğuk dövmede bakırın sesi tizleşince 600°C ocağa girer; su verilince kristal kafesi yeniden yumuşar.",
+                "voice": "Bakır soğuk dövmeden sertleşip tizleştiğinde altı yüz derecede tavlanıp suya girer; atomik kafes anında yumuşar.",
+                "image": "dovme-bakir-ve-akustik-r-kalem-isciligi-baki-654894-6321.jpg"
+            },
+            {
+                "headline": "Chladni Düğümleri ve Modal Sentez",
+                "caption": "Her vuruş ince plaka özdeğerlerini uyarır; sertlik ve sönüm bilgisayar müziğinde Modal senteze dönüşür.",
+                "voice": "Örs üstündeki bu sertlik değişimi ses mühendisliğinde Kladni düğümleri ve Modal sentezle birebir modellenir.",
+                "image": "dovme-bakir-ve-akustik-r-images-532371-b663.jpg"
+            },
+            {
+                "headline": "Harry Bertoia, IRCAM & Zimoun",
+                "caption": "Bertoia bakır gonglarla Sonambient heykeller kurarken, IRCAM Modalys metal tınısını sıfırdan hesaplıyor.",
+                "voice": "Heri Bertoya bakır çubuklarıyla hoparlörsüz ses ormanları kurarken, İrkam Modalis kristal özdeğerlerinden ses üretiyor.",
+                "image": "dovme-bakir-ve-akustik-r-gaziantep-in-tarihi-582761-0cd9.jpg"
+            },
+            {
+                "headline": "Kristal ve Sayının Rezonansı",
+                "caption": "Çekiç poliritimlerinden algoritmik ses heykellerine tüm dosya Craft & Code'da yayında.",
+                "voice": "Anadolu bakır ocağından ses laboratuvarlarına uzanan araştırmamız Craft and Code'da. Takipte kalın.",
+                "image": "dovme-bakir-ve-akustik-r-gaziantep-in-tarihi-547117-d6d4.jpg",
+                "cta": True
+            }
+        ],
+        "telkari-ve-algoritmik-kafesler": [
+            {
+                "headline": "Gümüşün Özyinelemesi: Telkâri",
+                "caption": "Mardin ve Midyat atölyelerinde iki ince gümüş tel burulup damla ve vav kıvrımlarına dönüştürülür.",
+                "voice": "Mardin ve Midyat ustalarının saç teli inceliğinde gümüşten ördüğü kafesler bir büyüme algoritması olabilir mi?",
+                "image": "telkari-ve-algoritmik-ka-mardin-telkari-1-139373-0da5.jpg"
+            },
+            {
+                "headline": "Mezopotamya'dan Midyat Çarşısına",
+                "caption": "Beş bin yıllık gümüş tel işçiliği, Süryani ve Anadolu ustalarının elinde kendi kendini taşıyan ağlara dönüştü.",
+                "voice": "Beş bin yıllık Mezopotamya mirası, Midyat ustalarının elinde taşıyıcı çerçeveye gerek duymayan dantel strüktürlere evrildi.",
+                "image": "telkari-ve-algoritmik-ka-mardin-telkari-2-204853-1b31.jpg"
+            },
+            {
+                "headline": "Kıvrım Modülleri ve Kaynak Tozu",
+                "caption": "İki burgulu kıl tel haddeden çekilir; damla, mekik ve vav birimleri kükürt ve toz kaynakla birleştirilir.",
+                "voice": "Önce iki gümüş tel burularak örselenir; ardından vav ve damla kıvrımları ısı altında tek parçaya kaynatılır.",
+                "image": "telkari-ve-algoritmik-ka-mardin-telkari-3-353673-c1b2.jpg"
+            },
+            {
+                "headline": "Fraktal L-Sistem Büyüme Kodu",
+                "caption": "Telkârinin temel kıvrım kuralları, doğadaki dallanmayı üreten Aristid Lindenmayer L-Sistem grameriyle birebir örtüşür.",
+                "voice": "Aynı vav ve damla motifini küçülterek eklemek, yazılımda fraktal El Sistem büyüme kurallarının ta kendisidir.",
+                "image": "telkari-ve-algoritmik-ka-mardin-telkari-1-139373-0da5.jpg"
+            },
+            {
+                "headline": "Minimal Yüzey & Algoritmik Takı",
+                "caption": "Nervous System ve Neri Oxman, hücresel ağları 3D metal baskıyla telkâri hafifliğine taşıyor.",
+                "voice": "Günümüzde üretken tasarım stüdyoları bu hücresel kıvrımları üç boyutlu metal yazıcılarla yeni yapılara dönüştürüyor.",
+                "image": "telkari-ve-algoritmik-ka-mardin-telkari-2-204853-1b31.jpg"
+            },
+            {
+                "headline": "Gümüş Telden Fraktal Koda",
+                "caption": "Midyat telkâri zanaatı ve özyinelemeli kafes geometrisi araştırması Craft & Code'da.",
+                "voice": "İki ince gümüş telden fraktal koda uzanan bu inceleme Craft and Code'da. Takipte kalın.",
+                "image": "telkari-ve-algoritmik-ka-mardin-telkari-3-353673-c1b2.jpg",
+                "cta": True
+            }
+        ],
+        "mukarnas-ve-parametrik-geometri": [
+            {
+                "headline": "Taşın Özyinelemeli Gökyüzü",
+                "caption": "Düzlemsel bir şablonun katman katman yükselerek 3D kubbeye dönüştüğü Selçuklu mukarnas geometrisi.",
+                "voice": "Selçuklu taş ustalarının iki boyutlu çizimden gökyüzüne yükselen katmanlı taş kubbeleri nasıl kurduğunu düşündünüz mü?",
+                "image": "selcuklu-cini-cover.jpg"
+            },
+            {
+                "headline": "Divriği'den Kâşî'nin Risalesine",
+                "caption": "On beşinci yüzyılda Gıyaseddin el-Kâşî, mukarnas hücrelerinin izdüşüm hesabını matematiksel kural dizilerine yazdı.",
+                "voice": "On beşinci yüzyılda matematikçi El Kâşî, mukarnas hücrelerinin her basamağını adım adım algoritmik formüllere döktü.",
+                "image": "selcuklu-cini-girih-mozaik.jpg"
+            },
+            {
+                "headline": "Tumar Planı ve Katman Hücreleri",
+                "caption": "Usta şablon üzerinde yarım kubbecik, badem ve ayakları kat kat örerek ağırlığı taşıyan sarkıtlar oyar.",
+                "voice": "Ustalar tumar adı verilen düzlem plandan okuyarak her katta farklı açılı taş bademleri ağırlık merkezine dizerdi.",
+                "image": "selcuklu-cini-girih-mozaik.jpg"
+            },
+            {
+                "headline": "İzdüşüm & Parametrik Kabuk Kodu",
+                "caption": "2D mukarnas katman planı, parametrik algoritmalarda yüksekliği katman indeksiyle atanmış 3D kabuk çözücüsüdür.",
+                "voice": "Yazılımda düzlem hücreleri yükselterek üç boyutlu kabuk çözmek, mukarnas tumarının doğrudan sayısal karşılığıdır.",
+                "image": "selcuklu-cini-robotik-kil.jpg"
+            },
+            {
+                "headline": "ETH Block Group & Topkapı Tomarı",
+                "caption": "ETH Zürih Block Research Group, sıkıştırma altındaki kabuk taş yapıları bu kadim dengeyle hesaplıyor.",
+                "voice": "E te ha Zürih araştırmacıları harçsız taş tonozları bugün tam da bu katmanlı denge çözücüleriyle tasarlıyor.",
+                "image": "selcuklu-cini-robotik-kil.jpg"
+            },
+            {
+                "headline": "Taşın Katmanlı Algoritması",
+                "caption": "Selçuklu mukarnasları ve izdüşüm geometrisi araştırmasının tamamı Craft & Code'da.",
+                "voice": "Kadim taş işçiliğinden parametrik mimariye uzanan bu dosya Craft and Code'da. Takipte kalın.",
+                "image": "selcuklu-cini-cover.jpg",
+                "cta": True
+            }
+        ],
+        "sedefkarlik-ve-yapisal-renk-fotonigi": [
+            {
+                "headline": "Işığın Kakması: Sedefkârlık",
+                "caption": "Sedefkârların ahşaba gömdüğü deniz kabuğu boyadan değil, nano katmanların ışığı kırmasından parlar.",
+                "voice": "Sedef kakma bir ahşaba baktığınızda gördüğünüz gökkuşağı parıltısının boya değil, nano ölçekli ışık kırılması olduğunu biliyor muydunuz?",
+                "image": "kundekari-ahsap-cover.jpg"
+            },
+            {
+                "headline": "Sedefkâr Mehmed Ağa Geleneği",
+                "caption": "Sultanahmet Camii'nin de mimarı Sedefkâr Mehmed Ağa, abanoz ve sedefi Osmanlı zirvesine taşımıştı.",
+                "voice": "Osmanlı sanatında Sedefkâr Mehmed Ağa ekolü, abanoz ve ceviz yüzeylere deniz kabuklarını kıl payı boşluksuz işlerdi.",
+                "image": "kundekari-ahsap-cover.jpg"
+            },
+            {
+                "headline": "Aragonit Nano Tabakaları",
+                "caption": "Deniz kabuğunun mikroskobik aragonit kristalleri, dalga boyu mertebesindeki katmanlarda ışığı seçerek yansıtır.",
+                "voice": "İstiridye kabuğundaki aragonit plakaları görünür ışık dalga boyunda dizildiği için her açıda başka renk üretir.",
+                "image": "kundekari-ahsap-cover.jpg"
+            },
+            {
+                "headline": "İnce Film Girişimi & BRDF Shader",
+                "caption": "Bilgisayar grafiklerinde yanardöner malzeme simülasyonu, bu nano kalınlıktaki film girişim denklemini çözer.",
+                "voice": "Üç boyutlu grafik motorlarında ince film girişimi shader kodu, sedefteki fiziksel dalga boyu girişimini hesaplar.",
+                "image": "cam-ufleme-caustics-raymarching.jpg"
+            },
+            {
+                "headline": "Biyofotonik & Yapısal Renkler",
+                "caption": "Modern fotonik laboratuvarları pigment kullanmadan asla solmayan nanokristal kaplamalar geliştiriyor.",
+                "voice": "Bugün malzeme bilimciler deniz kabuğunu taklit ederek kimyasal boya kullanmadan solmayan yapısal renkler üretiyor.",
+                "image": "cam-ufleme-caustics-raymarching.jpg"
+            },
+            {
+                "headline": "Katmanlardaki Fiziksel Işık",
+                "caption": "Osmanlı sedefkârlığından ince film shader kodlarına tüm araştırma Craft & Code'da.",
+                "voice": "Karanlık cevizden nano fotoniğe uzanan bu ışık yolculuğu Craft and Code'da. Bizi takip edin.",
+                "image": "kundekari-ahsap-cover.jpg",
+                "cta": True
+            }
+        ],
+        "litografiden-silikon-fotolitografiye": [
+            {
+                "headline": "Yağ ile Suyun Çip Devrimi",
+                "caption": "1796'da Bavyera kireçtaşında doğan yağ-su litografisi, bugün işlemcileri basan fotolitografinin atasıdır.",
+                "voice": "Cebimizdeki işlemcileri üreten fotolitografinin, iki yüz yıl önce bir taş baskı atölyesinde doğduğunu söylesek?",
+                "image": "selcuklu-cini-cover.jpg"
+            },
+            {
+                "headline": "Alois Senefelder'in 1796 Keşfi",
+                "caption": "Senefelder kireçtaşına yağlı kalemle çizip yüzeyi ıslattığında yağ ve suyun birbirini ittiğini keşfetti.",
+                "voice": "Bin yedi yüz doksan altıda Senefelder, gözenekli kireçtaşında yağlı boya ile suyun birbirini ittiğini fark etti.",
+                "image": "hat-sanati-kamis-nokta.jpg"
+            },
+            {
+                "headline": "Maske, Aside Yedirme & Baskı",
+                "caption": "Geleneksel taş baskıda yağlı maske alanları korurken, su ve zayıf asit boş yüzeyleri mürekkebe kapatır.",
+                "voice": "Taş yüzeydeki çizim yağ mürekkebini tutarken, arap zamklı ıslak taş kalan tüm alanı temiz saklar.",
+                "image": "selcuklu-cini-girih-mozaik.jpg"
+            },
+            {
+                "headline": "Taş Maskeden Silikon Fotoreziste",
+                "caption": "Modern çip üretiminde taşın yerini silikon disk, yağlı kalemin yerini ise UV ışığa duyarlı fotorezist alır.",
+                "voice": "Çip fabrikasında taşın yerini silikon plaka, kalemin yerini ışığa duyarlı maske ve kimyasal aşındırma alır.",
+                "image": "selcuklu-cini-robotik-kil.jpg"
+            },
+            {
+                "headline": "ASML EUV Nanometre Maskeleri",
+                "caption": "Nanometre ölçeğinde trilyonlarca transistör hâlâ iki boyutlu maske projeksiyonu mantığıyla basılmaktadır.",
+                "voice": "Bugün nanometre ölçekli çipler bile on sekizinci yüzyıl taş baskısındaki maske ve aşındırma prensibiyle çalışıyor.",
+                "image": "selcuklu-cini-robotik-kil.jpg"
+            },
+            {
+                "headline": "Kireçtaşından Silikon Çağına",
+                "caption": "Taş baskıdan işlemci mimarisine uzanan araştırma yazısı Craft & Code'da yayında.",
+                "voice": "Zanaat baskısından mikroçip devrimine uzanan bu inceleme Craft and Code'da. Takipte kalın.",
+                "image": "selcuklu-cini-cover.jpg",
+                "cta": True
+            }
+        ],
     }
-    
-    # Return matched storyboard or generic fallback based on frontmatter
+
+    # Return matched curated ~60s storyboard
     if slug in storyboards:
         return category, storyboards[slug]
 
-    # Generic intelligent fallback using article cover, inline raster visuals, and headings
+    # Intelligent 6-scene (~60s) fallback built from the actual article prose and visuals
     cover_img_file = _resolve_scene_image(fm.get("cover_image", "weaving-and-code-cover.jpg"))
     scene_imgs = [cover_img_file]
     for raw_src in re.findall(r'!\[[^\]]*\]\(([^)\s]+)', content or ""):
@@ -664,38 +1300,57 @@ def build_storyboard(slug, fm, content):
             if resolved == cand:
                 scene_imgs.append(cand)
 
-    headings = [
-        re.sub(r"^\d+\.\s*", "", h.strip())
-        for h in re.findall(r"^##\s+(.+)$", content or "", re.M)
-        if h.strip()
-    ]
-    h2_a = headings[0] if len(headings) >= 1 else "Kadim Sözdizimi & Malzeme"
-    h2_b = headings[1] if len(headings) >= 2 else "Algoritmik Dönüşüm"
+    sections = _extract_prose_chunks(content)
+    intro_prose = ""
+    body_sections = []
+    for sec_title, sec_text in sections:
+        if not sec_title:
+            intro_prose = sec_text
+        elif "kaynak" not in sec_title.lower() and "bibliyograf" not in sec_title.lower():
+            body_sections.append((sec_title, sec_text))
+
+    s2_h, s2_t = body_sections[0] if len(body_sections) >= 1 else ("Tarihsel Kökler", intro_prose)
+    s3_h, s3_t = body_sections[1] if len(body_sections) >= 2 else ("Malzeme ve Atölye", summary)
+    s4_h, s4_t = body_sections[2] if len(body_sections) >= 3 else ("Gelenekselden Koda", summary)
+    s5_h, s5_t = body_sections[3] if len(body_sections) >= 4 else ("Çağdaş Sanat & Vaka", summary)
+    s6_h, s6_t = body_sections[4] if len(body_sections) >= 5 else ("Eleştirel Sentez", summary)
 
     fallback_scenes = [
         {
             "headline": title.strip(),
-            "caption": _complete_caption_text(summary),
-            "voice": f"{title}. Kadim zanaat ve generatif sanatın buluşması.",
+            "caption": _complete_caption_text(summary or intro_prose),
+            "voice": _pick_spoken_excerpt(f"{title}. {summary}", target_words=16),
             "image": scene_imgs[0 % len(scene_imgs)],
         },
         {
-            "headline": h2_a,
-            "caption": "Her geleneksel zanaat, insan bedeninin fiziksel dirençle kurduğu derin bir felsefi araştırmadır.",
-            "voice": "Geleneksel zanaatlar, insan bedeninin malzemeyle kurduğu en derin bilgi sistemleridir.",
+            "headline": s2_h,
+            "caption": _complete_caption_text(s2_t),
+            "voice": _pick_spoken_excerpt(s2_t, target_words=16) or "Geleneksel zanaatlar, insan bedeninin malzemeyle kurduğu en derin bilgi sistemleridir.",
             "image": scene_imgs[1 % len(scene_imgs)],
         },
         {
-            "headline": h2_b,
-            "caption": "Çağdaş yaratıcı kodlayıcılar geleneksel el bilgisini modern yapay zekâ ve robotik üretimle harmanlıyor.",
-            "voice": "Çağdaş kodlayıcılar, bu kadim bilgiyi yapay zekâ ve generatif sistemlerle geleceğe taşıyor.",
+            "headline": s3_h,
+            "caption": _complete_caption_text(s3_t),
+            "voice": _pick_spoken_excerpt(s3_t, target_words=16) or "Her araç ve ham madde atölyede kendi fiziksel kurallarını yazılıma benzer bir disipline dönüştürür.",
             "image": scene_imgs[2 % len(scene_imgs)],
         },
         {
-            "headline": "Craft & Code Araştırmaları",
-            "caption": "Zanaat ve teknolojinin kesiştiği tüm araştırmalar için profilimizdeki bağlantıyı ziyaret edin.",
-            "voice": "Zanaat ve kodun kesişimindeki tüm araştırmalar Craft and Code'da. Takipte kalın.",
+            "headline": s4_h,
+            "caption": _complete_caption_text(s4_t),
+            "voice": _pick_spoken_excerpt(s4_t, target_words=16) or "Kadim atölyedeki fiziksel oranlar bugün doğrudan algoritmik parametrelere ve koda çevriliyor.",
             "image": scene_imgs[3 % len(scene_imgs)],
+        },
+        {
+            "headline": s5_h,
+            "caption": _complete_caption_text(s5_t),
+            "voice": _pick_spoken_excerpt(s5_t, target_words=16) or "Çağdaş sanatçılar bu kadim bilgiyi modern yapay zekâ ve robotik sistemlerle buluşturuyor.",
+            "image": scene_imgs[4 % len(scene_imgs)],
+        },
+        {
+            "headline": "Craft & Code Araştırmaları",
+            "caption": _complete_caption_text(s6_t) or "Zanaat ve teknolojinin kesiştiği tüm araştırmalar için sitemizi ziyaret edin.",
+            "voice": "Zanaat ve kodun kesişimindeki tüm araştırmalar Craft and Code'da. Bizi takip etmeyi unutmayın.",
+            "image": scene_imgs[5 % len(scene_imgs)],
             "cta": True,
         }
     ]
@@ -792,11 +1447,14 @@ def get_shorts_storyboard(slug, force_reset=False):
     fallback_cover = fm.get("cover_image", "weaving-and-code-cover.jpg")
 
     saved_path = STORYBOARDS_DIR / f"{slug}.json"
+    saved_voice_id = DEFAULT_VOICE_ID
     if not force_reset and saved_path.exists():
         try:
             saved = json.loads(saved_path.read_text(encoding="utf-8"))
             category = str(saved.get("category") or "").strip() or default_category
             raw_scenes = _heal_truncated_scenes(saved.get("scenes") or default_scenes, default_scenes)
+            if saved.get("voice_id") in VOICE_PRESETS:
+                saved_voice_id = saved["voice_id"]
         except Exception:
             category = default_category
             raw_scenes = default_scenes
@@ -815,6 +1473,8 @@ def get_shorts_storyboard(slug, force_reset=False):
     if meta_path.exists() and video_path.exists():
         try:
             existing_meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            if not force_reset and existing_meta.get("voice_id") in VOICE_PRESETS and not saved_path.exists():
+                saved_voice_id = existing_meta["voice_id"]
         except Exception:
             existing_meta = None
 
@@ -831,6 +1491,8 @@ def get_shorts_storyboard(slug, force_reset=False):
         "slug": slug,
         "title": clean_title,
         "category": category,
+        "voice_id": saved_voice_id,
+        "voice_presets": list_voice_presets(),
         "scenes": scenes,
         "article_images": _collect_article_images(slug, fm),
         "meta": existing_meta,
@@ -839,8 +1501,8 @@ def get_shorts_storyboard(slug, force_reset=False):
     }
 
 
-def save_shorts_storyboard(slug, category, scenes):
-    """Validates and persists a custom Shorts storyboard for an article slug."""
+def save_shorts_storyboard(slug, category, scenes, voice_id=None):
+    """Validates and persists a custom Shorts storyboard and voice preset for an article slug."""
     if not isinstance(scenes, list) or not (1 <= len(scenes) <= 10):
         raise ValueError("Shorts kurgusu 1 ile 10 arasında sahne içermelidir.")
 
@@ -849,6 +1511,7 @@ def save_shorts_storyboard(slug, category, scenes):
     fallback_cover = fm.get("cover_image", "weaving-and-code-cover.jpg")
 
     clean_category = str(category or "").strip() or "Sanat & Teknoloji"
+    clean_voice_id = get_voice_preset(voice_id)["id"]
     cleaned_scenes = []
     for idx, sc in enumerate(scenes):
         if not isinstance(sc, dict):
@@ -862,13 +1525,14 @@ def save_shorts_storyboard(slug, category, scenes):
     payload = {
         "slug": slug,
         "category": clean_category,
+        "voice_id": clean_voice_id,
         "scenes": cleaned_scenes,
     }
     (STORYBOARDS_DIR / f"{slug}.json").write_text(
         json.dumps(payload, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
-    return {"category": clean_category, "scenes": cleaned_scenes}
+    return {"category": clean_category, "voice_id": clean_voice_id, "scenes": cleaned_scenes}
 
 
 def render_shorts_video(
@@ -878,6 +1542,7 @@ def render_shorts_video(
     custom_category=None,
     custom_youtube_title=None,
     custom_youtube_description=None,
+    custom_voice_id=None,
 ):
     """Main rendering engine for a single YouTube Shorts video."""
     print(f"\n🎬 Starting YouTube Shorts generation for: {slug}...")
@@ -887,9 +1552,17 @@ def render_shorts_video(
     default_category, default_scenes = build_storyboard(slug, fm, content)
     fallback_cover = fm.get("cover_image", "weaving-and-code-cover.jpg")
 
+    active_voice_id = get_voice_preset(custom_voice_id)["id"] if custom_voice_id else DEFAULT_VOICE_ID
+
     if custom_storyboard:
-        saved = save_shorts_storyboard(slug, custom_category or default_category, custom_storyboard)
+        saved = save_shorts_storyboard(
+            slug,
+            custom_category or default_category,
+            custom_storyboard,
+            voice_id=active_voice_id,
+        )
         category = saved["category"]
+        active_voice_id = saved["voice_id"]
         storyboard = saved["scenes"]
     else:
         saved_path = STORYBOARDS_DIR / f"{slug}.json"
@@ -897,6 +1570,8 @@ def render_shorts_video(
             try:
                 saved = json.loads(saved_path.read_text(encoding="utf-8"))
                 category = str(custom_category or saved.get("category") or default_category).strip()
+                if not custom_voice_id and saved.get("voice_id") in VOICE_PRESETS:
+                    active_voice_id = saved["voice_id"]
                 raw_scenes = _heal_truncated_scenes(saved.get("scenes") or default_scenes, default_scenes)
                 storyboard = [
                     _normalize_scene(sc, idx, len(raw_scenes), fallback_cover)
@@ -915,6 +1590,7 @@ def render_shorts_video(
                 for idx, sc in enumerate(default_scenes)
             ]
 
+    active_voice_preset = get_voice_preset(active_voice_id)
     total_scenes = len(storyboard)
 
     VIDEOS_DIR.mkdir(parents=True, exist_ok=True)
@@ -926,21 +1602,26 @@ def render_shorts_video(
     temp_dir = Path(tempfile.mkdtemp(prefix="craft_shorts_"))
 
     try:
-        scene_video_clips = []
-        total_duration = 0.0
+        scene_assets = []
+        speech_durations = []
+        scene_durations = []
 
-        # Process each scene in storyboard
+        # Pass 1: Synthesize narration for all scenes and align each scene duration strictly to its speech
         for idx, scene in enumerate(storyboard):
             scene_num = idx + 1
-            print(f"  • Generating Scene {scene_num}/{total_scenes}: {scene['headline']}...")
+            print(f"  • Synthesizing & prepping Scene {scene_num}/{total_scenes}: {scene['headline']}...")
 
             # 1. Audio Narration
             speech_wav = temp_dir / f"speech_{scene_num}.wav"
             voice_text = str(scene.get("voice") or scene.get("caption") or scene.get("headline") or "Craft and Code").strip()
-            synthesize_speech(voice_text, speech_wav)
+            synthesize_speech(voice_text, speech_wav, voice_id=active_voice_id)
             audio_dur = get_audio_duration(speech_wav)
-            scene_duration = max(5.0, round(audio_dur + 0.8, 2))
-            total_duration += scene_duration
+            raw_scene_dur = max(MIN_SCENE_DURATION, SCENE_LEAD_IN_SEC + audio_dur + SCENE_TAIL_PAD_SEC)
+            total_frames = max(int(round(MIN_SCENE_DURATION * FPS)), math.ceil(raw_scene_dur * FPS))
+            scene_dur = round(total_frames / FPS, 2)
+            speech_durations.append(round(audio_dur, 2))
+            scene_durations.append(scene_dur)
+            print(f"    ⏱️ Scene {scene_num}: speech={audio_dur:.2f}s -> scene={scene_dur:.2f}s")
 
             # 2. Base Cropped Image
             img_filename = _resolve_scene_image(scene.get("image") or scene.get("image_url"), fallback_cover=fallback_cover)
@@ -970,25 +1651,44 @@ def render_shorts_video(
             overlay_path = temp_dir / f"overlay_{scene_num}.png"
             overlay.save(overlay_path, "PNG")
 
-            # 4. Render Scene Video with Ken Burns Zoom & Graphic Overlay
-            scene_clip = temp_dir / f"clip_{scene_num}.mp4"
+            scene_assets.append({
+                "scene_num": scene_num,
+                "speech_wav": speech_wav,
+                "base_frame_path": base_frame_path,
+                "overlay_path": overlay_path,
+            })
 
-            # Alternating zoom direction (zoom in on odd, zoom out on even)
+        total_speech_duration = round(sum(speech_durations), 2)
+        total_duration = round(sum(scene_durations), 2)
+        print(f"  ⏱️ Synced {total_scenes} scenes -> total={total_duration:.2f}s (speech={total_speech_duration:.2f}s)")
+
+        scene_video_clips = []
+        lead_in_ms = int(round(SCENE_LEAD_IN_SEC * 1000))
+
+        # Pass 2: Render each scene clip locked to its narration duration with calibrated Ken Burns motion
+        for asset, scene_duration in zip(scene_assets, scene_durations):
+            scene_num = asset["scene_num"]
+            scene_clip = temp_dir / f"clip_{scene_num}.mp4"
+            total_frames = max(1, int(round(scene_duration * FPS)))
+            z_step = round(0.14 / total_frames, 6)
+
+            # Alternating zoom direction (zoom in on odd, zoom out on even) smoothly over full scene
             if scene_num % 2 == 1:
-                zoom_expr = "zoompan=z='min(zoom+0.0007,1.15)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=25"
+                zoom_expr = f"zoompan=z='min(zoom+{z_step},1.15)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps={FPS}"
             else:
-                zoom_expr = "zoompan=z='max(1.15-0.0007*on,1.0)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=25"
+                zoom_expr = f"zoompan=z='max(1.15-{z_step}*on,1.0)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps={FPS}"
 
             render_cmd = [
                 "ffmpeg", "-y",
-                "-loop", "1", "-i", str(base_frame_path),
-                "-loop", "1", "-i", str(overlay_path),
-                "-i", str(speech_wav),
+                "-loop", "1", "-i", str(asset["base_frame_path"]),
+                "-loop", "1", "-i", str(asset["overlay_path"]),
+                "-i", str(asset["speech_wav"]),
                 "-filter_complex",
                 f"[0:v]{zoom_expr},format=yuv420p[bg];"
-                f"[bg][1:v]overlay=0:0:shortest=1[vout]",
+                f"[bg][1:v]overlay=0:0:shortest=1[vout];"
+                f"[2:a]adelay={lead_in_ms}:all=1,apad[aout]",
                 "-map", "[vout]",
-                "-map", "2:a",
+                "-map", "[aout]",
                 "-c:v", "libopenh264",
                 "-pix_fmt", "yuv420p",
                 "-c:a", "aac",
@@ -1018,7 +1718,7 @@ def render_shorts_video(
 
         # 6. Generate Master Ambient Track matching total duration
         ambient_wav = temp_dir / "master_ambient.wav"
-        generate_ambient_track(total_duration + 1.0, ambient_wav)
+        generate_ambient_track(total_duration, ambient_wav)
 
         # 7. Final Audio Mix (Ducking narration over ambient music) + FastStart MP4
         cmd_final = [
@@ -1039,6 +1739,11 @@ def render_shorts_video(
         ]
         subprocess.run(cmd_final, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
+        # Measure actual muxed output duration accurately
+        measured_duration = get_audio_duration(output_file)
+        if measured_duration > 1.0:
+            total_duration = measured_duration
+
         # Copy to dist for instant web serving
         if DIST_DIR.exists():
             (DIST_DIR / "videos").mkdir(parents=True, exist_ok=True)
@@ -1056,7 +1761,13 @@ def render_shorts_video(
         seo_meta = {
             "slug": slug,
             "category": category,
+            "voice_id": active_voice_id,
+            "voice_label": active_voice_preset["label"],
             "storyboard": storyboard,
+            "scene_timings": [
+                {"scene": idx + 1, "speech_sec": sd, "scene_sec": sc_d}
+                for idx, (sd, sc_d) in enumerate(zip(speech_durations, scene_durations))
+            ],
             "youtube_title": yt_title,
             "youtube_description": yt_desc,
             "hashtags": [

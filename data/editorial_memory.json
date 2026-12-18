@@ -4,11 +4,20 @@
     "dokuma-tezgahindan-koda",
     "dovme-bakir-ve-akustik-rezonans",
     "ebru-ve-sivi-algoritmalar",
+    "el-yapimi-kagit-ve-lif-dinamigi",
+    "geleneksel-luthiyelik-ve-akustik-fea",
     "hat-sanati-ve-robotik-kaligrafi",
     "kintsugi-ve-dijital-kusur",
     "kok-boyacilik-ve-biyo-tasarim",
     "kundekari-ve-parametrik-ahsap",
-    "selcuklu-cini-ve-3d-baski"
+    "litografiden-silikon-fotolitografiye",
+    "mukarnas-ve-parametrik-geometri",
+    "origami-ve-katlama-algoritmalari",
+    "revzen-vitray-ve-isik-radyositesi",
+    "sedefkarlik-ve-yapisal-renk-fotonigi",
+    "selcuklu-cini-ve-3d-baski",
+    "telkari-ve-algoritmik-kafesler",
+    "urushi-lake-ve-cok-katmanli-pbr"
   ],
   "covered_keywords": [
     "dokuma",
@@ -17,14 +26,26 @@
     "tekstil"
   ],
   "active_proposals": [
-    "telkari-fraktal-kafes",
-    "mukarnas-parametrik-geometri",
-    "origami-katlama-algoritmalari"
+    "comlekci-carki-nurbs",
+    "gordes-dugumu-hucresel-otomat",
+    "sam-celigi-difuzyon"
   ],
   "seen_proposals": [
     "telkari-fraktal-kafes",
     "mukarnas-parametrik-geometri",
-    "origami-katlama-algoritmalari"
+    "origami-katlama-algoritmalari",
+    "sedefkarlik-yapisal-renk",
+    "ciltcilik-veri-mimarisi",
+    "tas-baski-fotolitografi",
+    "kececilik-stokastik-aglar",
+    "igne-oyasi-dugum-teorisi",
+    "vitray-revzen-radyosite",
+    "urushi-lake-katmanlama",
+    "luthiyelik-akustik-fea",
+    "comlekci-carki-nurbs",
+    "kagit-yapimi-lif-dinamigi",
+    "gordes-dugumu-hucresel-otomat",
+    "sam-celigi-difuzyon"
   ],
   "dismissed_proposals": []
 }

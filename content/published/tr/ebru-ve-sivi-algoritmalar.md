@@ -1,134 +1,87 @@
 ---
 title: "Sıvı Algoritmalar: Ebru Sanatının Kaos Matematiği ve Generatif Akışkanlar"
-subtitle: "Kitre ve sığır ödüyle programlanan Osmanlı ebru teknesinden, Şebek Mehmed Efendi ve Necmeddin Okyay geleneğine; Lu ve Jaffer'in sıkıştırılamaz akış denklemlerinden veri heykellerine."
-summary: "Ebru, bilinen en kadim generatif sanat pratiğidir. Ebru ustası boyayı zorlamaz; kitrenin viskozitesini, ödün yüzey gerilimini ve tarağın deplasman parametrelerini ayarlayarak deseni akışkanlar mekaniğinin hesaplamasına bırakır."
+subtitle: "Kitre ve sığır ödüyle ayarlanan Osmanlı ebru teknesinden, Şebek Mehmed Efendi ve Necmeddin Okyay geleneğine; akışkanın kendi kurallarıyla çizdiği desenlerden çağdaş veri heykellerine."
+summary: "Ebru, bilinen en kadim üretken sanat pratiğidir. Ebru ustası boyayı zorlamaz; kitrenin kıvamını, ödün yüzeydeki yayılma gücünü ve tarağın geçiş düzenini ayarlayarak biçimi suyun kendi akışkan hafızasına bırakır."
 slug: "ebru-ve-sivi-algoritmalar"
 date: "2026-11-14"
 author: "Craft&Code Araştırma Masası"
 tags: ["Ebru", "Kitre", "Akışkan Dinamiği", "Generatif Sanat", "Yeni Medya"]
 cover_image: "/images/ebru-cover.jpg"
-cover_caption: "Kavramsal Eser: Geleneksel aşı boyası ebru dalgalarının generatif vektör alanları ve hesaplamalı akışkan çizgileriyle sentezi."
+cover_caption: "Kavramsal Eser: Geleneksel aşı boyası ebru dalgalarının generatif akış çizgileri ve hesaplamalı sıvı hareketiyle sentezi."
 cover_credit: "Görsel: Craft&Code / Yapay Zekâ & Küratöryel Konsept Tasarımı"
 draft: false
 ---
-Batı resim tarihinin merkezinde tuvali tek başına fetheden, boyayı fırçayla fiziksel bir yüzeye mekanik olarak kazıyan özne ideali durur. Oysa Osmanlı ve İslam kitap sanatlarının yüzyıllar boyunca damıttığı **Ebru sanatı** (veya kadim adıyla *ebrî*), sanatçı ile doğa arasındaki ilişkiyi kökten tersine çevirir. Ebru teknesinin başında duran usta, fırçasını hiçbir zaman kâğıda değdirmez. Bunun yerine suyun yoğunluğunu, yüzey aktif öd oranını, pigmentin özgül ağırlığını ve bizlerin hareket yörüngesini tanımlar; geri kalan tüm kıvrımları, katlanmaları ve fraktal saçaklanmaları **akışkanlar mekaniğinin kendi kendini hesaplayan doğasına** teslim eder.
+Sakin bir Üsküdar atölyesinde tahta ebru teknesinin başına geçtiğinizde, zamanın alışılmış hızı bir anda yavaşlar. Su yüzeyi kımıldamadan önce derin bir sessizlik vardır. Batı resim tarihinin alışageldiğimiz kahramanlık hikâyesinde sanatçı, fırçasını boyaya batırıp sert tuvali adeta kendi iradesiyle fetheder; çizgiyi bileğinin gücüyle yüzeye kazır. Oysa Osmanlı ve İslam kitap sanatlarının yüzyıllar içinde olgunlaştırdığı **Ebru sanatı** (*ebrî*), sanatçı ile doğa arasındaki o hiyerarşiyi büyük bir incelikle tersine çevirir. Ebru ustası fırçasını hiçbir zaman kâğıda değdirmez. Bunun yerine suyun yoğunluğunu, yüzeydeki görünmez gerilimi, boyanın ağırlığını ve at kılı ucundan düşen damlaların sırasını hazırlar; sonra geri çekilir ve geri kalan tüm kıvrımların, katlanmaların ve dantel gibi ince saçaklanmaların **suyun kendi fiziksel zekâsıyla** doğmasına izin verir.
 
-Bu yapısal niteliğiyle Ebru, yalnızca güzel bir geleneksel süsleme kâğıdı değil; dünyadaki **en eski analog generatif sanat (üretken sanat) motorudur**. Bugün bilgisayar grafiklerinde *Navier-Stokes* akışkan simülasyonları, sıkıştırılamaz adveksiyon ve vektör alanlarıyla üretilen dijital veri heykelleri, bin yıllık kitre teknesinin matematiksel aynasıdır.
+Bu yüzden Ebru yalnızca kitap ciltlerini süsleyen zarif bir kâğıt zanaatı değildir; insanlık tarihinin **en eski üretken (generatif) sanat sahnesidir**. Günümüzde medya sanatçıları ekranlarda canlı akışkan dalgaları ve devasa veri heykelleri kurgularken, aslında yüzlerce yıl önce İstanbul tezgâhlarında kitre suyu ile sığır ödü arasında kurulan o görünmez diyaloğu sürdürmektedir.
 
 ## 1. Tarihsel Kökler: Semerkand'dan Osmanlı Ebru Ekollerine
 
-"Bulut gibi" ya da "bulutumsu" anlamındaki Farsça *ebrî* sözcüğünden türeyen kâğıt mermerleme geleneğinin erken kökleri; 9. yüzyıl Çin ve Japon *Suminagashi* ("yüzen mürekkep") pratiklerinden Orta Asya Semerkand-Herat kitap atölyelerine ve İran'a, oradan da İpek Yolu boyunca Osmanlı İstanbul'una ulaşır. 15. ve 16. yüzyıllarda Osmanlı payitahtında hızla özerk bir sanat haline gelen Ebru; yalnızca kitap ciltlerinin yan kâğıtlarında (*efşan*, *battal*, *akkâse* olarak) değil, resmi devlet belgelerinde tahrifatı ve sahteciliği önleyen eşsiz bir güvenlik zemini olarak da kullanılmıştır. Çünkü aynı ebru deseni fiziksel olarak bir kez daha birebir kopyalanamaz.
+Farsçada "bulut gibi" ya da "bulutumsu" anlamına gelen *ebrî* sözcüğünden türeyen su üstünde boya yürütme geleneğinin erken izleri, 9. yüzyıl Uzak Doğu'sunun sade *Suminagashi* ("yüzen mürekkep") pratiklerinden Orta Asya'daki Semerkand ve Herat nakkaşhanelerine, oradan da kervan yollarıyla Osmanlı İstanbul'una uzanır. 15. ve 16. yüzyıllarda payitahtta özerk ve saygın bir sanat kimliği kazanan Ebru; yalnızca kıymetli el yazmalarının yan kâğıtlarında, hat levhalarının paspartularında (*akkâse*) yer almakla kalmadı. Osmanlı devlet bürokrasisi resmi fermanlarda, senetlerde ve antlaşmalarda tahrifatı önlemek için arka zemin olarak özellikle ebrulu kâğıt kullandı. Çünkü su üzerinde o an oluşan bir ebru dalgası, bütün çabaya rağmen dünyadaki hiçbir başka anda birebir tekrar kopyalanamazdı; doğanın bu tekil imzası en güvenilir mühürdü.
 
-Ebru tarihinin yazılı kuramını kuran en eski belge, 1608 yılında İstanbul'da kaleme alınan Şebek Mehmed Efendi'nin ünlü **_Tertîb-i Risâle-i Ebrî_**'sidir. Bu eser teknenin kurulmasından toprak pigmentlerin ezilmesine, kitre suyunun dinlendirilmesinden öd damlatmaya kadar tüm süreci bilimsel bir kesinlikle reçeteleştirir. 18. yüzyılda Ayasofya Camii hatibi **Hatip Mehmed Efendi**, su yüzeyine iç içe damlatılan halkaları *biz* ile bölerek ilk stilize çiçek ve yıldız formlarını ("Hatip Ebrusu") geliştirdi.
+Ebru atölyesinin kimyasını ve tekne sırrını yazılı hale getiren bilinen en eski metin, 1608 yılında İstanbul'da kaleme alınan Şebek Mehmed Efendi'nin **_Tertîb-i Risâle-i Ebrî_**'sidir. Bu küçük ama derin kitapçık, toprak boyaların mermer üstünde nasıl ezileceğinden kitre suyunun kaç gün dinlendirileceğine kadar her detayı şaşmaz bir gözlemle anlatır. 18. yüzyılda ise Ayasofya Camii hatibi **Hatip Mehmed Efendi**, su yüzeyine iç içe damlatılan boya halkalarını ince bir metal iğneyle (*biz*) dikkatle bölerek ilk stilize yıldız ve çiçek formlarını —kendi adıyla anılan **Hatip Ebrusu**nu— buldu.
 
-19. yüzyıl sonu ve 20. yüzyılda **Hezarfen Edhem Efendi**, çok yönlü İstanbul âlimi **Necmeddin Okyay** (1883–1976) ve öğrencisi **Mustafa Düzgünman** (1920–1990) geleneği yeniden ayağa kaldırdılar. Özellikle Necmeddin Okyay'ın tekne üzerinde gül, lale, karanfil, sümbül ve süsen çiçeğini birebir resmettiği **"çiçekli ebru"** icadı ve **yazılı (akkâse)** teknikleri, rastlantısal kaos ile katı kontrol arasındaki en ince estetik dengeyi kurdu.
+Geleneğin unutulma tehlikesiyle yüz yüze kaldığı 19. yüzyıl sonu ve 20. yüzyıl başında ise İstanbul'un çok yönlü âlimi, okçusu, hattatı ve gül yetiştiricisi **Necmeddin Okyay** (1883–1976) tekneyi yeniden ayağa kaldırdı. Okyay'ın su üstünde tek tek gül, lale, karanfil, sümbül ve süsen çiçeğini açtırdığı **"çiçekli ebru"** icadı ve ardından talebesi **Mustafa Düzgünman**'ın (1920–1990) Üsküdar'daki atölyesinde kırk yılı aşkın bir sabırla oluşturduğu renk disiplini, rastlantısal kaos ile usta kontrolü arasındaki en ince şiirsel dengeyi kurdu.
 
 ## 2. Kitre, Sığır Ödü ve Toprak Oksitlerin Tekne Fiziği
 
-Ebru teknesi dışarıdan sakin bir su tepsisi gibi görünür; oysa içinde moleküller arası yüzey gerilimi, viskozite gradyanları ve kolloidal süspansiyonların çarpıştığı hassas bir mikro-akışkan ortam çalışır:
+Ebru teknesi dışarıdan sakin, durgun bir su tepsisi gibi görünür; fakat yüzeye dikkatle eğildiğinizde içinde yüzey gerilimi, yoğunluk farkları ve mineral dengelerinin sessizce çarpıştığı canlı bir doğa sahnesi görürsünüz:
 
 ![Ebru teknesinde boya halkalarını bölen metal biz ve su yüzeyinde beliren akışkan vektör çizgileri](/images/ebru-tekne-vektor.jpg "Kitre Teknesi Dinamiği: Sığır ödüyle dengelenmiş mineral toprak boyalarının yüzey gerilimi ve biz ucuyla yönetilen akışkan hız alanları | Görsel: Craft&Code Belgesel Zanaat Arşivi")
 
-- **Kitre (*Astragalus* Zamkı) veya Deniz Kadayıfı:** Saf su aşırı akışkan olduğundan pigment hemen dağılır ve dibe çöker. Ustalar Anadolu dağlarındaki geven bitkisinden (*Astragalus*) alınan kurutulmuş beyaz **kitre** zamkını suda günlerce bekletip süzerek bal kıvamına yakın, yüksek viskoziteli şeffaf bir **visko-elastik jel matris** oluştururlar. Bu sayede her boya damlası suya batmadan ince bir zar gibi yüzeyde asılı kalır ve biz hareketi durduğu anda desen milimetrik olarak donar.
-- **Sığır Ödü (Biyolojik Yüzey Aktif Madde):** Ebru sanatının asıl "kod değiştiricisi" büyükbaş hayvan safra kesesinden alınan **öd**dür. İçerdiği safra tuzları doğal bir *sürfaktan* (yüzey gerilimi kırıcı) işlevi görür. Ustalar toprak boyanın içine damla damla öd katarak boyanın su üzerindeki **yayılma yarıçapını** (daire genişliğini) milimetrik olarak kalibre ederler: az ödlü boya küçük nokta kalırken, çok ödlü boya eski damlaları yanlara iterek kendi alanını açar.
-- **Doğal Toprak Boyalar ve Deste Sengi:** Sentetik kimyasallar suyu zehirleyip battal dengesini bozduğu için geleneksel ebruda suda çözünmeyen doğal mineral oksitler —**aşı boyası** (demir oksit kırmızı), **lahor çividi** (doğal indigo), **zırnık** (arsenik sülfür sarısı), **lök** ve çam isi— kullanılır. Pigmentler mermer düzlem üzerinde **deste sengi** (el taşı) ile saatlerce suyla ezilip mikron altı homojen bir çamura dönüştürülür.
-- **Gül Dalı, At Kılı Fırça, *Biz* ve *Tarak*:** Reçinesiz esnek gül dalına bağlanan at kılı fırçalar boyayı havadan teknenin üstüne silkeleyerek **serpme** oluşturur. Ardından demir çivili tahta **taraklar** (*dar/geniş tarak*), su yüzeyindeki doğrusal kayma alanı (*shear flow*) yaratır; **gelgit** ve **şal** dokuları, ardından da at kılı kalınlığından ince kalem kalınlığına kadar değişen **biz** uçlarıyla çiçek sapı ve taçyaprak çekimi gerçekleştirilir. Son aşamada emici kâğıt hava boşluğu bırakılmadan suya yatırılır ve yüzeye yapışan pigment tabakası tek hamlede sıyrılıp alınır.
+- **Kitre (*Astragalus* Zamkı) ve Kıvam Sırrı:** Çeşmeden alınan saf su aşırı akışkandır; üzerine bırakılan boya damlası ya saniyede dağılıp bulanır ya da ağırlığıyla dibe çöker. Bu yüzden ustalar Anadolu dağlarındaki geven bitkisinden toplanan kurutulmuş beyaz **kitre** zamkını temiz su içinde günlerce ıslatıp süzerler. Elde edilen şeffaf, hafif koyu kıvamlı sıvı suyu adeta görünmez, esnek bir yatak gibi taşır: Boya damlası hareket ettirildiğinde nazlıca kayar, fakat iğne ucu sudan çekildiği salise içinde desen milimetrik olarak olduğu yerde donar kalır.
+- **Sığır Ödü — Suyun Görünmez Açıcısı:** Ebru atölyesinin asıl sihirli anahtarı, büyükbaş hayvan safra kesesinden alınıp dinlendirilen **öd**dür. Doğal bir yüzey gerilimi kırıcısı olan öd, boyaya damla damla katıldığında her rengin tekne üzerindeki **yayılma isteğini** ayarlar. Az ödlü boya suya düştüğünde küçük, ağırbaşlı noktacıklar halinde çekinerek dururken; bol ödlü boya suya dokunduğu an güçlü bir halkayla patlayıp etrafındaki eski renkleri kenara iter ve kendi krallığını ilan eder.
+- **Toprak Boyalar ve *Deste Sengi* Taşı:** Yapay kimyasal boyalar zamanla suyu zehirler, lifleri çürütür ve güneş altında solar. Gerçek ebruda su içinde erimeyen doğal maden ve toprak oksitleri —toprağın derin kızılı **aşı boyası**, **lahor çividi**, güneş sarısı **zırnık** ve is siyahı— kullanılır. Usta mermer bir zemin üzerinde elindeki konik **deste sengi** taşını saatlerce dairesel hareketlerle döndürerek boyayı suyla birlikte mikron inceliğinde kadife bir çamura dönüşene kadar ezer.
+- **Gül Dalı Fırça, *Tarak*, *Biz* ve Kâğıdın Vedası:** Reçinesiz olduğu için esnek kalan gül dalına at kılı sarılmış fırçalar, renkleri teknenin üstüne hafif vuruşlarla serper. Önce koca **battal** halkaları açılır; sonra pirinç çivili ahşap **taraklar** teknenin bir ucundan öbür ucuna geçerek yüzeyde **gelgit** ve **şal** dalgalarını doğurur. Ardından tek bir ince **biz** ucuyla çiçek sapları ve taçyapraklar çizilir. En son adımda usta emici kâğıdı köşesinden tutup hava kabarcığı bırakmadan suyun üstüne yatırır; sadece birkaç saniye sonra kâğıdı tekneyi sıyırarak kaldırdığında su üstündeki tüm canlı hikâye tek hamlede kâğıdın hafızasına mühürlenir ve su bir sonraki mucize için yeniden tertemiz kalır.
 
 > "Ebruda boyayı zorlayan kaybeder; su kendi dilini konuşur, sen yalnız ödün ve kitrenin ayarını tutturup dinlersin." -- Mustafa Düzgünman Atölye Sözü
 
-## 3. Gelenekselden Koda: Yapısal Karşılıklar ve Algoritmik Çeviri
+## 3. Gelenekten Bugüne: Yapısal Eşleştirmeler
 
-Ebru teknesindeki fiziksel dinamik, modern hesaplamalı akışkanlar dinamiğinin (CFD) iki temel yasasını —**alan koruyan sıkıştırılamazlık** (*incompressibility*) ve **viskoz kayma eksponansiyel azalması**— doğrudan fiziksel ortamda icra eder.
+Ebru ustasının teknenin başında el yordamıyla kurduğu ayarlar, ilk bakışta tamamen şiirsel ve sezgiye dayalı görünse de adım adım izlendiğinde çağdaş akışkan simülasyonlarının ve üretken dijital tasarımların yapısal kurgusuyla şaşırtıcı bir uyum gösterir. İki dünya arasındaki bu yalın paralelliği şöyle okuyabiliriz:
 
-| Geleneksel Ebru Unsuru | Teknedeki Fiziksel ve Kimyasal İşlevi | Koddaki / Akışkan Simülasyonundaki Karşılığı |
+| Geleneksel Ebru Unsuru | Teknedeki Fiziksel İşlevi ve Hikâyesi | Modern Tasarım ve Dijital Sistemlerdeki Yapısal Karşılığı |
 | :--- | :--- | :--- |
-| Yoğunlaştırılmış *Kitre* Sıvısı | Pigmentin dağılmasını yavaşlatır ve atalet (momentum) sürüklemesini sönümler. | Viskozite sönümleme katsayısı ($\alpha$) ve katman visko-elastik sabiti |
-| Boyaya Katılan *Sığır Ödü* Miktarı | Boya damlasının su üzerindeki yüzey basıncını artırarak önceki damlaları dışa iter. | Alan koruyan radyal yer değiştirme formülü (`sqrt(1 + R^2 / dist^2)`) |
-| Ardışık *Battal* Boya Damlaları | Her yeni damla, altındaki tüm eski noktaları merkezcil olarak dışa doğru genişletir. | İteratif alan koruyan adveksiyon operatörü (*Forward/Backward Mapping*) |
-| *Tarak* ve *Biz* Hareket Hattı | Çivinin geçtiği hat boyunca sıvıyı çeker, uzaklaştıkça çekim gücü sıfırlanır. | Eksponansiyel tarak/iğne kayma vektörü (`shift * exp(-alpha * dist)`) |
-| *Gelgit*, *Taraklı*, *Şal* Adımları | Bir önceki dönüşümün üstüne dik veya dairesel ikinci-üçüncü tarak geçişleri uygular. | Bileşke geometrik fonksiyon zinciri ($T_n \circ \dots \circ T_2 \circ T_1(x, y)$) |
-| Ödsüz veya Yetersiz Ödlü Damlacık | Açılmadan küçük parlak benekler (*serpme* / *neftli*) ve mikro-çatlak boşlukları oluşturur. | Küçük `drop_radius` tohumlama katmanı ve Perlin/Stokes yüzey gürültüsü |
-| Kâğıdın Tekneye Yatırılması | Sürekli zamanlı sıvı simülasyonunun tek bir anda 2 boyutlu yüzeye mühürlenmesi. | Zamansal simülasyonun `frame_buffer` / SVG poligonlarına örneklenmesi |
+| Yoğunlaştırılmış **Kitre** Sıvısı | Boyaların dibe çökmesini engeller, çubuk çekildiği an akışı yumuşakça durdurup deseni korur. | Hızlı yayılan hareketi frenleyen sürtünme ve viskozite sönümleme ayarı. |
+| Boya Kâselerine Eklenen **Öd** Oranı | Hangi rengin tekneye düştüğünde ne kadar genişleyeceğini ve eski damlaları ne kadar iteceğini belirler. | Her yeni öğenin çevresindeki mevcut düzeni ne güçte öteleyeceğini yöneten etki alanı ayarı. |
+| Sırayla Atılan **Battal** Damlaları | Üst üste düşen damlaların alttakileri ezmeden dışa doğru itip ince damarlar örmesi. | Birbirini silmek yerine esnek biçimde yer açarak büyüyen katmanlı yerleştirme düzeni. |
+| **Tarak** ve **Biz** Çekiş Yörüngesi | Çivinin geçtiği yerdeki boyayı sürükleyip kenara uzaklaştıkça çekişin yumuşakça kaybolması. | Merkezde güçlü, uzaklaştıkça tatlı bir eğriyle sönümlenen yönlendirilmiş bükme hareketi. |
+| **Gelgit**, **Taraklı** ve **Şal** Geçişleri | Önce yatay, ardından dikey ya da dairesel tarak darbelerinin birbirini katlayarak dokuması. | Basit hareket adımlarının sırayla uygulanmasıyla karmaşık doku üreten dönüşüm zinciri. |
+| Kâğıdın Tekneye Yatırılması | Sürekli değişen canlı sıvı düzeninin tek bir eşsiz anda sabit kâğıda aktarılması. | Canlı hareket eden bir sahnenin tek bir kalıcı baskı karesine dondurulması. |
 
-:::bridge Zanaattan Koda Köprü
-Bir boya damlası $R$ yarıçapıyla $C$ noktasına düştüğünde, sıkıştırılamazlık ilkesi gereği su yüzeyinde yeni açılan $\pi R^2$ kadarlık alan, çevredeki diğer her $P$ noktasını radyal olarak dışarı itmek zorundadır. Alanın tam korunması için halka alanı $\pi (\|P' - C\|^2 - R^2) = \pi \|P - C\|^2$ olmalıdır; buradan doğrudan **Aubrey Jaffer ve Shufang Lu'nun meşhur Ebru Düşme Denklemi** çıkar: $P' = C + (P - C) \cdot \sqrt{1 + R^2 / \|P - C\|^2}$. Tersinden hesaplandığında tek bir matematiksel formül, üç yüz yıllık *Battal* ve *Hatip* ebrularının tüm geometrisini milimetrik olarak üretir!
+:::bridge Zanaattan Tasarıma Yapısal Köprü
+Tekne yüzeyine düşen bir damla boya, suyun üstünde kendine yer açmak zorundadır; su sıkışamadığı için yeni açılan daire kadar alanı çevredeki eski boyaları dışa iterek kazanır. Bu basit fizik kuralı sayesinde, tek bir damla bile bir anda kendinden önceki yüzlerce damlayı ahenkli ince yaylara dönüştürür. Bugün dijital akışkan çizimlerinde gördüğümüz o büyüleyici halkalar ve ince kıvrımlar, işte tam olarak üç yüz yıllık ebru teknesinin bu "yer açma ve sürüklenme" kuralını taklit eder.
 :::
 
-Aşağıdaki p5.js / JavaScript kodu, doğrudan **Lu ve Jaffer'in sıkıştırılamaz Ebru matematiğini** uygular: `dropPigment` fonksiyonu teknedeki öd damlasının eski boya halkalarını nasıl deforme ettiğini hesaplarken, `drawTarakComb` fonksiyonu ise çok dişli Osmanlı tarağının *gelgit* ve *taraklı* kıvrımlarını eksponansiyel sürükleme ile çizer.
+Bu yapıyı zihnimizde canlandırmak için kalabalık bir meydanı düşünelim. Meydanın ortasında sessizce duran insanlar varken biri ortaya büyük bir daire çizerek adım atarsa, yanındakiler birbirine çarpmadan adım adım dışa doğru açılmak zorunda kalır. Ebru teknesindeki her öd damlası suyun üzerinde böyle nazik bir dalga yaratır: eski renkleri yutmaz, onları sadece biraz inceltip dışa doğru kaydırır. Üst üste beş farklı renk serptiğinizde, ilk attığınız koyu ton yok olmaz; en dıştaki diğer renklerin etrafını saran ince zarif bir çerçeveye dönüşür.
 
-```javascript title="Ebru Teknesi: Öd Damlası ve Tarak Deplasman Matematiği (p5.js)"
-// Craft&Code — Lu & Jaffer Matematiksel Ebru Teknesi Simülasyonu (p5.js)
-class PigmentRing {
-  constructor(cx, cy, r, hexColor) {
-    this.color = hexColor;
-    this.vertices = [];
-    const segments = 140;
-    for (let i = 0; i < segments; i++) {
-      const a = (TWO_PI * i) / segments;
-      this.vertices.push(createVector(cx + r * cos(a), cy + r * sin(a)));
-    }
-  }
-}
+Usta eline pirinç dişli tarak aldığında ise hikâye ikinci perdesine geçer. Tarağın her bir dişi suya değdiği çizgide boyayı peşinden sürükler; fakat dişin geçmediği iki santim yan tarafta su ağırlaştığı için boya daha az kıpırdar. İşte keskin bir bıçak kesiği gibi değil, yumuşak ve dalgalı yaylar halinde kıvrılan o meşhur **gelgit** ve **şal** dokuları bu hız farkından doğar. Tekrar tekrar birbirine dik ya da eğri geçişler yapıldığında, başlangıçtaki sıradan yuvarlak noktalar bile gözün takibini büyüleyen sonsuz bir ritme bürünür.
 
-function dropPigment(allRings, dropCenter, dropRadius, gallRatio = 1.0) {
-  // Odlü boyanin yayilma yaricapi kitre yüzey gerilimini yenerek eski halkalari iter
-  const effectiveR = dropRadius * gallRatio;
-  const rSq = effectiveR * effectiveR;
-
-  for (let ring of allRings) {
-    for (let v of ring.vertices) {
-      const dx = v.x - dropCenter.x;
-      const dy = v.y - dropCenter.y;
-      const distSq = Math.max(dx * dx + dy * dy, 0.0001);
-      // Sikistirilamaz alan koruyan deplasman (Area-Preserving Advection)
-      const scale = Math.sqrt(1.0 + rSq / distSq);
-      v.x = dropCenter.x + dx * scale;
-      v.y = dropCenter.y + dy * scale;
-    }
-  }
-}
-
-function drawTarakComb(allRings, tinePositions, shiftLen = 68, kitreDrag = 0.045) {
-  // Pirinç tarak disleri teknede eksponansiyel azalan kayma (shear) alani yaratir
-  for (let ring of allRings) {
-    for (let v of ring.vertices) {
-      let totalDy = 0;
-      for (let i = 0; i < tinePositions.length; i++) {
-        const dir = i % 2 === 0 ? 1.0 : -1.0; // Gelgit efekti icin ters yonlu tarak cekimi
-        const distToTine = Math.abs(v.x - tinePositions[i]);
-        totalDy += dir * shiftLen * Math.exp(-kitreDrag * distToTine);
-      }
-      v.y += totalDy;
-    }
-  }
-}
-```
-
-Buradaki `effectiveR = dropRadius * gallRatio` değişkeni ustaların boya kâsesine damlattığı sığır ödü miktarının doğrudan sayısal karşılığıdır; `kitreDrag = 0.045` ise kitreli suyun viskoz sürükleme direncini ifade eder.
+Bütün bu sürecin en çarpıcı dersi, kontrol ile teslimiyet arasındaki dengedir. Ebru ustası da, çağdaş akışkan sanatçısı da her çizgiyi milim milim tek başına çizmeye kalkmaz. Onun yerine oyunun koşullarını —kıvamı, yüzey açma gücünü ve çekiş yönünü— kurar, sonra da maddenin kendi kendine resim yapışını seyreder.
 
 ## 4. Çağdaş Sanat, Laboratuvar ve Vaka İncelemeleri
 
-Geleneksel Osmanlı ebru geleneğinin hem kurumsal ustalar zincirinde hem de bilgisayar bilimi ve çağdaş medya enstalasyonlarında ulaştığı nokta, üç belirleyici pratik üzerinden okunabilir.
+Osmanlı ebru geleneğinin su üstünde başlattığı bu akışkan serüven, modern bilim insanlarından çağdaş medya sanatçılarına kadar üç büyük uğrakta yeni boyutlar kazandı.
 
 ![Matematiksel ebru adveksiyon diyagramı: solda konsantrik öd damlası iterasyonları, sağda eksponansiyel tarak kıvrımları ve akışkan hız vektörleri](/images/ebru-stokes-diagram.svg "Hesaplamalı Ebru Matematiği: Lu ve Jaffer sıkıştırılamaz damla yayılımı (sol) ile eksponansiyel tarak kayma vektör alanları (sağ) | Görsel: Craft&Code Hesaplamalı Diyagram Arşivi")
 
 ### Vaka 1: Necmeddin Okyay & Mustafa Düzgünman Ekolü (İstanbul, 20. Yüzyıl)
-Unutulmaya yüz tutan ebru sanatını 20. yüzyılda Üsküdar'daki atölyelerinde kurtarıp sistematik bir ekole dönüştüren **Necmeddin Okyay** ve talebesi **Mustafa Düzgünman**, doğadaki farklı bitkisel zamkların viskozitesini ve toprak oksitlerinin öd tepkimelerini ömrü boyunca deneysel kartelalar halinde arşivledi. Düzgünman'ın yalnızca yirmi yedi toprak renginden öd damlalarını kademeli değiştirerek elde ettiği *Papatya*, *Gelincik*, *Karanfil* ve *Necmeddin Lalesi* desenleri; bugün dijital sanatçılar için parametrik "ön-tanımlı durum reçeteleri" (presets) gibi incelenmektedir.
+Unutulmaya yüz tutmuş ebru zanaatını Üsküdar'daki mütevazı odalarında sabırla yeniden dirilten **Necmeddin Okyay** ve sadık talebesi **Mustafa Düzgünman**, doğadaki her bitki zamkının huyunu ve her toprak boyasının suyla kurduğu ilişkiyi ömür boyu deneysel kâğıtlarla belgelediler. Düzgünman'ın yalnızca yirmi yedi toprak rengiyle çalışarak öd damlasını yarım damla artırmak ya da tarak aralığını daraltmak suretiyle ürettiği *Papatya*, *Gelincik*, *Karanfil* ve *Necmeddin Lalesi* serileri, bugün tasarım okullarında sınırlı kurallardan sonsuz çeşitleme çıkarma sanatının en duru dersi olarak incelenmektedir.
 
 ### Vaka 2: Aubrey Jaffer & Shufang Lu — *Mathematical Marbling* (2011–2012)
-Bilgisayar grafikleri ve fonksiyonel programlama literatüründe **Aubrey Jaffer** ile Zhejiang Üniversitesi araştırmacısı **Shufang Lu**, 2011–2012 yıllarında yayımladıkları çığır açıcı çalışmalarda (*Mathematical Marbling*, IEEE CG&A) Ebru teknesinin Navier-Stokes denklemlerini saniyede milyonlarca pikselde çözmeye gerek bırakmayan **kapalı form homeomorfizma fonksiyonlarını** tanımladılar. Geliştirdikleri sıkıştırılamaz damla ve eksponansiyel tarak denklemleri sayesinde, klasik bir ebru teknesindeki tüm geleneksel desenler yüksek çözünürlüklü vektörel SVG ve pikselsiz baskı çıktıları olarak anında yeniden üretilebilir hale geldi.
+Bilgisayar grafikleri araştırmacıları **Aubrey Jaffer** ve Zhejiang Üniversitesi'nden **Shufang Lu**, klasik Osmanlı ve Uzak Doğu ebrularının neden bu kadar pürüzsüz ve canlı göründüğünü matematiksel açıdan incelediklerinde olağanüstü bir keşif yaptılar. Tekne hareketini milyonlarca karmaşık noktayla ağır ağır simüle etmek yerine, damlaların yer açma kuralını ve tarağın yumuşak sürükleme eğrisini birkaç sade geometrik harekete indirdiler. Onların *Mathematical Marbling* çalışması sayesinde, üç yüz yıllık klasik *Battal* ve *Hatip* ebrularının akış mantığı hiç bozulmadan yüksek çözünürlüklü vektörel baskılara aktarılabildi.
 
 ### Vaka 3: Garip Ay & Refik Anadol — Teknenin Dinamik ve Veri Boyutu
-Çağdaş Türk sanatçı **Garip Ay**, tekne üzerindeki gerçek aşı boyası ve kitre karışımını yüksek çözünürlüklü projektörler (*projection mapping*) ve hareketli kameralarla birleştirerek normalde sabit kâğıtta donan ebruyu müzikle tepkimeye giren canlı görsel performanslara dönüştürdü. **Refik Anadol** ise milyonlarca atmosfer, doğa ve beyin dalgası verisini yüksek boyutlu akışkanlar mekaniği (*Navier-Stokes* ve *Stable Fluid*) algoritmalarına besleyerek devasa mimari ekranlarda yaşayan "veri pigmentleri" yarattı — ki kavramsal kökü doğrudan tekne başında maddeyi kendi yasalarıyla dans ettiren ebru felsefesine dayanır.
+Çağdaş Türk sanatçı **Garip Ay**, su teknesi üzerindeki hakiki aşı boyası ve kitre dansını yüksek çözünürlüklü kameralarla kaydedip eşzamanlı olarak devasa duvarlara ve müzik performanslarına yansıttı; kâğıtta donmaya alışkın ebruyu yaşayan, müzikle nefes alan bir sahne sanatına çevirdi. **Refik Anadol** ise milyonlarca doğa, atmosfer ve bellek verisini sıvı akışkanlığı temel alan üretken sistemlere emanet ederek devasa mimari yüzeylerde dalgalanan "veri pigmentleri" yarattı. İki sanatçının da ortak kökü, tekne başında suya hükmetmek yerine onun akışkan tabiatıyla anlaşma kuran kadim ebru felsefesine uzanır.
 
 ## 5. Eleştirel Sentez: Zanaatın Direnci ve Kodun Sınırı
 
-Ekrandaki bir *p5.js* veya GLSL akışkan simülasyonunda aynı başlangıç tohumunu ve aynı `dropPigment` koordinatlarını çalıştırdığınızda, her seferinde %100 özdeş bir görüntü alırsınız. Oysa atölyedeki gerçek kitre teknesinde odanın nemi, pencereden sızan güneşin teknenin bir köşesini 2°C daha fazla ısıtması veya at kılı fırçadan kopan minik bir tüy; desene bir daha asla tekrarlanmayacak mikro-çalkantılar kazır.
+Ekran üzerindeki bir akışkan simülasyonunu aynı başlangıç ayarlarıyla bin kez çalıştırdığınızda, her seferinde yüzde yüz birbirinin aynısı olan kusursuz sonuçlar alırsınız. Oysa atölyedeki hakiki kitre teknesinde işler hiçbir zaman bu kadar steril yürümez. Pencereden sızan ikindi güneşi teknenin sağ köşesini iki derece daha fazla ısıtır, at kılı fırçadan düşen küçücük bir toz zerresi boyanın ucunda beklenmedik bir kıvrım açar ya da odadaki nem oranının değişmesi kâğıdın suyu emme hızını bambaşka kılar.
 
-Ebru ustası işte bu tekrarlanamazlığı bir "hata" olarak değil, tekne yüzeyine düşen ilahi imzanın ta kendisi olarak kabul eder. Hesaplamalı sanat ebrunun formülünü zarifçe deşifre eder; ancak hakiki tekne hâlâ doğanın termodinamik sürprizlerine açık, eşsiz bir fiziksel kâinat olarak kalır.
+Ebru ustası bütün bu hesap dışı dokunuşları "teknik bir arıza" olarak görmez; tersine, eserin kâinatla kurduğu biricik imzayı tam da o tekrar edilemez anda bulur. Hesaplamalı tasarım ve akışkan sanatı, ebrunun içindeki düzeni berrak biçimde görmemize yardım eder; fakat hakiki tekne hâlâ kendi termodinamik sürprizlerine açık, canlı ve uysal bir kâinat parçası olarak kalmayı sürdürür.
 
 :::curatorial Küratöryel Not
-On yedinci yüzyılda İstanbul'da Şebek Mehmed Efendi'nin *"su üstüne nakış"* diye tarif ettiği mucize ile bugün GPU çekirdeklerinde çalışan adveksiyon shader'ları aynı epistemolojik kökten beslenir: **Biçimi zorlayarak değil, akışkanın kendi fiziksel kurallarına parametre vererek yaratmak.**
+On yedinci yüzyılda İstanbul'da Şebek Mehmed Efendi'nin *"su üstüne nakış"* diye hayranlıkla anlattığı mucize ile bugün dev dijital duvarlarda dalgalanan akışkan heykeller aynı sessiz bilgeliğe eğilir: **Biçimi zorlayarak değil, suyun kendi tabiatına kulak verip ona ince bir yol açarak yaratmak.**
 :::
 
 ---

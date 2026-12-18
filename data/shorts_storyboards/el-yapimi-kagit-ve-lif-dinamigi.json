@@ -1,0 +1,55 @@
+{
+  "slug": "el-yapimi-kagit-ve-lif-dinamigi",
+  "category": "Aharlı Kâğıt",
+  "voice_id": "belgesel-erkek",
+  "scenes": [
+    {
+      "headline": "Selülozun Belleği: Aharlı Osmanlı Kâğıdı, Washi ve Hesaplamalı Kâğıt Elektroniği",
+      "caption": "Süspansiyon teknesindeki eleğin ritmik sarsılışıyla selüloz liflerini yönlendiren Washi ve yumurta akı-nişastayla mührelenen Osmanlı ahar kâğıdı.",
+      "voice": "Selülozun Belleği: Aharlı Osmanlı Kâğıdı, Washi ve Hesaplamalı Kâğıt Elektroniği.",
+      "image": "OsmanlıPaper-2.jpg",
+      "image_url": "/images/OsmanlıPaper-2.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Tarihsel Kökler: Zanaat Coğrafyası ve Ustalık Geleneği",
+      "caption": "Her kadim zanaat, kendi döneminin en ince gözlemini, mekân sezgisini ve beden hafızasını taşır.",
+      "voice": "Her kadim zanaat, kendi döneminin en ince gözlemini, mekân sezgisini ve beden hafızasını taşır.",
+      "image": "el-yapimi-kagit-ve-lif-d-osmanli-kagit-518653-bca0.jpg",
+      "image_url": "/images/el-yapimi-kagit-ve-lif-d-osmanli-kagit-518653-bca0.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Malzeme, Araç ve Atölye Anatomisi",
+      "caption": "Fiziksel atölyede aletin ham maddeyle buluştuğu her temas noktası sessiz bir müzakeredir.",
+      "voice": "Fiziksel atölyede aletin ham maddeyle buluştuğu her temas noktası sessiz bir müzakeredir.",
+      "image": "el-yapimi-kagit-ve-lif-d-osmanlipaper-1-635800-0391.jpg",
+      "image_url": "/images/el-yapimi-kagit-ve-lif-d-osmanlipaper-1-635800-0391.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Gelenekten Bugüne: Yapısal Eşleştirmeler",
+      "caption": "Atölyedeki bedensel sezgiyle bugünün çağdaş tasarım ve üretim dünyası arasında teknik kalıplara sığmayan son derece anlaşılır ve canlı bir yapısal akrabalık vardır: Geleneksel zanaatkârın.",
+      "voice": "Atölyedeki bedensel sezgiyle bugünün çağdaş tasarım ve üretim dünyası arasında teknik kalıplara sığmayan son derece anlaşılır ve canlı bir yapısal akrabalık vardır.",
+      "image": "OsmanlıPaper-2.jpg",
+      "image_url": "/images/OsmanlıPaper-2.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Çağdaş Sanat ve Vaka İncelemeleri",
+      "caption": "Bugün sanatçılar, mimarlar ve malzeme araştırmacıları, geçmişin bu köklü atölye deneyimini günümüz teknolojileriyle yan yana getirerek yeni nesil mekânsal işler ortaya koyuyor: Osmanlı.",
+      "voice": "Bugün sanatçılar, mimarlar ve malzeme araştırmacıları, geçmişin bu köklü atölye deneyimini günümüz teknolojileriyle yan yana getirerek yeni nesil mekânsal işler ortaya koyuyor.",
+      "image": "el-yapimi-kagit-ve-lif-d-osmanli-kagit-518653-bca0.jpg",
+      "image_url": "/images/el-yapimi-kagit-ve-lif-d-osmanli-kagit-518653-bca0.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Craft & Code Araştırmaları",
+      "caption": "Zanaat ile çağdaş tasarımın bu derin kesişimi, geleceğin araçlarını hayal ederken insan elinin sabrını ve malzemenin hafızasını canlı tutmamız gerektiğini hatırlatır.",
+      "voice": "Zanaat ve kodun kesişimindeki tüm araştırmalar Craft and Code'da. Bizi takip etmeyi unutmayın.",
+      "image": "el-yapimi-kagit-ve-lif-d-osmanlipaper-1-635800-0391.jpg",
+      "image_url": "/images/el-yapimi-kagit-ve-lif-d-osmanlipaper-1-635800-0391.jpg",
+      "cta": true
+    }
+  ]
+}

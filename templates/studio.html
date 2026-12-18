@@ -945,10 +945,21 @@
     }
 
     // --- YouTube Shorts Interactive Storyboard & Video Studio Logic ---
+    var DEFAULT_VOICE_PRESETS = [
+      { id: 'belgesel-erkek', label: '🎙️ Belgeselci Erkek — Tok & Dengeli', words_per_sec: 2.00, description: 'Sıcak, tok ve güven veren klasik belgesel anlatımı.' },
+      { id: 'neseli-bayan', label: '😊 Neşeli Bayan — Enerjik & Sıcak', words_per_sec: 2.30, description: 'Canlı, gülümseyen ve merak uyandıran kadın anlatıcı.' },
+      { id: 'kurator-bayan', label: '🏛️ Küratör Bayan — Zarif & Akıcı', words_per_sec: 2.10, description: 'Müze ve sergi rehberi havasında duru kadın sesi.' },
+      { id: 'masalsi-bayan', label: '✨ Hikâye Anlatıcısı Bayan — Yumuşak & Şiirsel', words_per_sec: 1.95, description: 'Masalsı, yumuşak ve duygusal hikâye anlatımı.' },
+      { id: 'hikayeci-erkek', label: '📖 Derin Anlatıcı Erkek — Gizemli & Ağırlıklı', words_per_sec: 1.88, description: 'Ağırbaşlı, gizemli ve derin sinematik ton.' },
+      { id: 'dinamik-erkek', label: '⚡ Dinamik Sunucu Erkek — Canlı & Akıcı', words_per_sec: 2.22, description: 'Tempolu, modern ve yüksek enerjili anlatım.' }
+    ];
+
     var shortsStudioState = {
       slug: '',
       title: '',
       category: 'Sanat & Teknoloji',
+      voiceId: 'belgesel-erkek',
+      voicePresets: DEFAULT_VOICE_PRESETS.slice(),
       scenes: [],
       articleImages: [],
       meta: null,
@@ -991,6 +1002,7 @@
         .then(function(meta) {
           shortsStudioState.meta = meta;
           shortsStudioState.category = meta.category || 'Sanat & Teknoloji';
+          shortsStudioState.voiceId = meta.voice_id || 'belgesel-erkek';
           shortsStudioState.scenes = Array.isArray(meta.storyboard) ? meta.storyboard : [];
           renderShortsStudio(true);
           switchShortsPhoneMode('video');
@@ -1014,6 +1026,10 @@
         if (!data.ok) throw new Error(data.error || 'Kurgu yüklenemedi');
         shortsStudioState.title = data.title || slug;
         shortsStudioState.category = data.category || 'Sanat & Teknoloji';
+        shortsStudioState.voiceId = data.voice_id || (data.meta && data.meta.voice_id) || 'belgesel-erkek';
+        shortsStudioState.voicePresets = Array.isArray(data.voice_presets) && data.voice_presets.length
+          ? data.voice_presets
+          : DEFAULT_VOICE_PRESETS.slice();
         shortsStudioState.scenes = Array.isArray(data.scenes) ? data.scenes : [];
         shortsStudioState.articleImages = Array.isArray(data.article_images) ? data.article_images : [];
         shortsStudioState.meta = data.meta || null;
@@ -1043,6 +1059,8 @@
         catInput.value = shortsStudioState.category;
         catInput.disabled = !!readOnlyRemote;
       }
+
+      renderVoiceSelectorOptions(readOnlyRemote);
 
       var titleInput = document.getElementById('shorts-title-input');
       var descInput = document.getElementById('shorts-desc-input');
@@ -1169,6 +1187,136 @@
         var pct = Math.round(((shortsStudioState.activeSceneIdx + 1) / scenes.length) * 100);
         progEl.style.width = pct + '%';
       }
+      updateEstimatedShortsDuration();
+    }
+
+    function getActiveVoicePreset() {
+      var presets = shortsStudioState.voicePresets || DEFAULT_VOICE_PRESETS;
+      var id = shortsStudioState.voiceId || 'belgesel-erkek';
+      for (var i = 0; i < presets.length; i++) {
+        if (presets[i].id === id) return presets[i];
+      }
+      return presets[0] || DEFAULT_VOICE_PRESETS[0];
+    }
+
+    function renderVoiceSelectorOptions(readOnlyRemote) {
+      var sel = document.getElementById('shorts-voice-select');
+      var descEl = document.getElementById('shorts-voice-desc');
+      var prevBtn = document.getElementById('btn-preview-shorts-voice');
+      if (!sel) return;
+      var presets = (shortsStudioState.voicePresets && shortsStudioState.voicePresets.length)
+        ? shortsStudioState.voicePresets
+        : DEFAULT_VOICE_PRESETS;
+      sel.innerHTML = '';
+      presets.forEach(function(p) {
+        var opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = p.label;
+        sel.appendChild(opt);
+      });
+      sel.value = getActiveVoicePreset().id;
+      sel.disabled = !!readOnlyRemote;
+      if (prevBtn) prevBtn.disabled = !!readOnlyRemote;
+      var activePreset = getActiveVoicePreset();
+      if (descEl) {
+        descEl.textContent = activePreset ? activePreset.description : '';
+      }
+    }
+
+    function onShortsVoiceChanged(val) {
+      shortsStudioState.voiceId = val || 'belgesel-erkek';
+      var descEl = document.getElementById('shorts-voice-desc');
+      var activePreset = getActiveVoicePreset();
+      if (descEl) {
+        descEl.textContent = activePreset ? activePreset.description : '';
+      }
+      updateEstimatedShortsDuration();
+    }
+
+    function previewShortsVoice() {
+      if (!ensureLocalhost('Ses önizleme')) return;
+      var btn = document.getElementById('btn-preview-shorts-voice');
+      var audioEl = document.getElementById('shorts-voice-audio');
+      var activeSc = (shortsStudioState.scenes || [])[shortsStudioState.activeSceneIdx] || {};
+      var sampleText = String(activeSc.voice || '').trim() ||
+        'Merhaba, Craft ve Code atölyesine hoş geldiniz. Bugün kadim zanaatların gizli hikâyesini keşfediyoruz.';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = '⏳ Hazırlanıyor...';
+      }
+      fetch('/api/studio/preview-voice', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          voice_id: shortsStudioState.voiceId || 'belgesel-erkek',
+          text: sampleText
+        })
+      })
+      .then(function(res) {
+        if (!res.ok) throw new Error('Ses önizlemesi başarısız (' + res.status + ')');
+        return res.blob();
+      })
+      .then(function(blob) {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = '🔊 Sesi Dinle';
+        }
+        if (audioEl) {
+          if (audioEl.dataset.objUrl) {
+            URL.revokeObjectURL(audioEl.dataset.objUrl);
+          }
+          var objUrl = URL.createObjectURL(blob);
+          audioEl.dataset.objUrl = objUrl;
+          audioEl.src = objUrl;
+          audioEl.style.display = 'block';
+          audioEl.play().catch(function(){});
+        }
+      })
+      .catch(function(err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = '🔊 Sesi Dinle';
+        }
+        alert('Ses önizleme hatası: ' + err.message);
+      });
+    }
+
+    function estimateSceneSpeechSec(sc, wps) {
+      var txt = String((sc && (sc.voice || sc.caption || sc.headline)) || '').trim();
+      var words = txt ? txt.split(/\s+/).length : 0;
+      return Math.max(1.5, (words / wps) + 0.35);
+    }
+
+    function updateEstimatedShortsDuration() {
+      var badge = document.getElementById('shorts-est-duration');
+      if (!badge) return;
+      var scenes = shortsStudioState.scenes || [];
+      if (scenes.length === 0) {
+        badge.innerText = '⏱️ Tahmini Süre: 0 sn';
+        return;
+      }
+      var preset = getActiveVoicePreset();
+      var wps = Number(preset && preset.words_per_sec) || 2.00;
+      var rawTotal = 0;
+      scenes.forEach(function(sc, idx) {
+        var sceneEst = estimateSceneSpeechSec(sc, wps);
+        rawTotal += sceneEst;
+        var scBadge = document.getElementById('shorts-scene-est-' + idx);
+        if (scBadge) {
+          scBadge.innerText = '~' + sceneEst.toFixed(1) + ' sn';
+        }
+      });
+      var sec = Math.round(rawTotal);
+      badge.innerText = '⏱️ Tahmini Video Süresi: ~' + sec + ' sn (Konuşmayla paralel)';
+      if (sec <= 60) {
+        badge.style.background = '#ecfdf5';
+        badge.style.color = '#065f46';
+        badge.style.borderColor = '#a7f3d0';
+      } else {
+        badge.style.background = '#fef3c7';
+        badge.style.color = '#92400e';
+        badge.style.borderColor = '#fcd34d';
+      }
     }
 
     function renderShortsScenesList(readOnlyRemote) {
@@ -1177,6 +1325,8 @@
       listEl.innerHTML = '';
 
       var scenes = shortsStudioState.scenes || [];
+      var preset = getActiveVoicePreset();
+      var wps = Number(preset && preset.words_per_sec) || 2.00;
       scenes.forEach(function(sc, idx) {
         var card = document.createElement('div');
         card.className = 'shorts-scene-card' + (idx === shortsStudioState.activeSceneIdx ? ' active' : '');
@@ -1189,11 +1339,29 @@
         var head = document.createElement('div');
         head.className = 'shorts-scene-card-head';
 
+        var titleWrap = document.createElement('div');
+        titleWrap.style.display = 'flex';
+        titleWrap.style.alignItems = 'center';
+        titleWrap.style.gap = '0.45rem';
+
         var titleSpan = document.createElement('strong');
         titleSpan.style.fontSize = '0.84rem';
         titleSpan.style.fontFamily = 'var(--font-mono)';
         titleSpan.innerText = 'Sahne #' + (idx + 1) + (sc.cta ? ' • CTA' : '');
-        head.appendChild(titleSpan);
+        titleWrap.appendChild(titleSpan);
+
+        var estSpan = document.createElement('span');
+        estSpan.id = 'shorts-scene-est-' + idx;
+        estSpan.style.fontSize = '0.7rem';
+        estSpan.style.fontFamily = 'var(--font-mono)';
+        estSpan.style.padding = '0.1rem 0.4rem';
+        estSpan.style.borderRadius = '4px';
+        estSpan.style.background = 'rgba(16, 185, 129, 0.12)';
+        estSpan.style.color = '#059669';
+        estSpan.innerText = '~' + estimateSceneSpeechSec(sc, wps).toFixed(1) + ' sn';
+        titleWrap.appendChild(estSpan);
+
+        head.appendChild(titleWrap);
 
         if (!readOnlyRemote) {
           var controls = document.createElement('div');
@@ -1314,6 +1482,7 @@
         inpVoice.onfocus = function() { selectActiveShortsScene(idx); };
         inpVoice.oninput = function() {
           shortsStudioState.scenes[idx].voice = inpVoice.value;
+          updateEstimatedShortsDuration();
         };
 
         if (!readOnlyRemote) {
@@ -1327,6 +1496,7 @@
             e.stopPropagation();
             inpVoice.value = inpCap.value;
             shortsStudioState.scenes[idx].voice = inpCap.value;
+            updateEstimatedShortsDuration();
             showToast('Seslendirme metni ekran metniyle eşitlendi.');
           };
           voiceHeader.appendChild(copyCapBtn);
@@ -1380,6 +1550,7 @@
       }
       renderShortsScenesList(false);
       renderLiveShortsPreview();
+      updateEstimatedShortsDuration();
     }
 
     function addShortsScene() {
@@ -1399,6 +1570,7 @@
       shortsStudioState.activeSceneIdx = shortsStudioState.scenes.length - 1;
       renderShortsScenesList(false);
       renderLiveShortsPreview();
+      updateEstimatedShortsDuration();
     }
 
     function resetShortsStoryboard() {
@@ -1409,6 +1581,7 @@
       .then(function(data) {
         if (!data.ok) throw new Error(data.error || 'Sıfırlanamadı');
         shortsStudioState.category = data.category;
+        shortsStudioState.voiceId = data.voice_id || 'belgesel-erkek';
         shortsStudioState.scenes = data.scenes || [];
         shortsStudioState.activeSceneIdx = 0;
         renderShortsStudio(false);
@@ -1425,6 +1598,7 @@
         body: JSON.stringify({
           slug: shortsStudioState.slug,
           category: shortsStudioState.category,
+          voice_id: shortsStudioState.voiceId,
           scenes: shortsStudioState.scenes
         })
       })
@@ -1432,6 +1606,7 @@
       .then(function(data) {
         if (!data.ok) throw new Error(data.error || 'Kaydedilemedi');
         shortsStudioState.category = data.category;
+        shortsStudioState.voiceId = data.voice_id || shortsStudioState.voiceId;
         shortsStudioState.scenes = data.scenes;
         renderShortsScenesList(false);
         renderLiveShortsPreview();
@@ -1637,7 +1812,7 @@
       var content = document.getElementById('shorts-content');
       loading.style.display = 'block';
       document.getElementById('shorts-loading-title').innerText = 'Shorts Videosu Derleniyor...';
-      document.getElementById('shorts-loading-desc').innerText = 'Seçtiğiniz sahne görselleri ve metin kurgusu birleştiriliyor, seslendirme sentezleniyor ve 1080x1920 MP4 oluşturuluyor (~20-25 sn).';
+      document.getElementById('shorts-loading-desc').innerText = 'Seçtiğiniz sahne görselleri, seslendirmeyle eşitlenmiş sahne süreleri ve metin kurgusu birleştiriliyor, 1080x1920 MP4 oluşturuluyor.';
       content.style.display = 'none';
 
       fetch('/api/studio/generate-shorts', {
@@ -1646,6 +1821,7 @@
         body: JSON.stringify({
           slug: slug,
           category: shortsStudioState.category,
+          voice_id: shortsStudioState.voiceId,
           storyboard: shortsStudioState.scenes,
           youtube_title: (document.getElementById('shorts-title-input').value || '').trim(),
           youtube_description: (document.getElementById('shorts-desc-input').value || '').trim()
@@ -1947,7 +2123,7 @@
         <div class="spinner" style="margin:0 auto 1.5rem; border-top-color:#7c3aed;"></div>
         <h3 id="shorts-loading-title" style="font-size:1.25rem; margin-bottom:0.5rem;">Shorts Videosu Derleniyor...</h3>
         <p id="shorts-loading-desc" style="color:var(--text-secondary); font-size:0.88rem; max-width:480px; margin:0 auto;">
-          Yüksek çözünürlüklü difüzyon görseli dikey formata ölçekleniyor, seslendirme sentezleniyor, ambient müzik miksleniyor ve 1080x1920 MP4 oluşturuluyor (~20-25 sn).
+          Yüksek çözünürlüklü difüzyon görseli dikey formata ölçekleniyor, seslendirme sentezlenip sahne süreleriyle eşitleniyor ve 1080x1920 MP4 oluşturuluyor.
         </p>
       </div>
 
@@ -1994,13 +2170,27 @@
 
           <!-- Tab A: Interactive Scene Editor -->
           <div id="shorts-tab-scenes-content">
-            <div style="display:flex; gap:0.6rem; align-items:flex-end; flex-wrap:wrap; margin-bottom:0.75rem;">
+            <div style="display:flex; gap:0.6rem; align-items:flex-end; flex-wrap:wrap; margin-bottom:0.65rem;">
               <div style="flex:1; min-width:190px;">
                 <label for="shorts-category-input" style="font-size:0.75rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:0.25rem;">🏷️ Üst Rozet / Kategori</label>
                 <input type="text" id="shorts-category-input" oninput="updateShortsCategory(this.value)" style="margin-bottom:0; padding:0.45rem 0.65rem; font-size:0.82rem;">
               </div>
               <button type="button" class="action-btn" onclick="addShortsScene()">➕ Yeni Sahne Ekle</button>
               <button type="button" class="action-btn" onclick="resetShortsStoryboard()">↺ Varsayılana Sıfırla</button>
+            </div>
+
+            <div style="display:flex; gap:0.6rem; align-items:flex-end; flex-wrap:wrap; margin-bottom:0.65rem; padding:0.55rem 0.7rem; border-radius:8px; border:1px solid var(--border-subtle); background:var(--bg-subtle, rgba(124,58,237,0.04));">
+              <div style="flex:1; min-width:210px;">
+                <label for="shorts-voice-select" style="font-size:0.75rem; font-weight:600; color:var(--text-secondary); display:block; margin-bottom:0.25rem;">🎙️ Seslendirme Sesi Önerileri (Erkek / Neşeli Bayan / Küratör)</label>
+                <select id="shorts-voice-select" onchange="onShortsVoiceChanged(this.value)" style="width:100%; margin-bottom:0; padding:0.45rem 0.65rem; font-size:0.82rem; border-radius:6px; border:1px solid var(--border-strong); background:var(--bg-surface); color:var(--text-primary);"></select>
+              </div>
+              <button type="button" id="btn-preview-shorts-voice" class="action-btn" onclick="previewShortsVoice()" style="white-space:nowrap;">🔊 Sesi Dinle</button>
+              <div id="shorts-voice-desc" style="width:100%; font-size:0.72rem; color:var(--text-muted); margin-top:0.1rem;"></div>
+              <audio id="shorts-voice-audio" controls style="display:none; width:100%; height:32px; margin-top:0.2rem;"></audio>
+            </div>
+
+            <div id="shorts-est-duration" style="display:inline-block; margin-bottom:0.65rem; padding:0.32rem 0.7rem; border-radius:6px; border:1px solid #a7f3d0; background:#ecfdf5; color:#065f46; font-family:var(--font-mono); font-size:0.75rem; font-weight:600;">
+              ⏱️ Tahmini Video Süresi: ~0 sn (Konuşmayla paralel)
             </div>
 
             <div id="shorts-scenes-list" class="shorts-scenes-list"></div>

@@ -1,7 +1,7 @@
 ---
 title: "Liquid Algorithms: The Chaotic Mathematics of Ebru and Generative Fluid Dynamics"
-subtitle: "From gum tragacanth and ox gall inside Ottoman marbling vats—from Şebek Mehmed Efendi to Necmeddin Okyay—to Lu & Jaffer's incompressible fluid advection equations."
-summary: "Ebru marbling may be humanity's oldest generative art engine. Rather than forcing paint mechanically, the ebru master configures viscosity, gall surfactant tension, and comb shear vectors, leaving living fluid mechanics to compute the form."
+subtitle: "From gum tragacanth and ox gall inside Ottoman marbling vats—from Şebek Mehmed Efendi to Necmeddin Okyay—to contemporary generative fluid sculptures."
+summary: "Ebru marbling may be humanity's oldest generative art practice. Rather than forcing paint mechanically, the master tunes liquid thickness, ox-gall spread, and comb strokes, inviting living fluid physics to compose the form."
 slug: "ebru-ve-sivi-algoritmalar"
 date: "2026-11-14"
 author: "Craft&Code Editorial Desk"
@@ -11,124 +11,77 @@ cover_caption: "Conceptual Synthesis: Traditional earth-pigment Ebru marbling st
 cover_credit: "Visual: Craft&Code / AI & Curatorial Concept Synthesis"
 draft: false
 ---
-For centuries, Western painting championed a heroic myth of mastery in which the artist's hand attacks inert canvas with solid bristle and oil. Within the book arts of the Ottoman Empire, Iran, and Central Asia, traditional **Ebru paper marbling** turns that hierarchy gracefully upside down. Standing before the shallow wooden vat (*tekne*), an *ebruzen* never drags a brush across paper itself. Instead, the maker tunes liquid viscosity, calibrates ox-gall surfactant drops, sets pigment density, and drags brass tines cleanly across the liquid skin—leaving every spiral, tendril, and fractal edge to be computed instantaneously by **fluid physics**.
+Step up to a wooden Ebru vat in a quiet Üsküdar studio, and ordinary clock speed drops away before a single droplet falls. The water surface lies utterly still. Inside the familiar Western myth of painting, the artist conquers passive canvas with solid bristles, forcing pigment into submission by muscular stroke. Across Ottoman and Persian book arts, however, traditional **paper marbling** (*ebrî*) turns that hierarchy gracefully upside down. An *ebruzen* never drags a brush directly across paper. Instead, the maker tunes liquid body, mixes drops of biological surfactant, suspends natural earth powders, and glides brass needles across the water skin—leaving every spiral, tendril, and feather-fine contour to be sculpted effortlessly by **living fluid motion**.
 
-In this precise operational sense, Ebru is not merely decorative endpaper craft; it stands among civilization's **earliest analog generative engines**. When contemporary new media artists solve Navier-Stokes advection fields or deploy GPU particle shaders to render digital data sculptures, they converse mathematically with centuries of kitre bath knowledge.
+In this quiet orchestration, Ebru stands as far more than decorative manuscript endpaper craft: it represents civilization's **oldest living engine of generative art**. When contemporary media artists choreograph fluid projections or flowing architectural data sculptures, they are carrying forward centuries of intimate dialogue learned beside wooden *kitre* vats.
 
 ## 1. Historical Roots: From Samarkand Bookshops to Ottoman Studios
 
-Deriving from the Persian root *ebrî* ("cloud-like"), paper marbling traces lineages spanning ninth-century Japanese *Suminagashi* ("floating ink"), Timurid Samarkand-Herat parchment ateliers, and high Ottoman bookbinding culture in Istanbul. By the late sixteenth century, marbled leaves not only adorned Quranic illuminations, calligraphic *qit'a* mounts (*akkâse*), and bound manuscripts—Ottoman chanceries also deployed unique single-impression marbled papers as unforgeable anti-tampering official certificates, because no fluid impression on water can ever repeat twice identically.
+Named from the Persian word *ebrî* ("cloud-like"), floating pigment traditions stretch back through ninth-century Japanese *Suminagashi* ("floating ink"), onward to Timurid parchment workshops in Samarkand and Herat, before blooming across Ottoman Istanbul. By the late sixteenth century, marbled sheets lined imperial bindings, surrounded exquisite calligraphy leaves (*akkâse*), and served even in Ottoman state chanceries as tamper-proof official security paper. Because fluid behavior never repeats identically down to the finest hairline ripple, no forger could replicate a single marbled document twice.
 
-The oldest known manual documenting the craft's exact chemical syntax, ***Tertîb-i Risâle-i Ebrî*** (1608), was composed in Istanbul by Şebek Mehmed Efendi, systematically detailing gum preparation, stone-ground earth pigments, and ox-gall calibration. In the eighteenth century, **Hatip Mehmed Efendi**, preacher at Hagia Sophia, discovered how drawing concentric pigment blooms cleanly with an iron stylus (*biz*) created radiant radial rosettes (**Hatip Ebru**).
+The earliest surviving manual codifying the workshop's exact craft syntax, Şebek Mehmed Efendi's ***Tertîb-i Risâle-i Ebrî*** (1608), laid down meticulous notes covering water seasoning, hand-ground mineral clays, and ox-gall tuning. In the eighteenth century, Hagia Sophia preacher **Hatip Mehmed Efendi** discovered how cleanly bisecting concentric pigment halos with an iron stylus created radiant blossoms—immortalized ever since as **Hatip Ebru**.
 
-During the late nineteenth and twentieth centuries, polymath calligrapher-scholar **Necmeddin Okyay** (1883–1976) and his foremost pupil **Mustafa Düzgünman** (1920–1990) rescued Ottoman Ebru from near extinction. Okyay pioneered **floral Ebru** (*çiçekli ebru*), sculpting crisp tulips, carnations, poppies, and hyacinths afloat atop turbid water—achieving an exquisite equilibrium between deterministic symmetry and delicate hydrodynamic drift.
+By the turn of the twentieth century, as commercial printing threatened to erase the art altogether, polymath scholar, archer, calligrapher, and rose cultivator **Necmeddin Okyay** (1883–1976) revived Istanbul's vats alongside his devoted student **Mustafa Düzgünman** (1920–1990). Okyay pioneered **floral Ebru**, floating stylized tulips, carnations, hyacinths, and roses across open water, sealing an unforgettable truce between controlled geometry and drifting fluid grace.
 
 ## 2. Materials, Kitre Physics, and Ox Gall Chemistry
 
-Though serene to onlookers, a wooden Ebru bath hosts a delicately tuned chemical interface balancing **viscoelastic drag**, **biological surfactants**, and **colloidal mineral weight**:
+From across the room, a marbling tray looks like placid water; lean inches above its edge, and you encounter a finely balanced stage balancing surface elasticity, fluid resistance, and mineral weight:
 
 ![Overhead atelier photograph of an Ebru marbling vat showing floating earth pigments pierced by an iron stylus with fluid velocity streamlines](/images/ebru-tekne-vektor.jpg "Fluid Vat Dynamics: Mineral earth pigments suspended atop viscous kitre bath manipulated by a steel biz stylus and mathematical flow vectors | Visual: Craft&Code Documentary Craft Archive")
 
-- **Kitre Gum Tragacanth Matrix:** Plain tap water is far too inviscid; pigment either explodes wildly or sinks instantly to the bottom. Masters soak dried resin sap from wild Anatolian mountain milkvetch shrubs (*Astragalus* — locally called **kitre**) or *carrageenan* seaweed moss for days, straining out impurities until water assumes silky shear-thinning thickness. Under this viscoelastic drag, pigments spread cleanly when prodded yet freeze faithfully in exact contour the instant styluses leave the bath.
-- **Ox Gall (*Sığır Ödü*) Surfactant Calibration:** The master parameter tuner inside every Ebru bowl is boiled beef gallbladder bile. Containing amphiphilic bile salts that rupture surface tension locally, **ox gall** controls precisely how wide each droplet expands atop kitre. By pipetting measured drops into separate pigment jars, a marbler programs exact priority rules: low-gall dark pigment breaks cleanly into crisp pebbles, whereas high-gall gold pushes neighboring blooms smoothly aside.
-- **Natural Earth Oxides & The *Deste Sengi* Stone:** Because synthetic dyes poison water acidity and bleed erratically, authentic Ottoman workshops rely on water-insoluble mineral earths—red iron oxide (*aşı boyası*), natural *lahor indigo*, yellow orpiment (*zırnık*), and pine soot. Pigments are hand-mulled for hours atop porphyry marble slabs using heavy conical hand stones (**deste sengi**) until particles disperse into satin colloidal mud.
-- **Rosewood Horsehair Brushes, *Biz*, & Brass *Tarak*:** Unresinous flexible rosewood twigs tied tightly with horsehair shake calibrated droplets over the vat before brass-pinned wooden **combs (*tarak*)** and needles (**biz**) shear fluid stripes sequentially into undulating tides (*gelgit*), shawls (*şal*), and nightingale nests (*bülbül yuvası*). Finally, unsized absorbent rag paper is rolled delicately down across the surface, drinking the complete floating topology in one permanent lift.
+- **Kitre Gum Tragacanth Bath:** Ordinary water offers too little friction; pigment explodes violently or drops straight to the tray floor. Masters therefore soak pale translucent sap gathered from mountain milkvetch shrubs (*Astragalus*, known locally as **kitre**) for days, straining away plant grit until liquid acquires a silky, resilient cushion. Pigments drift willingly wherever combs pull them, yet halt effortlessly in mid-flourish the split second needles exit the vat.
+- **Ox Gall (*Sığır Ödü*) — The Invisible Opener:** Aged beef bile serves as the craft's silent tuning dial. Breaking water tension wherever it lands, **ox gall** dictates precisely how broadly each tint elbows out space atop *kitre*. A drop starved of gall stays timid and pin-sized; a gall-rich droplet blooms boldly outward, compressing older neighbors into crisp shimmering veins without ever bleeding them muddy.
+- **Stone-Ground Earth Oxides (*Deste Sengi*):** Synthetic aniline dyes sour the bath and fade swiftly under sunlight. Traditional artisans rely strictly on water-insoluble natural minerals—earthy red *aşı* iron oxide, luminous *lahor indigo*, warm golden *zırnık*, and lampblack pine soot—slowly ground for hours between a marble slab and heavy conical hand stone (**deste sengi**) until paste gleams velvety smooth.
+- **Rosewood Horsehair Brushes, Brass Combs, & Paper Lift:** Unresinous flexible rosewood twigs bound with horsehair flick gauged speckles across the surface (*battal*). Wooden combs pinned cleanly with brass teeth (**tarak**) then sweep back and forth in measured tides (*gelgit*, *şal*), before hairline needles (**biz**) shape flower stems and petals. Finally, absorbent unsized rag paper lowers smoothly edge-by-edge onto the bath, drinking the entire floating world in one breath and leaving crystal water ready for the next story.
 
 > "Whoever forces pigment in the ebru vat fails; water speaks its own native syntax—you merely tune the gall and kitre, and listen." -- Mustafa Düzgünman Workshop Saying
 
-## 3. Craft to Code: Structural Correspondences & Algorithmic Translation
+## 3. From Tradition to Digital Craft: Structural Mappings
 
-Far from opaque folklore, each manual step beside the marble vat implements an exact geometric operator studied today in **incompressible computational fluid mechanics (CFD)** and **homeomorphic image warping**.
+Watching a master calibrate *kitre* and gall drops looks utterly intuitive—yet every gesture beside the tray embodies clean structural rules echoed inside modern fluid visualizers and generative design systems:
 
-| Traditional Ebru Element | Physical & Chemical Role in the Vat | Equivalent Construct in Fluid Simulation & Code |
+| Traditional Ebru Element | Physical Function & Story in the Vat | Structural Parallel in Digital Design & Fluid Systems |
 | :--- | :--- | :--- |
-| Gum Tragacanth Solution (*Kitre*) | Prevents sinking and arrests residual inertia instantly after tine strokes finish. | Viscous damping factor ($\alpha$) & viscoelastic fluid relaxation kernel |
-| Ox Gall Ratio inside Pigment Jars | Sets radial expansion energy pushing previously floating layers cleanly outward. | Area-preserving radial drop displacement (`sqrt(1 + R^2 / dist^2)`) |
-| Sequential Concentric Drops (*Battal*) | Each incoming drop dilates and stretches pre-existing pigment hulls concentrically. | Iterative incompressible advection map (Backward/Forward Particle Mapping) |
-| *Tarak* Comb & *Biz* Trajectory | Pulls suspended skin along moving tines with rapid spatial drop-off away from pin axes. | Exponential shear-decay displacement (`shift * exp(-alpha * dist)`) |
-| *Gelgit* -> *Şal* -> Comb Sequence | Applies perpendicular, zigzag, or curly deformations sequentially atop earlier strokes. | Composite geometric transform chain ($T_n \circ \dots \circ T_2 \circ T_1(x, y)$) |
-| Low-Gall Speckling (*Serpme* / *Neft*) | Leaves dotted textures or delicate circular void bubbles inside heavy fields. | Seeded small `drop_radius` scatter pass & cellular fracture noise |
-| Single Paper Pull Transfer | Captures continuous fluid velocity state cleanly onto stable stationary cellulose. | Final frame buffer sampling or export of deformed boundary polylines |
+| Viscous **Kitre** Bath | Suspends pigment weight and freezes residual flow instantly when tools pause. | Fluid relaxation and damping control that arrests chaos smoothly on cue. |
+| **Ox Gall** Concentration | Controls how aggressively each fresh color pushes older rings aside to claim space. | Expansion priority governing how strongly new elements displace existing shapes. |
+| Sequential **Battal** Droplets | Layers consecutive blossoms that nudge prior drops smoothly outward instead of erasing them. | Non-destructive layered growth that preserves history by compressing earlier forms. |
+| **Tarak** & **Biz** Stroke Trails | Pulls pigment tightly along the needle's spine while neighboring water fades smoothly out of motion. | Smooth distance-falloff warping that blends sharp center motion into calm edges. |
+| **Gelgit** & **Şal** Combing Passes | Sweeps perpendicular or circular passes atop previous sweeps to fold simple arcs into waves. | Composed sequential transforms layering simple steps into intricate patterns. |
+| Laying Sheet Paper Down | Captures one fleeting second of living liquid geometry onto permanent rag fibers. | Freezing a continuous kinetic simulation cleanly onto an enduring archival frame. |
 
-:::bridge Craft-to-Code Bridge
-When an *ebruzen* drops ink of effective radius $R$ at center $C$ across an incompressible bath surface, displacing $\pi R^2$ new area forces any existing surface vertex $P$ outward radially so enclosed surface area stays constant: $\pi (\|P' - C\|^2 - R^2) = \pi \|P - C\|^2$. Solving directly yields **Aubrey Jaffer and Shufang Lu's exact Mathematical Marbling Formula**: $P' = C + (P - C) \cdot \sqrt{1 + R^2 / \|P - C\|^2}$. Running those exact transformations sequentially in software reproduces centuries of classic *Battal* and combed *Taraklı* patterns cleanly to sub-pixel resolution.
+:::bridge Structural Craft Bridge
+Water cannot easily squeeze tighter; so whenever a fresh droplet opens a circle atop the bath, surrounding older droplets must gracefully step outward to make room. That quiet law explains why even five plain spots turn effortlessly into feathery marble ribbons. Modern computational fluid art simply models that exact rule of polite displacement and soft, tapering pull.
 :::
 
-The annotated *p5.js* script below translates this exact vat physics cleanly into code: `dropPigment` pushes nested pigment hulls outward according to ox-gall ratio (`gallRatio`), while `drawTarakComb` executes bi-directional *gelgit* and *tarak* deformations dampened by *kitre* viscous drag (`kitreDrag`).
+Imagine people standing scattered peacefully across a courtyard. If a newcomer steps into the center and insists on opening a wide circular clearing, everyone nearby slides outward just enough to share space without stepping on one another's feet. Every single Ebru drop repeats that courteous choreography: new pigment never paints over older pigment; it stretches earlier pools outward into delicate encircling halos.
 
-```javascript title="Ebru Vat: Ox-Gall Drop Advection & Comb Shear Mathematics (p5.js)"
-// Craft&Code — Lu & Jaffer Incompressible Mathematical Marbling Engine (p5.js)
-class PigmentRing {
-  constructor(cx, cy, r, hexColor) {
-    this.color = hexColor;
-    this.vertices = [];
-    const segments = 140;
-    for (let i = 0; i < segments; i++) {
-      const a = (TWO_PI * i) / segments;
-      this.vertices.push(createVector(cx + r * cos(a), cy + r * sin(a)));
-    }
-  }
-}
+Once a brass comb enters the bath, the story shifts to friction and memory. Along the thin path traced directly by each metal pin, thick *kitre* pulls pigment generously behind it; an inch away, sluggish water barely stirs. Those gentle, tapering gradients turn rigid rows into undulating tides (*gelgit*) and ornate paisley waves (*şal*) without a single mechanical angle.
 
-function dropPigment(allRings, dropCenter, dropRadius, gallRatio = 1.0) {
-  // Ox-gall content scales effective pressure breaking bath tension outward
-  const effectiveR = dropRadius * gallRatio;
-  const rSq = effectiveR * effectiveR;
+Above all, Ebru reveals an exhilarating partnership between discipline and surrender. Neither the Istanbul master nor a digital fluid artist draws thousands of swirling arcs by force of wrist. Both configure sensible ingredients—body, surface pull, and gentle combing paths—and trust natural behavior to paint the masterpiece.
 
-  for (let ring of allRings) {
-    for (let v of ring.vertices) {
-      const dx = v.x - dropCenter.x;
-      const dy = v.y - dropCenter.y;
-      const distSq = Math.max(dx * dx + dy * dy, 0.0001);
-      // Area-preserving incompressible displacement of all existing blooms
-      const scale = Math.sqrt(1.0 + rSq / distSq);
-      v.x = dropCenter.x + dx * scale;
-      v.y = dropCenter.y + dy * scale;
-    }
-  }
-}
+## 4. Contemporary Practice & Case Studies
 
-function drawTarakComb(allRings, tinePositions, shiftLen = 68, kitreDrag = 0.045) {
-  // Brass comb pins displace fluid along exponential decay envelopes
-  for (let ring of allRings) {
-    for (let v of ring.vertices) {
-      let totalDy = 0;
-      for (let i = 0; i < tinePositions.length; i++) {
-        const dir = i % 2 === 0 ? 1.0 : -1.0; // Bidirectional gelgit alternating combs
-        const distToTine = Math.abs(v.x - tinePositions[i]);
-        totalDy += dir * shiftLen * Math.exp(-kitreDrag * distToTine);
-      }
-      v.y += totalDy;
-    }
-  }
-}
-```
-
-Notice how `gallRatio` parameterizes the real bottle of beef gall beside the marbling pan, while `kitreDrag = 0.045` models precisely how swiftly sheared motion decays across mucilaginous *Astragalus* bath fluid.
-
-## 4. Contemporary Practice & Scientific Case Studies
-
-Three decisive milestones—from heroic craft preservation in Istanbul to analytical computer graphics papers and large-scale fluid data architecture—chart Ebru's journey into computation.
+This enduring partnership between water physics and visual order has sparked remarkable dialogue bridging classic Üsküdar ateliers, computer science labs, and public media installations.
 
 ![Computed two-panel mathematical marbling diagram showing incompressible concentric drop displacement and exponential comb tine shear fields](/images/ebru-stokes-diagram.svg "Computational Marbling Topology: Concentric incompressible drop displacements (left) paired with exponential tarak comb shear curves (right) | Visual: Craft&Code Computational Diagram Archive")
 
-### Case Study 1: Necmeddin Okyay & Mustafa Düzgünman Lineage (Istanbul, 20th Century)
-Rescuing classical Ottoman Ebru from obscurity in their Üsküdar workshops, polymath master **Necmeddin Okyay** and his successor **Mustafa Düzgünman** cataloged earth oxide suspensions, *kitre* seasons, and gall-drop progressions systematically like empirical chemistry notebooks. Their iconic standardized compositions—*Battal*, *Gelgit*, *Hatip*, and *Necmeddin Tulip*—demonstrated how finite variations over fixed initial fluid seeds yield endless botanical elegance, functioning conceptually like parameterized generative presets long before personal computers.
+### Case Study 1: The Necmeddin Okyay & Mustafa Düzgünman Lineage (Istanbul, 20th Century)
+Rescuing classical paper marbling when only a handful of practitioners remained, **Necmeddin Okyay** and **Mustafa Düzgünman** spent decades cataloging exactly how vegetable gums, mineral earths, and bile salts interacted across humid winters and dry summers. Düzgünman's beloved series—*Daisy*, *Poppy*, *Carnation*, and the *Necmeddin Tulip*—all coaxed from the same modest earthen palette simply by adjusting gall drops and comb spacing, remain living textbooks on generating infinite variation from strict material economy.
 
-### Case Study 2: Aubrey Jaffer & Shufang Lu — *Mathematical Marbling* (*IEEE CG&A*, 2011–2012)
-In a landmark collaboration published in *IEEE Computer Graphics and Applications*, **Shufang Lu** and functional programmer **Aubrey Jaffer** eliminated costly grid-based Navier-Stokes volumetric simulation for flat marbling by deriving closed-form **area-preserving analytical deformation operators**. By modeling brush drops as circular displacements and comb strokes as exponential drag profiles along straight or sinuous splines, their vector algorithm renders traditional Ottoman combed marbling cleanly at arbitrary print magnification.
+### Case Study 2: Aubrey Jaffer & Shufang Lu — *Mathematical Marbling* (2011–2012)
+Seeking to understand why traditional marbled sheets glow with uncanny smoothness, computer graphics researchers **Aubrey Jaffer** and **Shufang Lu** analyzed the Ottoman bath's geometry closely. Rather than crunching millions of slow liquid particles, they captured two remarkably elegant structural motions—space-preserving circular drops and smoothly fading comb drags—allowing digital ateliers to produce razor-sharp vector marbled artworks faithful to seventeenth-century Istanbul recipes.
 
-### Case Study 3: Garip Ay & Refik Anadol — From Liquid Trays to Living Data Pigments
-Turkish contemporary visual artist **Garip Ay** pairs live *kitre* vats directly with high-lumen projection mapping and real-time optics, transforming stationary marbled paper prints into musical, kinetic spatial performances. Extending that lineage purely into computation, media artist **Refik Anadol** drives GPU **Stable Fluids** solvers with massive atmospheric and archival cultural datasets—weaving colossal kinetic LED murals whose aesthetic soul belongs unmistakably to the Ottoman Ebru vat's dance between artist parameter and liquid self-organization.
+### Case Study 3: Garip Ay & Refik Anadol — Living Water and Data Pigments
+Contemporary Turkish artist **Garip Ay** brought live Ebru trays out of quiet paper cabinets into musical stage spectacles, projecting overhead footage of glowing mineral droplets swelling in real time alongside acoustic performance. On a monumental architectural scale, **Refik Anadol** channels environmental and museum archives through continuous fluid choreography, wrapping galleries in luminous "data pigments" guided by the very same curiosity—letting structured motion compose form rather than dictating every pixel.
 
-## 5. Critical Synthesis: Resistance of Matter, Horizons of Code
+## 5. Critical Synthesis: Material Resistance and Digital Limits
 
-Execute `dropPigment` with identical floating-point seeds on ten workstations, and identical pixels appear across ten screens forever. Stand beside a physical *kitre* tray, however, and an open draft from an afternoon window, two degrees Celsius cooling along wooden corners, or a stray horsehair falling from the brush subtly alters convection currents—guaranteeing no sheet of marbled rag paper ever repeats in human history.
+Run a digital marbling tool a thousand times with identical settings, and every screen renders flawlessly identical waves down to the tiniest curve. Step beside a seasoned *kitre* tray, however, and nature insists on signing every sheet once and never again. Afternoon sun warming one corner of cedar wood slightly faster, a microscopic breeze brushing across the water, or cotton paper humidity subtly alters how far a droplet sighs before halting.
 
-For classical Ebru masters, that unrepeatable singularity is not simulation noise to be debugged away; it is nature's living signature written directly across water. Closed-form fluid equations illuminate the mathematical symmetry hidden beneath Istanbul's vats, yet tactile water remains the ultimate open-ended computational medium.
+Far from complaining about such subtle drift, true Ebru masters welcome it as the soul of the medium. Digital fluid studies clarify the elegant harmony sleeping quietly beneath water's skin; yet the real vat stays delightfully untamed—reminding us that authentic beauty flourishes wherever structured intention leaves room for living surprise.
 
 :::curatorial Curatorial Note
-From Şebek Mehmed Efendi recording seventeenth-century *"embroidery upon water"* in Istanbul to GPU kernels executing closed-form advection shaders today, both masters obey one generative rule: **never carve rigid forms by force—seed simple tensions in fluid, and watch physics compute the ornament.**
+Between seventeenth-century Istanbul, where Şebek Mehmed Efendi praised *"embroidery laid atop water,"* and contemporary galleries bathed in flowing digital rivers lies one unbroken creed: **create not by overpowering matter, but by tuning its natural laws to sing.**
 :::
 
 ---
@@ -137,6 +90,6 @@ From Şebek Mehmed Efendi recording seventeenth-century *"embroidery upon water"
 1. **Derman, M. Uğur.** *Türk Sanatında Ebrû*. Ak Yayınları, Istanbul, 1977.
 2. **Lu, Shufang, Jaffer, Aubrey, Jin, Xiaogang, Zhao, Hanli, & Mao, Xiaoyang.** "Mathematical Marbling." *IEEE Computer Graphics and Applications*, Vol. 32, No. 6, 2012, pp. 26–35.
 3. **Barutçugil, Hikmet.** *The Dream of Water / Renklerin Sonsuzluğu: Türk Ebru Sanatı*. Ebristan Publications, Istanbul, 2001.
-4. **Düzgünman, Mustafa & Başar, Fuat.** *Türk Ebru Sanatı*. Kubbealtı Akademisi Kültür ve Sanat Vakfı, Istanbul.
+4. **Düzgünman, Mustafa & Başar, Fuat.** *Türk Ebru Sanatı*. Kubbealtı Akademisi Publications, Istanbul.
 5. **Stam, Jos.** "Stable Fluids." *Proceedings of SIGGRAPH '99*, ACM, 1999, pp. 121–128.
 6. **Wolfe, Richard J.** *Marbled Paper: Its History, Techniques, and Patterns*. University of Pennsylvania Press, Philadelphia, 1990.

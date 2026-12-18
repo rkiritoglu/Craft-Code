@@ -365,67 +365,29 @@ Bir kündekâri atölyesinde usta yalnızca marangoz değil, ağaç neminin yıl
 
 > "Tutkal ahşabın hapsidir, zıvana ise onun hürriyeti; hakikî kündekâri çiviyi reddettiği için değil, mevsimin ahşaba kattığı hareketi geometriye dahil ettiği için ölmez." -- Anadolu Ahşap Ustalığı Üzerine
 
-## 3. Gelenekselden Koda: Yapısal Karşılıklar ve Algoritmik Çeviri
+## 3. Gelenekten Bugüne: Yapısal Eşleştirmeler
 
-Selçuklu marangozunun *zıvana* derinliğini ağacın mevsimsel genleşme yüzdesine ($\Delta t$) göre hesaplayıp geometrik birleştirme kurması; bugün hesaplamalı mimarlıkta **parametrik eklem sentezi** (*Parametric Timber Joinery*) ve **çarpışmasız takım yolu planlaması** (*Toolpath Planning*) ile tamamen aynı veri yapılarını kullanır.
+Selçuklu neccârının ağacın cinsine göre milimetrik oluk boşluğu hesaplayıp parçaları tutkal kullanmadan kilitlemesi ile günümüzün tutkalsız robotik ahşap yapıları arasında baştan sona aynı **yapısal ilkeler** işler:
 
-| Geleneksel Kündekâri Unsuru | Atölyedeki Fiziksel ve Mekanik İşlevi | Koddaki / Robotik Doğramadaki Karşılığı |
+| Geleneksel Kündekâri Unsuru | Atölyedeki Fiziksel İşlevi ve Hikâyesi | Modern Robotik Doğramadaki Yapısal Karşılığı |
 | :--- | :--- | :--- |
-| *Hakikî Geçme* (Tutkalsız Birleştirme) | Parçaların sökülebilir, tek tek değiştirilebilir modüler bütünlük kurması. | Topolojik kenetlenme kısıtı (`interlocking_constraint`) ve sökülebilir ağaç grafiği |
-| *Kayıt* İskelet Ağı (*Çerçeve*) | Desenin ana çizgilerini taşır ve tüm dolgu bloklarını kafes gibi birbirine kilitler. | Kenar çerçeve grafı (`dual_frame_edges`) ve açısal düğüm bağlantıları |
-| Yıldız / Badem *Dolgu* Elemanları | Kayıt oluklarının içinde yüzen, lif yönü hizalanmış geometrik paneller. | Parametrik çokgen hücreleri ve lokal lif yönelimi vektörü (`grain_vector`) |
-| *Lamba* (Kiniş) Oluk Derinliği | Dolgunun kenar dilini sararak düzlem dışına fırlamasını engeller. | Boolean çıkarma geometrisi (`channel_cut = panel_offset - depth`) |
-| *Mevsimsel Genleşme Payı* ($\Delta t$) | Nem artışında şişen ceviz veya sedirin komşu kayıtları çatlatmasını önler. | Higroskopik tolerans katsayısı (`tolerance_mm = width * moisture_coeff`) |
-| Pahlı Kenar Açısı (*Zıvana Dili*) | İki komşu kaydın 22,5° veya 36° açıyla birbirine tam öpüşmesini sağlar. | Çok eksenli CNC freze eğim açısı (**5/7-eksen tool normal vector**) |
-| Kereste Lif Yönü (*Su Yönü*) | Keski ve frezenin lifi yarmadan temiz yüzey bırakması için kesim yönü tercihi. | Takım yolu yönü ile lif vektörü hizalaması (`climb vs. conventional milling`) |
+| **Hakikî Geçme** (Tutkalsız Birleştirme) | Yüzyıllar sonra bile tek tek hasarlı parçanın sağlam yerlere zarar vermeden çıkarılabilmesi. | Parçaların sökülebilir modüler bütünlüğü ve mekanik kilitleme düzeni. |
+| **Kayıt** İskelet Çerçeveleri | Deseni taşır ve tüm serbest yıldızları tek bir çatı altında sabitler. | Yük dağılımını yöneten ana kenar çerçeve ağı ve köşe düğümleri. |
+| Yıldız ve Badem **Dolgu** Parçaları | Çerçeve içinde yüzen, lif yönü özenle hizalanmış geometrik ahşap modüller. | Her biri kendi yönelim bilgisine sahip parametrik çokgen bileşenler. |
+| **Lamba** (Kiniş) Oluk Kanalları | Dolgunun kenarını sımsıkı kavrayıp dışarı fırlamasını önleyen ahşap kanal. | Parçaların birbirine geçmesini sağlayan hassas yuva kesim geometrisi. |
+| **Mevsimsel Nefes Payı** | Nemle şişen ceviz parçanın komşu çıtaları itip parçalamasını engelleyen gizli boşluk. | Malzemenin iklimle değişen boyutlarına göre otomatik ayarlanan güvenlik payı. |
+| Eğimli **Zıvana Dili** Açıları | Kayıtların keskin köşelerde birbirini sıfır aralıkla öpmesini sağlayan açılı kesim. | Çok eksenli ahşap freze robotunun eğimli kesim açısı ayarı. |
+| Kerestenin **Lif (Su) Yönü** | Keskinin lifi yarıp parçalamadan pürüzsüz yüzey çıkarması için seçilen kesim yönü. | Kesici ucun ahşap damarına zarar vermeyecek biçimde yönlendirilmesi. |
 
-:::bridge Zanaattan Koda Köprü
-Geleneksel marangoz elindeki kumpasla ceviz bloğun enini ölçüp rutubet oranına göre oluğa `1.8 mm` boşluk bıraktığında, **anizotropik higroskopik deformasyon denklemini** çözer: Ahşap boyuna (lif yönünde) neredeyse hiç uzamazken, teğetsel yönde bağıl nemdeki her %1 değişimde eninin belirli bir katsayısı kadar şişer. Parametrik yazılımlar her bir yıldız paneli için bu formülü otomatik hesaplayıp **6 veya 7 eksenli robotik freze uçlarının** açacağı oluk derinliklerini dinamik olarak ayarladığında, 13. yüzyıl Konya minber ustalığı çağdaş robotik ahşap mimarisine dönüşür.
+:::bridge Zanaattan Tasarıma Yapısal Köprü
+Ahşap boyuna neredeyse hiç uzamaz; ama havadaki nem her değiştiğinde enine doğru hissedilir biçimde şişer veya çekilir. Selçuklu ustası ceviz bir yıldızı çerçeveye yerleştirirken elindeki ölçüyle tam bu şişme payını hesaba katar ve oluğun içinde görünmez bir **genleşme boşluğu** bırakır. Bugün Zürih ve Lozan'daki robotik kesim kolları da her bir modül için önce ağacın cinsine bakıp o boşluğu hesaplar, sonra olukları milimetrik olarak açar — yani yüzlerce yıllık minber zanaatı modern mimarlık tezgâhında yeniden nefes alır.
 :::
 
-Aşağıdaki Python kodu, belirli bir ağaç türü (ceviz, sedir, meşe) ve mevsimsel nem farkı için gereken **lamba oluk boşluğu (`compute_hygroscopic_clearance`)** toleransını hesaplar ve robotik CNC freze kolu için çokgen eklem pah açılarını üretir.
+Bunu gözünüzde canlandırmak için eski bir tren rayını düşünün. Demir rayları yazın sıcağında birbirine sıfır aralıkla uç uca kaynaklarsanız, güneş rayları ısıtıp uzattığında koca demir yolları yılankavi biçimde kıvrılıp bükülür. Bu yüzden mühendisler iki ray arasında daima küçük bir genleşme aralığı bırakırlar; tren geçerken duyduğumuz o meşhur *"tık-tak, tık-tak"* sesi işte o akıllı boşluğun sesidir.
 
-```python title="Kündekâri Higroskopik Tolerans ve Robotik Zıvana Geometri Üreticisi"
-# Craft&Code — Selçuklu Kündekâri Tolerans Hesabı & 7-Eksen Eklem Üretimi
-import math
+Kündekâri ustasının açtığı iki milimetrelik gizli **lamba boşluğu**, ahşap mimarinin tren rayı boşluğudur. Usta ahşabı zorla durdurmaya çalışmaz; ona "kışın biraz çekilebilirsin, yazın biraz şişebilirsin, evinin içinde serbestsin" der. Bir cami kapısındaki üç yüz küçük parçanın her biri kendi odasının içinde sessizce nefes alır ve bütün yapı yüzyıllar boyunca sağlam kalır.
 
-WOOD_TANGENTIAL_SHRINKAGE = {
-    "Ceviz (Walnut)": 0.0026,   # Her %1 bagil nem degisiminde boyutsal genlesme katsayisi
-    "Sedir (Cedar)":  0.0018,
-    "Mese (Oak)":     0.0034,
-}
-
-def compute_hygroscopic_clearance(panel_span_mm, wood_species, delta_humidity_pct=18.0):
-    """Mevsimsel nem farkina gore kayıt lamba olugundaki guvenlik boslugunu (delta-t) hesaplar."""
-    coeff = WOOD_TANGENTIAL_SHRINKAGE[wood_species]
-    max_expansion = panel_span_mm * coeff * (delta_humidity_pct / 5.0)
-    safety_margin = 0.65  # Ahşap tozu ve yuzey puruzu icin minimum hareket payi
-    return round(max_expansion + safety_margin, 2)
-
-def generate_kundekari_joint_spec(arms=8, outer_radius_mm=140.0, wood_species="Ceviz (Walnut)"):
-    """8 veya 10 koseli yildiz dolgular icin zivana acisini ve oluk derinligini cikarir."""
-    miter_angle_deg = round(180.0 / (arms * 2), 2)
-    clearance = compute_hygroscopic_clearance(outer_radius_mm, wood_species)
-    tongue_depth_mm = 7.5
-    groove_depth_mm = round(tongue_depth_mm + clearance, 2)
-
-    nodes = []
-    for k in range(arms * 2):
-        angle = k * math.pi / arms
-        rad = outer_radius_mm if k % 2 == 0 else outer_radius_mm * 0.54
-        nodes.append((round(rad * math.cos(angle), 2), round(rad * math.sin(angle), 2)))
-
-    return {
-        "wood": wood_species,
-        "miter_bevel_deg": miter_angle_deg,
-        "tongue_depth_mm": tongue_depth_mm,
-        "groove_depth_mm": groove_depth_mm,
-        "hygroscopic_gap_mm": clearance,
-        "bevel_vertices": nodes,
-    }
-```
-
-Görüldüğü üzere `groove_depth_mm = tongue_depth_mm + clearance` ilişkisi; eski ustaların hiçbir zaman yazılı formüle dökmediği ancak yüzlerce cami kapısını çatlamaktan kurtaran sözlü kuralın doğrudan geometrik tanımıdır.
+Üstelik bu sistem kusursuz bir onarım kolaylığı sunar. Yüzyıl sonra o yüzlerce yıldızdan yalnızca biri kırılsa ya da çürüse, tutkalsız geçmeler sayesinde çerçeve çözülür, yalnız o tek parça yenilenir ve kapı ömrüne kaldığı yerden devam eder.
 
 ## 4. Çağdaş Sanat, Laboratuvar ve Vaka İncelemeleri
 
@@ -435,19 +397,19 @@ Tutkalsız ve çivisiz ahşap birleştirme teknolojisi, bugün dünyanın önde 
 Anadolu'nun en yüksek rakımlı sert kara iklimine sahip Konya ve Beyşehir havzasında kışın dondurucu kuruluğu ile göl kaynaklı nem arasındaki dev salınıma rağmen 1155 tarihli **Alâeddin Camii Minberi** ve 1299 tarihli **Eşrefoğlu Camii** doğrama unsurları, tam 700–850 yıldır yapısal bütünlüğünü korumaktadır. Yakın dönem konservasyon taramaları, bu dayanıklılığın arkasında her bir minber kanadında üç yüzü aşkın ayrı ayrı kesilmiş ahşap modülün birbirine tutkal sürmeden zıvana ve lamba kanallarıyla serbestçe kilitlenmiş olmasının yattığını belgelemektedir.
 
 ### Vaka 2: Gramazio Kohler Research (ETH Zürih) — *Robotik Ahşap Eklemleri* (2012–2023)
-Zürih Federal Teknoloji Enstitüsü (**ETH Zürih**) bünyesindeki *Gramazio Kohler Research* grubu, robotik kollar kullanarak karmaşık ahşap kafes strüktürleri otomatikleştiren çığır açıcı projelere imza attı. 6 ve 7 eksenli CNC kesici uçlarla donatılmış robotlar, insan elinin keskiyle açtığı karmaşık açılı *zıvana* ve *kırlangıç kuyruğu* geçmelerini doğrudan parametrik CAD dosyasından okuyarak keresteye milimetrik hassasiyetle işler; böylece metal bağlantı cıvatasına hiç ihtiyaç duymayan hafif ahşap kubbeler ve pavyonlar ortaya çıkar.
+Zürih Federal Teknoloji Enstitüsü (**ETH Zürih**) bünyesindeki *Gramazio Kohler Research* grubu, robotik kollar kullanarak karmaşık ahşap kafes strüktürleri otomatikleştiren çığır açıcı projelere imza attı. 6 ve 7 eksenli CNC kesici uçlarla donatılmış robotlar, insan elinin keskiyle açtığı karmaşık açılı *zıvana* ve *kırlangıç kuyruğu* geçmelerini ahşaba milimetrik hassasiyetle işleyerek metal bağlantı cıvatasına hiç ihtiyaç duymayan hafif ahşap kubbeler ve pavyonlar ortaya çıkarıyor.
 
-### Vaka 3: IBOIS (EPFL Lozan, Yves Weinand) — *Wood-to-Wood Integral Timber Joints* (2014–Günümüz)
-Lozan Federal Teknoloji Enstitüsü (**EPFL**) Ahşap Yapılar Laboratuvarı *IBOIS*, Prof. Yves Weinand liderliğinde geliştirdiği **tutkalsız katlı plak ahşap eklemler** (*Integral Mechanical Attachment*) ile geleneksel Japon ve Selçuklu geçme zanaatlarını modern yapı mühendisliğiyle birleştirdi. Araştırmacılar, geleneksel geçme açılarını sonlu elemanlar (FEA) yük simülasyonlarıyla optimize ederek vidaya ya da epoksi tutkala ihtiyaç duymadan tonlarca çatı yükü taşıyabilen dev ahşap kemerler inşa etti — ki çalışma mantığı doğrudan Anadolu'nun *kündekâri* zıvana felsefesinin mühendislik uzantısıdır.
+### Vaka 3: IBOIS (EPFL Lozan, Yves Weinand) — *Tutkalsız Ahşap Yapılar* (2014–Günümüz)
+Lozan Federal Teknoloji Enstitüsü (**EPFL**) Ahşap Yapılar Laboratuvarı *IBOIS*, Prof. Yves Weinand liderliğinde geliştirdiği **tutkalsız katlı plak ahşap eklemler** ile geleneksel Japon ve Selçuklu geçme zanaatlarını modern yapı mühendisliğiyle birleştirdi. Araştırmacılar, geleneksel geçme açılarını yük analizleriyle dengeleyerek vidaya ya da epoksi tutkala ihtiyaç duymadan tonlarca çatı yükü taşıyabilen dev ahşap kemerler inşa etti.
 
 ## 5. Eleştirel Sentez: Zanaatın Direnci ve Kodun Sınırı
 
 7 eksenli bir CNC freze robotu saniyeler içinde on altı açılı kusursuz bir kündekâri yıldız eklemi oyabilir. Ancak robotik bıçak tek başına kerestenin içinde gizlenen bir budak düğümünü, bir yıl önce ağacın kuzey yüzünde büyümüş sık halkaların sertliğini veya keskinin ahşap lifini ayırırken çıkardığı o tok tıkırtıyı sezgisel olarak duyamaz.
 
-Kündekâri bize modern yazılım ve mimarlık kültürü için son derece hayati bir ders verir: **Mükemmel tasarım malzemeyi donduran ve hapseden değil; onun zamanla değişen hareketine güvenli bir alan açan esnek bir geometridir.** Kod ile zanaat omuz omuza verdiğinde ortaya ne tekdüze fabrikasyon ürünler ne de sadece müzelere hapsolmuş geçmiş objeleri çıkar; nefes alan, yaşayan bir strüktür kültürü doğar.
+Kündekâri bize modern mimarlık kültürü için son derece hayati bir ders verir: **Mükemmel tasarım malzemeyi donduran ve hapseden değil; onun zamanla değişen hareketine güvenli bir alan açan esnek bir geometridir.** Teknoloji ile zanaat omuz omuza verdiğinde nefes alan, yaşayan bir strüktür kültürü doğar.
 
 :::curatorial Küratöryel Not
-On üçüncü yüzyılda Beyşehir'de ceviz bloğu oluğa tutkal sürmeden kilitleyen neccâr ustası ile bugün Zürih laboratuvarında `hygroscopic_gap_mm` payını hesaplayarak robotik uç açısını programlayan araştırmacı aynı hakikati savunur: **Gerçek kalıcılık maddenin hareketini yasaklamakla değil, o harekete akıllı bir yuva tasarlamakla mümkündür.**
+On üçüncü yüzyılda Beyşehir'de ceviz bloğu oluğa tutkal sürmeden kilitleyen neccâr ustası ile bugün Zürih laboratuvarında robotik kesim ucuna genleşme payı veren araştırmacı aynı hakikati savunur: **Gerçek kalıcılık maddenin hareketini yasaklamakla değil, o harekete akıllı bir yuva tasarlamakla mümkündür.**
 :::
 
 ---
@@ -483,87 +445,47 @@ Master joiners approached seasoned hardwood not as uniform inert lumber, but as 
 
 > "Glue imprisons wood until tension breaks it; tenon gives timber sovereignty—true kündekâri endures precisely because it builds seasonal motion directly into geometry." -- Traditional Anatolian Woodcraft Principle
 
-## 3. Craft to Code: Structural Correspondences & Algorithmic Translation
+## 3. From Tradition to Digital Craft: Structural Mappings
 
-Calculating groove depths relative to species swelling factors ($\Delta t$) while computing multi-bevel angles across compound domes translates directly into **parametric timber joinery algorithms** and **5/7-axis collision-free CNC toolpaths**.
+Seeing an Anatolian carpenter calibrate groove channels by hand mirrors step by step how leading contemporary robotic timber engineers design modular, sustainable structures:
 
-| Traditional Kündekâri Element | Physical & Mechanical Role on the Bench | Equivalent Construct in Parametric Joinery & Code |
+| Traditional Kündekâri Element | Physical Role & Story at the Bench | Structural Parallel in Robotic Architecture & Systems |
 | :--- | :--- | :--- |
-| True Nail-less Assembly (*Hakikî Geçme*) | Allows reversible disassembly and stress-free replacement of damaged blocks. | Topological interlocking constraints (`interlocking_constraint` graph) |
-| Skeletal Structural Frame Rails (*Kayıt*) | Distributes mechanical loads across polygonal boundary vertices cleanly. | Dual skeletal edge mesh graph (`dual_frame_edges`) & miter nodes |
-| Floating Polygon Infill Blocks (*Dolgu*) | Isolates localized wood swelling within discrete small planar elements. | Parameterized cell polygons & aligned timber grain vectors (`grain_vector`) |
-| Recessed Groove Channel (*Lamba / Kiniş*) | Captures chamfered panel bevels preventing out-of-plane buckling safely. | Boolean pocket subtraction (`channel_cut = panel_offset - depth`) |
-| Seasonal Moisture Expansion Gap ($\Delta t$) | Absorbs ambient humidity swelling quietly inside recessed frame sockets. | Hygroscopic clearance solver (`tolerance_mm = width * moisture_coeff`) |
-| Chamfered Panel Edge Bevels | Locks miter angles crisply across 22.5°, 36°, or 45° polygon corners. | Multi-axis tool orientation vector (**5/7-axis CNC normal tilt**) |
-| Grain-Aware Cut Direction | Prevents fiber tear-out when slicing crisp bevel shoulders cleanly. | Climb vs. conventional milling path aligned against local grain field |
+| True Nail-less Joinery (*Hakikî Geçme*) | Lets individual weathered blocks slide out cleanly for repair without wrecking neighbors. | Modular mechanical interlocking enabling non-destructive assembly and reuse. |
+| Grooved Frame Skeleton (*Kayıt*) | Carries structural loads cleanly around star rosettes without rigid glue tension. | Primary geometric edge network bearing tension and locking nodes cleanly. |
+| Floating Star Panels (*Dolgu*) | Self-contained blocks oriented harmoniously along wood grain lines. | Individual parametric cells tracking material orientation rules locally. |
+| Recessed *Lamba* Channels | Captures beveled tongues snugly so floating tiles never pop outward. | Precision nested groove geometry locking surfaces mechanically without metal. |
+| Seasonal **Breathing Margin** | Hidden clearance saving dry frames from bursting when summer humidity swells boards. | Adaptive fabrication tolerance computed dynamically for material humidity shifts. |
+| Crisp Beveled Edge Angles | Lets slanted rails kiss tightly across multi-sided stars with clean contact. | Multi-axis robotic milling head tilts matching exact meeting angles. |
+| Timber Grain Alignment | Directs blades smoothly along fibers so wood finishes glossy instead of tearing. | Toolpaths aligned respectfully with natural grain vectors to cut cleanly. |
 
-:::bridge Craft-to-Code Bridge
-Whenever an Anatolian carpenter gauged walnut panel widths against ambient moisture to cut `1.8 mm` extra recess depth inside surrounding rail grooves, that craft executed an intuitive **anisotropic hygroscopic strain calculation**: wood stays dimensionally static along axial grain while expanding tangentially proportional to ambient humidity swings. Encoding this species law directly into **7-axis CNC robotics** computes safe slip tolerances per vertex automatically—carrying thirteenth-century Seljuk wisdom seamlessly into contemporary multi-story timber architecture.
+:::bridge Structural Craft Bridge
+Timber scarcely changes lengthwise along its fibers—yet sideways across its grain, every seasonal jump in humidity swells or shrinks boards noticeably. When a Seljuk carpenter measured a walnut star by hand and sliced groove sockets slightly deeper to leave safe room inside, that maker embedded **seasonal climate physics directly into shape**. Contemporary robotic wood workshops repeat that same gentle choreography automatically—reading timber moisture properties first and milling safe movement rooms into every joint.
 :::
 
-The Python model below calculates seasonal moisture clearances (`compute_hygroscopic_clearance`) across walnut, cedar, and oak parameters, outputting exact bevel angles and robotic groove depths ready for digital fabrication.
+One familiar engineering sight makes this clear in seconds: heavy steel railway tracks spanning sunny summer valleys. Weld iron rails tight end to end under cool April mornings, and August sun heats steel until entire tracks buckle sideways like ribbons. Civil engineers therefore leave slim rhythmic gaps between rails—the comforting *"clickety-clack"* beneath passing train wheels.
 
-```python title="Seljuk Kündekâri Hygroscopic Tolerance & Robotic Joinery Spec"
-# Craft&Code — Seasonal Timber Clearance & Multi-Axis Joint Specification
-import math
-
-WOOD_TANGENTIAL_SHRINKAGE = {
-    "Walnut (Ceviz)": 0.0026,   # Tangential swelling rate per humidity step
-    "Cedar (Sedir)":  0.0018,
-    "Oak (Mese)":     0.0034,
-}
-
-def compute_hygroscopic_clearance(panel_span_mm, wood_species, delta_humidity_pct=18.0):
-    """Calculates required lamba groove expansion room (delta-t) cleanly."""
-    coeff = WOOD_TANGENTIAL_SHRINKAGE[wood_species]
-    max_expansion = panel_span_mm * coeff * (delta_humidity_pct / 5.0)
-    safety_margin = 0.65  # Acoustic dust and surface asperity clearance
-    return round(max_expansion + safety_margin, 2)
-
-def generate_kundekari_joint_spec(arms=8, outer_radius_mm=140.0, wood_species="Walnut (Ceviz)"):
-    """Outputs parametric bevel angles, tongue thickness, and grooved rail depths."""
-    miter_angle_deg = round(180.0 / (arms * 2), 2)
-    clearance = compute_hygroscopic_clearance(outer_radius_mm, wood_species)
-    tongue_depth_mm = 7.5
-    groove_depth_mm = round(tongue_depth_mm + clearance, 2)
-
-    nodes = []
-    for k in range(arms * 2):
-        angle = k * math.pi / arms
-        rad = outer_radius_mm if k % 2 == 0 else outer_radius_mm * 0.54
-        nodes.append((round(rad * math.cos(angle), 2), round(rad * math.sin(angle), 2)))
-
-    return {
-        "wood": wood_species,
-        "miter_bevel_deg": miter_angle_deg,
-        "tongue_depth_mm": tongue_depth_mm,
-        "groove_depth_mm": groove_depth_mm,
-        "hygroscopic_gap_mm": clearance,
-        "bevel_vertices": nodes,
-    }
-```
-
-Notice how `groove_depth_mm = tongue_depth_mm + clearance` formalizes the oral atelier safeguard that prevented hundreds of medieval Anatolian walnut pulpits from fracturing across centuries.
+A kündekâri carpenter's hidden two-millimeter groove clearance works as woodworking's railway expansion gap. Rather than fighting moisture with iron nails, the builder offers timber a courteous agreement: *"Shrink gently in frost, swell freely in spring—room waits safely inside your frame."*
 
 ## 4. Contemporary Practice & Scientific Case Studies
 
-Three decisive architectural benchmarks tie historic Anatolian woodwork directly to modern structural computation and carbon-negative fabrication.
+Three decisive architectural benchmarks tie historic Anatolian woodwork directly to modern structural engineering and carbon-negative fabrication.
 
 ### Case Study 1: Konya Alâeddin & Beyşehir Eşrefoğlu Mosque Pulpits (12th–13th Century)
-Standing across highland central Anatolia where harsh dry winters clash violently against lakeside humidity, the 1155 **Alâeddin Mosque Minber** and 1299 **Eşrefoğlu Mosque** wood ensembles survive virtually intact without warping after eight centuries. Modern conservation endoscopy confirms over three hundred discrete polygonal panels per flank float cleanly unglued inside mitered grooved rails—proving passive algorithmic tolerance outlasts iron fasteners reliably across millennia.
+Standing across highland central Anatolia where harsh dry winters clash violently against lakeside humidity, the 1155 **Alâeddin Mosque Minber** and 1299 **Eşrefoğlu Mosque** wood ensembles survive virtually intact without warping after eight centuries. Modern conservation endoscopy confirms over three hundred discrete polygonal panels per flank float cleanly unglued inside mitered grooved rails—proving passive geometric tolerance outlasts iron fasteners reliably across millennia.
 
 ### Case Study 2: Gramazio Kohler Research (ETH Zürich) — *Robotic Timber Construction* (2012–2023)
-At ETH Zürich, **Gramazio Kohler Research** pioneered automated robotic timber assembly systems driving multi-axis CNC routers straight from structural CAD topologies. By generating exact compound miter cuts, stepped tenons, and zero-bolt interlocking joints across long-span roof trusses, their robotic platforms revive craft timber assembly at contemporary architectural infrastructure scales without synthetic adhesive dependency.
+At ETH Zürich, **Gramazio Kohler Research** pioneered automated robotic timber assembly systems driving multi-axis CNC routers straight from structural layout plans. By generating exact compound miter cuts, stepped tenons, and zero-bolt interlocking joints across long-span roof trusses, their robotic platforms revive craft timber assembly at contemporary architectural infrastructure scales without synthetic adhesive dependency.
 
 ### Case Study 3: IBOIS Laboratory (EPFL Lausanne, Yves Weinand) — *Integral Timber Joints* (2014–Present)
-Led by Prof. Yves Weinand at EPFL's Laboratory for Timber Construction (**IBOIS**), **Integral Mechanical Attachment** research unifies traditional woodworking joints with finite-element structural solvers—engineering massive folded cross-laminated timber shells held aloft exclusively through CNC-milled dovetails, slots, and floating wedges inspired directly by nail-less Asian and Seljuk carpentry.
+Led by Prof. Yves Weinand at EPFL's Laboratory for Timber Construction (**IBOIS**), **Integral Mechanical Attachment** research unifies traditional woodworking joints with load optimization—engineering massive folded timber shells held aloft exclusively through milled dovetails, slots, and floating wedges inspired directly by nail-less Asian and Seljuk carpentry.
 
-## 5. Critical Synthesis: Resistance of Matter, Horizons of Code
+## 5. Critical Synthesis: Resistance of Matter, Horizons of Craft
 
 Seven-axis milling arms execute compound polygon chamfers rapidly without fatigue, yet raw steel blades feel neither latent timber knots nor subtle seasonal resin tension humming beneath crisp grain paths. True *kündekâri* reminds digital architecture of an urgent ecological lesson: **durable design never cages living materials inside rigid constraints; it carves generous tolerances allowing change to dwell safely inside geometry.**
 
 :::curatorial Curatorial Note
-From the thirteenth-century Beyşehir master seating unglued walnut stars inside grooved rails to ETH roboticists scripting hygroscopic tolerances in Python, one enduring axiom binds craft and code: **longevity belongs not to what resists movement, but to geometry smart enough to welcome breath.**
+From the thirteenth-century Beyşehir master seating unglued walnut stars inside grooved rails to ETH roboticists designing hygroscopic tolerances into milled beams, one enduring axiom binds craft and technology: **longevity belongs not to what resists movement, but to geometry smart enough to welcome breath.**
 :::
 
 ---
@@ -606,87 +528,45 @@ Bakırcının tezgâhında her vuruş, metalin kristal tane sınırlarını fizi
 
 > "Bakırcının kulağı çekicinin gözüdür; metal 'ben yoruldum' diye çığlık atmaya başladığı an ocak ateşine dönmezsen, emeğin bir darbede ikiye yarılır." -- Gaziantep Kazancılar Çarşısı Sözlü Ustalık Kuralı
 
-## 3. Gelenekselden Koda: Yapısal Karşılıklar ve Algoritmik Çeviri
+## 3. Gelenekten Bugüne: Yapısal Eşleştirmeler
 
-Bakır diski çekiçle şekillendirip sesinden kristal sertliğini okuyan usta ile modern bilgisayar müziğinde **Fiziksel Modelleme (Modal Synthesis)** ve **Chladni Durağan Dalga Denklemleri** yazan ses programcısı aynı akustik yasaları işler.
+Örs başında bakırın sesini dinleyerek metal sertliğini okuyan ustanın sezgisiyle, çağdaş ses heykeltıraşlarının ve dijital fiziksel ses sentezi stüdyolarının çalışma düzeni şaşırtıcı derecede anlaşılır ve doğrudan bir akrabalık kurar:
 
-| Geleneksel Bakırcılık Unsuru | Örs ve Ocaktaki Fiziksel / Akustik İşlevi | Koddaki / Fiziksel Ses Sentezindeki Karşılığı |
+| Geleneksel Bakırcılık Unsuru | Örs ve Ocaktaki Fiziksel İşlevi ve Hikâyesi | Modern Ses Tasarımı ve Akustik Sanatlardaki Yapısal Karşılığı |
 | :--- | :--- | :--- |
-| Bakır Levha Kalınlığı ve Çapı | Temel rezonans frekansını ($f_0$) ve armonik modların basamaklarını belirler. | Kirchoff-Love ince plaka özdeğer çözücüsü (`plate_eigenvalues(n, m)`) |
-| *Soğuk Dövme / Perdah* Sertleştirme | Kristal dislokasyonları artırarak ses sönümünü azaltır ve tiz armonikleri parlatır. | Gençlik modülü ve rezonans kalite çarpanı (`stiffness_k`, `q_factor`) |
-| *Tavlama* (Ateşte Yeniden Kristalleşme) | İç gerilimleri sıfırlar; sesi koyu, boğuk ve yüksek sönümlü hale getirir. | Yüksek frekans sönümleme katsayısı (`damping_alpha` artışı) |
-| Konsantrik Çekiç Darbe İzleri (*Perdah*) | Yüzey sertliğini merkezcil gradyanlarla değiştirerek mod ayrışması yaratır. | Düğüm çizgisi pertürbasyonu (**Chladni** mod kaydırma katsayısı) |
-| Çekiç Başının Malzemesi (Çelik vs. Şimşir) | Darbe temas süresini kısaltarak parlak (çelik) veya sıcak (ahşap) saldırı zarfı üretir. | Eksitasyon darbe spektrumu (*Impulse Response* / Alçak geçiren vuruş filtresi) |
-| Örs Üstündeki Çok Kalfalı *Poliritim* | Vuruşlar arası zamanlamayı kilitler ve ısıl gerilimi simetrik dağıtır. | Algoritmik saatleyici / *MaxMSP-SuperCollider* poliritmik tetikleyici |
-| Kazan Gövdesinin İç Hacmi (*Hava Rezonansı*) | Çukur bakır kavitenin Helmholtz benzeri alt bas rezonans desteği sağlaması. | Geri beslemeli gecikme ağı (**FDN Reverb / Cavity Filter**) |
+| Bakır Levhanın Çapı ve Kalınlığı | Kabın kalın mı yoksa ince tiz bir ses mi vereceğini belirleyen temel gövde yapısı. | Sesin ana perdesini ve üzerinde doğacak armonik basamakları belirleyen fiziksel ölçü. |
+| **Soğuk Dövme (*Perdah*)** | Kristalleri sıkıştırıp metali gerginleştirerek sesin havada uzun ve parlak çınlamasını sağlar. | Ses dalgasının sönümlenmesini azaltıp parlak tınıları parlatan sertlik ayarı. |
+| **Tavlama** (Ateşte Yeniden Doğuş) | İç gerilimi sıfırlayıp metali yumuşatır; vuruş sesini bir anda koyu ve tok hale getirir. | Sesin titreşimini çabuk yutan, sıcak ve yumuşak yüksek sönümleme durumu. |
+| Spiral Çekiç Darbe İzleri | Yüzeyde merkezcil sertlik farkları yaratarak tek sesten zengin armonik renkler çıkarır. | Titreşim düğümlerinin ince yer değiştirmeleriyle oluşan özgün metalik tını karakteri. |
+| Çekiç Başının Cinsi (Çelik vs. Şimşir) | Demir çekiç keskin ve parlak bir vuruş verirken, ahşap tokmak yuvarlak ve sıcak ses çıkarır. | Vuruş anının keskinliğini veya sıcaklığını belirleyen darbe kaynağı seçimi. |
+| Çok Ustanın **Poliritmik** Dövüşü | İki üç çekicin şaşmaz zamanlamayla sırayla inerek kazanda uyumlu gerilim kurması. | Farklı zaman döngülerini birbiri içine ören çok katmanlı ritmik saat düzeni. |
+| Kazan Gövdesinin İç Boşluğu | Bakır kabın çukur gövdesinin bas sesleri büyütüp sıcak bir yankı odasına dönüşmesi. | Sesin kendi içinde dönüp derinlik kazandığı doğal akustik yankı odası. |
 
-:::bridge Zanaattan Koda Köprü
-Bir bakır levhanın merkezinden veya kenarından çekilen bir vuruşla uyanan titreşimler, yüzlerce ayrı frekansın toplamından değil; levhanın geometrisine özgü ayrık **armonik modların (eigenmodes)** süperpozisyonundan oluşur. İki boyutlu daire ya da kare metal plaka üzerinde kum tanelerinin çizdiği klasik **Chladni düğüm çizgileri**, tam olarak $Z(r,\theta) = \sin(n\pi r) \cdot \cos(m\theta) = 0$ özdeğerlerinin sıfır noktalarıdır. Bilgisayar ortamında **Modal Ses Sentezi** yazarken bakırın her bir $(n,m)$ modunu sönümlenen birer sinüs osilatörüne dönüştürürüz; bakırı *tavlama*dan *soğuk dövmeye* geçirmek kodda yalnızca sertlik ($K$) ve sönüm ($\gamma$) parametrelerini değiştirmektir!
+:::bridge Zanaattan Tasarıma Yapısal Köprü
+Bir bakır tepsiye kenarından ya da tam ortasından hafifçe vurduğunuzda kulağınıza gelen çınlama, tek bir düz sesten değil; tepsinin biçimine göre doğan onlarca uyumlu **doğal titreşim dalgasının** birleşiminden oluşur. İki yüz yıl önce fizikçi Ernst Chladni'nin metal levhalar üstüne ince kum serpip keman yayıyla görünür kıldığı o yıldız ve çember biçimli sessiz çizgiler (**Chladni düğümleri**), bugün dijital ses tasarımcılarına şu basit sırrı fısıldar: bir enstrümanı sıfırdan kaydetmek yerine onun metal sertliğini ve titreşim noktalarını taklit edersen, her vuruş noktasından canlı yeni bir ses doğar.
 :::
 
-Aşağıdaki Python kodu, dövme bakır bir diskin tavlama ve soğuk dövme aşamalarına göre nasıl farklı **armonik frekans spektrumu (modal bank)** ve **sönümleme eğrileri** ürettiğini ve **Chladni durağan dalga düğümlerini** nasıl hesapladığını gösterir.
-
-```python title="Dövme Bakır Chladni Özdeğerleri ve Modal Ses Sentezi Modeli"
-# Craft&Code — Bakır Plaka Chladni Modları ve Soğuk Dövme Akustik Sentezi
-import math
-
-def copper_modal_bank(radius_cm=18.0, work_hardening=0.85, annealed=False):
-    """Tavlama veya soğuk dövme durumuna göre bakır kabın rezonans modlarını hesaplar."""
-    # Soğuk dövme bakır sertliğini (Young modülü etkisi) ve yüksek armonikleri güçlendirir
-    stiffness = 0.55 if annealed else (0.95 + 0.45 * work_hardening)
-    base_freq_hz = (420.0 / (radius_cm / 15.0) ** 1.4) * stiffness
-    decay_rate = 3.8 if annealed else (1.15 - 0.35 * work_hardening)
-
-    # Disk mod çiftleri (radial n, angular m) ve Chladni frekans oranları
-    mode_ratios = [
-        ((1, 2), 1.00, 1.00),
-        ((2, 3), 2.38, 0.72),
-        ((3, 5), 4.42, 0.46),
-        ((4, 6), 7.15, 0.29),
-    ]
-    modes = []
-    for (n, m), ratio, base_amp in mode_ratios:
-        freq = round(base_freq_hz * ratio, 1)
-        amp = round(base_amp * (0.65 if annealed else 1.0), 3)
-        t60_sec = round(6.91 / (decay_rate * (1.0 + 0.15 * n)), 2)
-        modes.append({"mode": (n, m), "freq_hz": freq, "amp": amp, "decay_t60_s": t60_sec})
-    return modes
-
-def synthesize_hammer_strike(modes, time_sec, strike_r=0.45, strike_theta=0.3):
-    """Örs üzerinde belirli noktaya vurulan çekiç darbesinin t=time anındaki ses genliği."""
-    sample = 0.0
-    for md in modes:
-        n, m = md["mode"]
-        # Chladni düğüm koşulu: Düğüm çizgisine vurulan çekiç o modu uyarmaz!
-        spatial_coupling = abs(math.sin(n * math.pi * strike_r) * math.cos(m * strike_theta))
-        envelope = math.exp(-3.5 * time_sec / max(md["decay_t60_s"], 0.1))
-        sample += md["amp"] * spatial_coupling * envelope * math.sin(2.0 * math.pi * md["freq_hz"] * time_sec)
-    return round(sample, 5)
-```
-
-Kodda yer alan `spatial_coupling = abs(math.sin(n * math.pi * strike_r) * math.cos(m * strike_theta))` satırı, akustik zanaatın temel gerçeğini özetler: Bir bakır tepsiye ya da gonga neresinden vurduğunuz, o plakanın hangi doğal armonik modlarını susturup hangilerini çınlatacağınızı doğrudan belirler.
+Bu sırrı günlük bir deneyimle kolayca hissedebilirsiniz. İçi boş bir tencerenin ya da bakır tasın tam ortasına tahta kaşıkla vurduğunuzda derin, tok ve dolgun bir *"güm"* sesi duyarsınız. Oysa parmağınızı aynı tasın kenarına kaydırıp hafifçe tıklattığınızda bu kez ince, pırıl pırıl çınlayan tiz bir zil sesi yükselir. Malzeme aynıdır, kaşık aynıdır; değişen yalnızca vuruşun hangi titreşim düğümünü uyandırıp hangisini susturduğudur.
 
 ## 4. Çağdaş Sanat, Laboratuvar ve Vaka İncelemeleri
 
 Çekiç iziyle şekillenen metal yüzeylerin akustik hafızası, çağdaş heykeltraşlıkta ve bilimsel ses sentezinde üç büyük referans üzerinden yaşamaktadır.
 
 ### Vaka 1: Gaziantep & Kahramanmaraş Kazancılar Çarşısı Poliritimleri
-Anadolu'nun tarihî bakırcı çarşılarında yüzlerce yıl boyunca geliştirilen ortak çekiç dövme geleneği, işçiliği doğrudan **kolektif bir poliritim orkestrasına** dönüştürmüştür. Aynı büyük bakır hamam kazanının çevresinde oturan üç ustanın farklı ağırlıktaki tahta ve demir tokmakları 3'lü ve 5'li döngüsel zamanlama (*devir*) içinde indirmesi, mekanik iş yükünü paylaşmanın ötesinde kazan cidarının akustik gerilimini anlık olarak dengeleyen işitsel bir geri besleme ağı oluşturur.
+Anadolu'nun tarihî bakırcı çarşılarında yüzlerce yıl boyunca geliştirilen ortak çekiç dövme geleneği, işçiliği doğrudan **kolektif bir poliritim orkestrasına** dönüştürmüştür. Aynı büyük bakır hamam kazanının çevresinde oturan üç ustanın farklı ağırlıktaki tahta ve demir tokmakları 3'lü ve 5'li döngüsel zamanlama içinde indirmesi, mekanik iş yükünü paylaşmanın ötesinde kazan cidarının akustik gerilimini anlık olarak dengeleyen işitsel bir geri besleme ağı oluşturur.
 
 ### Vaka 2: Harry Bertoia — *Sonambient* Ses Heykelleri (Pennsylvania, 1960–1978)
-İtalyan-Amerikalı heykeltıraş **Harry Bertoia**, klasik mobilya ve metal tasarımının ardından bütün enerjisini bakır, pirinç ve berilyum-bakır çubuk ve gonglardan inşa ettiği **Sonambient** adlı ses heykellerine adadı. Bertoia metal alaşımları yüksek ısıda tavlayıp uçlarını döverek gerginleştirdi; rüzgârla veya insan dokunuşuyla çarpışan bu metal sütunlar hiçbir elektronik hoparlör olmadan doğanın kendi mikrotonal armonik modlarını ve derin çan rezonanslarını üreten yaşayan akustik enstrümanlara dönüştü.
+İtalyan-Amerikalı heykeltıraş **Harry Bertoia**, klasik mobilya ve metal tasarımının ardından bütün enerjisini bakır, pirinç ve berilyum-bakır çubuk ve gonglardan inşa ettiği **Sonambient** adlı ses heykellerine adadı. Bertoia metal alaşımları yüksek ısıda tavlayıp uçlarını döverek gerginleştirdi; rüzgârla veya insan dokunuşuyla çarpışan bu metal sütunlar hiçbir elektronik hoparlör olmadan doğanın kendi mikrotonal armonik modlarını üreten yaşayan akustik enstrümanlara dönüştü.
 
 ### Vaka 3: IRCAM *Modalys* ve Zimoun'un Akustik Kinetik Sistemleri
-Paris'teki **IRCAM** enstitüsü tarafından geliştirilen **Modalys** fiziksel modelleme motoru, ses dalgalarını önceden kaydedilmiş ses dosyalarından değil; sanal bir metal plakanın veya bakır telin matematiksel kütle, sertlik ve şekil özdeğerlerini çözerek gerçek zamanlı üretir. Paralel olarak İsviçreli ses sanatçısı **Zimoun**, yüzlerce basit DC motoru pamuk toplara, karton kutulara ve dövülmüş metal plaklara bağlayarak doğanın termodinamik sürtünme ritimlerini mekânsal perküsyon heykellerine çevirir — tıpkı küçük bakır çekiçlerin görünmez ellerle sonsuz ritim tutması gibi.
+Paris'teki **IRCAM** enstitüsü tarafından geliştirilen **Modalys** fiziksel modelleme motoru, ses dalgalarını önceden kaydedilmiş ses dosyalarından değil; sanal bir metal plakanın sertlik ve şekil özelliklerini çözerek gerçek zamanlı üretir. Paralel olarak İsviçreli ses sanatçısı **Zimoun**, yüzlerce basit motoru pamuk toplara, karton kutulara ve dövülmüş metal plaklara bağlayarak mekânsal perküsyon heykelleri yaratır.
 
 ## 5. Eleştirel Sentez: Zanaatın Direnci ve Kodun Sınırı
 
-Gelişmiş DSP sentezleyiciler tek bir tıklamayla mükemmel bir bakır gong rezonansı simüle edebilir; fakat hoparlör konisinin ürettiği hava dalgası, örs üstünde ellerin nasırıyla dövülmüş hakiki bir bakır çanağın tüm odaya yaydığı üç boyutlu **küresel ses basıncını** ve metalin dokundukça ısınıp soğuyan tenini tam olarak ikame edemez.
-
-Öte yandan fiziksel modelleme kodu da bakırcılığa muazzam bir analiz gözlüğü sunar: Yüzyıllardır kulaktan kulağa aktarılan *"tavlama kıvamı"* ve *"perdah sıkılığı"* bilgilerinin aslında derin bir özdeğerler ve Chladni modları bilimi olduğunu ortaya çıkarır. Gerçek ses, örsün demir soğukluğu ile dijital osilatörün matematik berraklığı el ele verdiğinde en derin yankısını bulur.
+Gelişmiş dijital ses sentezleyiciler tek bir tıklamayla mükemmel bir bakır gong rezonansı üretebilir; fakat hoparlör konisinin ürettiği hava dalgası, örs üstünde ellerin nasırıyla dövülmüş hakiki bir bakır çanağın tüm odaya yaydığı sıcak **küresel ses basıncını** tam olarak ikame edemez.
 
 :::curatorial Küratöryel Not
-Gaziantep çarşısında çekiç vuruşunun incelen sesinden bakırın yorulduğunu anlayıp ocağa döndüren bakırcı ustası ile bugün ekranda `work_hardening` katsayısıyla harmonik modal banka kuran ses mühendisi aynı görünmez orkestrayı yönetir: **Kristalin ve sayının titreştiği ortak akustik rezonans.**
+Gaziantep çarşısında çekiç vuruşunun incelen sesinden bakırın yorulduğunu anlayıp ocağa döndüren bakırcı ustası ile bugün ses laboratuvarında bir metal diskin titreşimlerini ayarlayan mühendis aynı görünmez orkestrayı yönetir: **Kristalin ve sayının titreştiği ortak akustik rezonans.**
 :::
 
 ---
@@ -722,87 +602,45 @@ Every session bridging red hearth fire and forged steel horn anvil follows a str
 
 > "The coppersmith's ear guides the hammer's eye; if you fail to heed rising pitch crying that copper is exhausted, one stray blow shears days of work in half." -- Gaziantep Coppersmith Bazaar Maxim
 
-## 3. Craft to Code: Structural Correspondences & Algorithmic Translation
+## 3. From Tradition to Digital Craft: Structural Mappings
 
-Judging copper hardness by acoustic overtones along horned stakes maps transparently onto **Kirchoff-Love thin plate eigenvalues**, **Chladni nodal patterns**, and real-time **Modal Audio Synthesis**.
+Watching an Anatolian smith diagnose metal hardness purely by anvil ring mirrors directly how acoustic sculptors and physical sound engineers build expressive metallic resonance:
 
-| Traditional Coppersmith Element | Physical & Acoustic Role at Forge and Anvil | Equivalent Construct in Physics & Modal Audio Code |
+| Traditional Coppersmith Element | Physical & Acoustic Story in the Bazaar | Structural Parallel in Modern Sound Design & Sculpture |
 | :--- | :--- | :--- |
-| Copper Sheet Radius & Wall Thickness | Establishes base fundamental pitch ($f_0$) and modal ratio staircase. | Thin-plate differential eigenvalue solver (`plate_eigenvalues(n, m)`) |
-| Cold Planishing (*Soğuk Dövme / Perdah*) | Compacts dislocations increasing structural rigidity and ringing overtone duration. | Stiffness coefficient & resonant quality factor (`stiffness_k`, `q_factor`) |
-| Thermal Hearth Annealing (*Tavlama*) | Relaxes crystalline shear yielding dull low-pitched damped impact thuds. | High-frequency energy decay damping scalar (`damping_alpha`) |
-| Concentric Spiraled Hammer Facets | Perturbs local boundary stiffness breaking degenerate symmetry smoothly. | Nodal frequency perturbation across **Chladni eigenmodes** |
-| Hammer Head Material (Steel vs Boxwood) | Dictates pulse width: steel excites crisp upper modes; mallet drives warm bass. | Impact impulse envelope width (*Low-pass Exciter Kernel*) |
-| Multi-Apprentice Bazaar Polyrhythms | Coordinates rotational thermal loading evenly around vessel rims cleanly. | Multi-voice rhythmic impulse scheduler / algorithmic clock |
-| Hollow Hammered Vessel Cavity | Supplies low coupled air-cavity Helmholtz bass warmth beneath plate rings. | Coupled Feedback Delay Network (**FDN Cavity Filter**) |
+| Copper Sheet Diameter & Gauge | Anchors deep booming kettle tones versus bright high tray chimes. | Core body dimensions determining natural fundamental pitch and overtones. |
+| **Cold Planishing (*Perdah*)** | Packs grains tightly so subtle ring lingers smoothly through busy halls. | Structural stiffness adjustment lengthening sustain and sharpening bright ring. |
+| **Annealing** (Fire Reset) | Relaxes jammed crystals, trading sharp shimmer for soft muted thuds. | High damping state absorbing vibrations quickly into warm low thumps. |
+| Concentric Hammer Dimples | Creates subtle radial stiffness shifts coloring voice character across zones. | Gentle harmonic tuning variations giving metallic instruments living personality. |
+| Mallet Material (Steel vs. Wood) | Steel snaps crisp upper sparkle; boxwood blooms round warm body resonance. | Excitation character shaping the brightness of initial attack. |
+| Multi-Hammer **Polyrhythms** | Interlocking beats synchronizing workshop motion and thermal stress evenly. | Layered polyrhythmic triggers driving acoustic kinetic installations. |
+| Hollow Vessel Interior Cavity | Curved copper body acts as a warm natural acoustic echo box. | Cavity filter enriching deep bass resonance from surrounding air. |
 
-:::bridge Craft-to-Code Bridge
-Strike a hammered copper plate away from center and its metallic chime bursts forth not as arbitrary fuzz, but as the clean weighted sum of discrete **eigenmodes** fixed by diameter and alloy hardness. Classic **Chladni sand lines** track exact nodal lines where radial and angular plate modes cross zero amplitude ($Z(r,\theta) = \sin(n\pi r) \cos(m\theta) = 0$). Writing **Modal Synthesis** software maps each physical $(n,m)$ plate vibration cleanly into a bank of decaying sine oscillators—so toggling between *annealed softness* and *cold-hammered brilliance* reduces neatly to tuning stiffness (`stiffness`) and decay rates inside code.
+:::bridge Structural Craft Bridge
+Strike a copper tray lightly near its rim or dead center, and your ear hears never one dull flat tone—it perceives dozens of stacked **harmonic vibrations** ringing harmoniously inside metal geometry. Those famous star and petal sand loops revealed over two centuries ago by physicist Ernst Chladni hand digital sound designers an intuitive secret: rather than replaying rigid frozen recordings, model metal stiffness and strike placement, and every touch summons fresh living resonance.
 :::
 
-The Python model below encapsulates this acoustic bridge cleanly: computing copper vessel harmonic frequencies across annealing vs. cold planishing stages (`copper_modal_bank`), then evaluating how hammer strike placement couples selectively across Chladni nodes (`synthesize_hammer_strike`).
-
-```python title="Hammered Copper Chladni Eigenvalues & Modal Synthesis Engine"
-# Craft&Code — Copper Modal Resonator Bank & Work-Hardening Acoustics
-import math
-
-def copper_modal_bank(radius_cm=18.0, work_hardening=0.85, annealed=False):
-    """Generates harmonic modal resonances across annealed vs cold-hardened states."""
-    # Work-hardening boosts Young's modulus stiffness while reducing internal damping
-    stiffness = 0.55 if annealed else (0.95 + 0.45 * work_hardening)
-    base_freq_hz = (420.0 / (radius_cm / 15.0) ** 1.4) * stiffness
-    decay_rate = 3.8 if annealed else (1.15 - 0.35 * work_hardening)
-
-    # Disk eigenmode indices (radial n, angular m) and Chladni pitch ratios
-    mode_ratios = [
-        ((1, 2), 1.00, 1.00),
-        ((2, 3), 2.38, 0.72),
-        ((3, 5), 4.42, 0.46),
-        ((4, 6), 7.15, 0.29),
-    ]
-    modes = []
-    for (n, m), ratio, base_amp in mode_ratios:
-        freq = round(base_freq_hz * ratio, 1)
-        amp = round(base_amp * (0.65 if annealed else 1.0), 3)
-        t60_sec = round(6.91 / (decay_rate * (1.0 + 0.15 * n)), 2)
-        modes.append({"mode": (n, m), "freq_hz": freq, "amp": amp, "decay_t60_s": t60_sec})
-    return modes
-
-def synthesize_hammer_strike(modes, time_sec, strike_r=0.45, strike_theta=0.3):
-    """Evaluates instantaneous acoustic pressure amplitude for a spatial strike point."""
-    sample = 0.0
-    for md in modes:
-        n, m = md["mode"]
-        # Striking straight atop a Chladni nodal line excites zero amplitude for that mode
-        spatial_coupling = abs(math.sin(n * math.pi * strike_r) * math.cos(m * strike_theta))
-        envelope = math.exp(-3.5 * time_sec / max(md["decay_t60_s"], 0.1))
-        sample += md["amp"] * spatial_coupling * envelope * math.sin(2.0 * math.pi * md["freq_hz"] * time_sec)
-    return round(sample, 5)
-```
-
-Notice `spatial_coupling = abs(math.sin(n * math.pi * strike_r) * math.cos(m * strike_theta))`: striking right atop a nodal ring cleanly suppresses that harmonic—capturing numerically why master percussionists and smiths subtly vary hammer strike radius to sculpt voice timbre.
+One everyday kitchen test brings this home effortlessly. Tap a wooden spoon squarely in the center of a clean copper pan, and a deep, rounded *"thump"* blooms warmly outward. Slide your finger lightly to the pan's outer lip and tap gently, and bright crystal bell chimes sparkle cleanly in air. Identical pan, identical spoon—only the **strike position** decides which invisible metal waves sing loudly and which sleep silently still.
 
 ## 4. Contemporary Practice & Scientific Case Studies
 
-Three decisive milestones span historical Anatolian smithing workshops, modernist kinetic metal sculpture, and frontier acoustic computing.
+Three decisive milestones span historical Anatolian smithing workshops, modernist kinetic metal sculpture, and frontier acoustic research.
 
 ### Case Study 1: Collective Hammer Polyrhythms in Gaziantep & Kahramanmaraş
-In southern Anatolia's historic copper bazaars, teams of masters and apprentices beat giant circular pots synchronously atop common stakes—turning structural production straight into interlocking **3/4 and asymmetrical aksak polyrhythmic clocks**. Rather than mere musical embellishment, synchronized alternating strike choreography equilibrates uneven metal strain uniformly while letting smiths hear acoustic crystallization changes across every quadrant cleanly.
+In southern Anatolia's historic copper bazaars, teams of masters and apprentices beat giant circular pots synchronously atop common stakes—turning structural production straight into interlocking **3/4 and asymmetrical aksak polyrhythmic clocks**. Rather than mere musical embellishment, synchronized alternating strike choreography equilibrates uneven metal strain uniformly while letting smiths hear acoustic crystallization changes cleanly.
 
 ### Case Study 2: Harry Bertoia — *Sonambient* Sculptures (Pennsylvania, 1960–1978)
-Italian-American sculptor and designer **Harry Bertoia** dedicated his mature decades to forging singing vertical rods and hammered beryllium-copper gongs inside his Pennsylvania barn—producing the legendary **Sonambient** sound sculptures. Manipulating thermal annealing and forged tip weights across brass and copper shafts without loudspeakers or electronics, Bertoia built tactile bronze forests vibrating solely via microtonal metallic acoustics.
+Italian-American sculptor and designer **Harry Bertoia** dedicated his mature decades to forging singing vertical rods and hammered beryllium-copper gongs inside his Pennsylvania barn—producing the legendary **Sonambient** sound sculptures without loudspeakers or electronics.
 
 ### Case Study 3: IRCAM *Modalys* & Zimoun's Mechanical Percussion Architecture
-At Paris's **IRCAM**, **Modalys** pioneers physical-modeling acoustic computing—generating rich metallic timbre mathematically from mesh geometry, crystal rigidity, and strike locations rather than dead recorded WAV samples. Concurrently, Swiss sound artist **Zimoun** wires hundreds of elementary DC motors to birch rods and reverberant metal plates, converting mechanical friction into cavernous spatial polyrhythms directly recalling the ceaseless hammer pulse of an ancient bazaar.
+At Paris's **IRCAM**, **Modalys** pioneers physical-modeling acoustics—generating rich metallic timbre mathematically from mesh geometry, rigidity, and strike locations rather than recorded clips. Concurrently, Swiss sound artist **Zimoun** wires hundreds of elementary motors to birch rods and reverberant metal plates, converting mechanical friction into cavernous spatial polyrhythms recalling the ceaseless hammer pulse of an ancient bazaar.
 
-## 5. Critical Synthesis: Resistance of Matter, Horizons of Code
+## 5. Critical Synthesis: Resistance of Matter, Horizons of Sound
 
-Digital DSP engines synthesize gleaming bronze gong rings cleanly on tiny chips. Yet studio speakers flattening sound pressure along paper cones never capture the radiant omnidirectional pressure waves humming tangibly inside one hand-raised Anatolian copper bowl warming against human skin.
-
-Physical modeling acoustics offers smiths an illuminating analytic mirror—decoding oral lore of *"tired copper pitch"* cleanly into crystal eigenvalues and nodal maps. Real resonance blooms sharpest where cold iron stake discipline meets transparent mathematical acoustics.
+Digital audio engines synthesize gleaming bronze gong rings cleanly on tiny chips. Yet studio speakers flattening sound pressure along paper cones never capture the radiant omnidirectional pressure waves humming tangibly inside one hand-raised Anatolian copper bowl warming against human skin.
 
 :::curatorial Curatorial Note
-Whether returning hammered copper cleanly back into glowing embers as its acoustic pitch warns of grain exhaustion, or tuning `work_hardening` modal resonance banks in code, both makers listen faithfully to one living teacher: **crystal structure singing back against impact.**
+Whether returning hammered copper cleanly back into glowing embers as its acoustic pitch warns of grain exhaustion, or tuning resonant overtone chambers across studio desks, both makers listen faithfully to one living teacher: **crystal structure singing back against impact.**
 :::
 
 ---
@@ -1114,42 +952,40 @@ def generate_topic_draft(topic_key):
         tr_caption = f"Kavramsal Eser: {match['title']} üzerine küratöryel stüdyo araştırması."
         en_caption = f"Conceptual Artwork: Curatorial studio exploration of {match['title_en']}."
 
-        tr_body = f"""{match['thesis']}
+        tr_body = f"""Atölye kapısından içeri adım attığınızda önce malzemenin kendi kokusu ve sessiz direnci karşılar sizi. {match['thesis']}
 
 ## 1. Tarihsel Kökler: Zanaat Coğrafyası ve Ustalık Geleneği
-Her kadim zanaat, kendi döneminin en gelişmiş malzeme kimyası, mekân geometrisi ve beden hafızası üzerine kurulur. Ustanın atölyesinde üretilen her form; hammadde seçimi, mevsimsel dinlendirme ve kuşaktan kuşağa aktarılan sözlü kuralların somut ürünüdür.
+Her kadim zanaat, kendi döneminin en ince gözlemini, mekân sezgisini ve beden hafızasını taşır. Ustanın atölyesinde şekillenen her eser; mevsimlerin ritmini dinleyen hammadde seçiminden, kuşaktan kuşağa meşk ile aktarılan sabırlı deneyimlere kadar uzun bir insanlık hikâyesinin ürünüdür. Bir çırağın tezgâh başında yıl boyu seyrederek ellerine sindirdiği ölçü, zamanla bütün bir loncanın ortak görsel diline dönüşür.
 
 ## 2. Malzeme, Araç ve Atölye Anatomisi
-Fiziksel atölyede aletin malzemeyle buluştuğu her nokta dikkatle kalibre edilir; ham maddenin direnci zorlanmak yerine yapısal tasarımın ana değişkeni haline getirilir.
+Fiziksel atölyede aletin ham maddeyle buluştuğu her temas noktası sessiz bir müzakeredir. Usta, taşın, kilin, ahşabın ya da metalin tabiatına yukarıdan hükmetmeye kalkmaz; ısıyı, nemi ve lif yönünü dinleyerek malzemenin içindeki doğal gerilimi tasarımın canlı ortağı haline getirir.
 
 > "Zanaatkâr, eylemi esnasında maddeyle sürekli ve samimi bir diyalog kurar; onu boyunduruk altına almaz, onun direncini dinler." -- Richard Sennett, The Craftsman
 
-## 3. Gelenekselden Koda: Yapısal Karşılıklar ve Algoritmik Çeviri
+## 3. Gelenekten Bugüne: Yapısal Eşleştirmeler
 
-| Geleneksel Zanaat Unsuru | Atölyedeki Fiziksel İşlevi | Koddaki / Algoritmadaki Karşılığı |
+Atölyedeki bedensel sezgiyle bugünün çağdaş tasarım ve üretim dünyası arasında teknik kalıplara sığmayan son derece anlaşılır ve canlı bir yapısal akrabalık vardır:
+
+| Geleneksel Zanaat Unsuru | Atölyedeki Fiziksel İşlevi ve Hikâyesi | Modern Tasarım ve Dijital Sistemlerdeki Yapısal Karşılığı |
 | :--- | :--- | :--- |
-| Hammadde & Doğal Değişken | Malzemenin lif, mineral veya nem tepkisi | Girdi parametreleri & malzeme sabiti (`material_coeff`) |
-| Usta Aletleri & Kalibrasyon | Açılı kesim, basınç ve hız ayarı | Geometrik dönüşüm & sınır kısıtları (`constraints`) |
-| Tekrarlı El Ritmi | Modüler yüzey veya strüktür kurulumu | Döngüsel algoritma & matris kuralı (`for step in cycle`) |
+| Hammadde & Doğal Değişken | Malzemenin lif, mineral, sıcaklık veya nem karşısındaki canlı tepkisi | Tasarımın başlangıç koşullarını belirleyen doğal malzeme ve ortam dengesi |
+| Usta Aletleri & El Ayarı | Kesim açısı, el basıncı ve yüzeydeki hareket hızının incelikli uyumu | Geometrik dönüşüm adımları ve biçimin taşmasını önleyen denge sınırları |
+| Tekrarlı El Ritmi | Modüler parçaların sabırla tekrarlanarak büyük bir bütünlük örmesi | Küçük bir kuralın adım adım uygulanmasıyla doğan zengin örüntü ve yapı |
 
-:::bridge Zanaattan Koda Köprü
-Geleneksel zanaattaki her fiziksel oran ve malzeme sınırı, hesaplamalı sanatta doğrudan parametrik kısıtlara ve üretken kod döngülerine tercüme edilir.
+:::bridge Zanaattan Tasarıma Yapısal Köprü
+Geleneksel zanaatkârın el yordamıyla kurduğu her oran ve malzeme sınırı, bugünün modern tasarım dünyasında karmaşık biçimlere can veren temel yapı taşlarına dönüşür. Tezgâhta ellerin hissettiği esneklik ile modern stüdyoda hayal edilen form arasında tek bir ortak dil konuşulur: sabırlı tekrar ve doğal denge.
 :::
 
-```python title="Zanaat Parametrelerinden Algoritmik Üretime Temel Şablon"
-def craft_parameter_bridge(material_coeff, steps=12):
-    \"\"\"Geleneksel malzeme katsayılarını algoritmik adımlara eşler.\"\"\"
-    return [round(material_coeff * (i + 1) / steps, 4) for i in range(steps)]
-```
+Bunu gözünüzde canlandırmak için bir şefin elindeki küçük bir yemek tarifini düşünün: malzemenin tazeliği, ocağın kısık ateşi ve bekleyiş süresi nasıl tek tek yemeğin tadını belirliyorsa, zanaat tezgâhındaki her dokunuş da nihai formun karakterini kurar. Modern üretken tasarım da aynı sırayı takip eder; önce sınırları tanımlar, ardından küçük adımların birleşip büyük bir hikâye örmesine izin verir.
 
 ## 4. Çağdaş Sanat ve Vaka İncelemeleri
-{match['cases']}
+Bugün sanatçılar, mimarlar ve malzeme araştırmacıları, geçmişin bu köklü atölye deneyimini günümüz teknolojileriyle yan yana getirerek yeni nesil mekânsal işler ortaya koyuyor: {match['cases']}
 
 ## 5. Eleştirel Sentez
-Zanaat ile kodun bu kesişimi, geleceğin teknolojisini tasarlarken kadim malzeme bilgisini yaşatmamız gerektiğini hatırlatır.
+Zanaat ile çağdaş tasarımın bu derin kesişimi, geleceğin araçlarını hayal ederken insan elinin sabrını ve malzemenin hafızasını canlı tutmamız gerektiğini hatırlatır.
 
 :::curatorial Küratöryel Not
-Zanaatın bedensel sabrı ile kodun soyutlama gücü buluştuğunda; teknoloji gelenekten beslenir, gelenek ise güncel sanat aracılığıyla geleceğe taşınır.
+Zanaatın bedensel sabrı ile çağdaş yaratıcılığın hayal gücü buluştuğunda; teknoloji gelenekten beslenir, gelenek ise güncel sanat aracılığıyla geleceğe taşınır.
 :::
 
 ---
@@ -1158,42 +994,40 @@ Zanaatın bedensel sabrı ile kodun soyutlama gücü buluştuğunda; teknoloji g
 2. **Ingold, Tim.** *Making: Anthropology, Archaeology, Art and Architecture*. Routledge, 2013.
 3. **Craft&Code Araştırma Arşivi**, 2026."""
 
-        en_body = f"""{thesis_en}
+        en_body = f"""Step through the workshop doorway, and before tools even stir, matter greets you with its own scent and quiet resistance. {thesis_en}
 
 ## 1. Historical Roots: Craft Geography and Workshop Lineages
-Every ancient craft represents the vanguard material chemistry, spatial geometry, and tactile intelligence of its epoch—shaped across centuries of disciplined guild inquiry.
+Every ancient craft carries the keenest sensory observation, spatial intuition, and embodied memory of its age. Each vessel or structure leaving the bench distills generations of seasonal rhythm, apprenticeship discipline, and shared guild wisdom handed silently from palm to palm.
 
 ## 2. Materials, Tools, and Atelier Anatomy
-Rather than forcing inert substance from above, the workshop negotiates directly with physical strain, humidity, temperature, and grain texture.
+Rather than conquering inert substance by force, the master craftsman conducts a patient physical dialogue—reading grain direction, ambient moisture, kiln temperature, and surface tension so natural resistance strengthens form from within.
 
 > "The craftsman conducts a continuous and candid dialogue with matter; they do not subdue it, but heed its intrinsic resistance." -- Richard Sennett, The Craftsman
 
-## 3. Craft to Code: Structural Correspondences & Algorithmic Translation
+## 3. From Tradition to Digital Craft: Structural Mappings
 
-| Traditional Craft Element | Physical Function in the Workshop | Computational / Algorithmic Equivalent |
+Place embodied atelier wisdom beside contemporary creative systems, and one clear, inviting **structural kinship** emerges without requiring a single line of technical jargon:
+
+| Traditional Craft Element | Physical Function & Story in the Workshop | Structural Parallel in Contemporary Design & Systems |
 | :--- | :--- | :--- |
-| Raw Matter & Environmental State | Fiber, mineral, or humidity response | Input parameters & material coefficient (`material_coeff`) |
-| Hand Tool Calibration | Bevel angles, pressure, and thermal cadence | Geometric transform & structural boundary constraints |
-| Iterative Craft Cadence | Builds complex spatial continuity safely | Generative loops & transition rules (`for step in cycle`) |
+| Raw Matter & Ambient State | How clay, wood fiber, or dye reacts gently to heat and humidity. | Foundational material boundaries shaping every form from the outset. |
+| Hand Tool & Tactile Balance | Micro-adjusting bevel tilt, pressure, and steady wrist cadence. | Geometric pacing and balanced limits keeping curves clear and crisp. |
+| Rhythmic Craft Repetition | Patiently weaving simple repeating gestures into sweeping visual whole. | Iterative modular steps growing vast complexity out of simple harmony. |
 
-:::bridge Craft-to-Code Bridge
-Every tactile workshop proportion translates naturally into structural code parameters, unifying bodily endurance with mathematical rigor.
+:::bridge Structural Craft Bridge
+Every proportion and material margin respected at the traditional bench echoes straight inside contemporary generative design. Between fingers testing wood or clay resistance and modern studios envisioning daring new structures flows one shared intuition: patient repetition harmonized with natural balance.
 :::
 
-```python title="Parametric Craft Bridge Base Model"
-def craft_parameter_bridge(material_coeff, steps=12):
-    \"\"\"Maps traditional material constraints smoothly across iterative code steps.\"\"\"
-    return [round(material_coeff * (i + 1) / steps, 4) for i in range(steps)]
-```
+Think of how seasoned cooks never force ingredients wildly—tuning heat, freshness, and slow rest lets distinct flavors marry naturally. Workshop mastery works no differently: honor material limits first, and small steady steps blossom effortlessly into enduring architecture.
 
 ## 4. Contemporary Practice & Case Studies
-{cases_en}
+Across laboratories and architecture studios today, designers weave historical craft intuition alongside contemporary fabrication tools: {cases_en}
 
 ## 5. Critical Synthesis
-Where traditional craft meets open computation, material empathy anchors technological imagination.
+Where traditional craft meets imaginative modern systems, tactile empathy anchors technological ambition—reminding us that tomorrow's brightest tools flourish beside human patience.
 
 :::curatorial Curatorial Note
-When embodied atelier intuition meets formal computational abstraction, neither tradition stagnates nor software loses material gravity.
+When embodied atelier intuition meets imaginative design clarity, neither tradition stagnates nor contemporary culture loses material warmth.
 :::
 
 ---

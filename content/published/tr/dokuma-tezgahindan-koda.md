@@ -1,140 +1,101 @@
 ---
 title: "Delikli Kartlardan Algoritmalara: Dokuma Tezgâhı ve Generatif Sanatın Kadim Kökleri"
-subtitle: "Anadolu çulfalıklarından Basile Bouchon ve Joseph Marie Jacquard'ın delikli kart zincirine; çözgü-atkı matris cebirinden Ada Lovelace'a ve çağdaş tekstil bilgisayarlarına."
-summary: "Hesaplamalı sanat genellikle 20. yüzyılın bir icadı olarak görülür. Oysa kodun ilk somut sintaksı silikon çiplerde değil; ahşap dokuma tezgâhlarında, çözgü ile atkının 'yukarı (1)' ve 'aşağı (0)' ikili geriliminde doğdu."
+subtitle: "Anadolu çulfalıklarının ahşap gıcırtısından Lyon'un ipek atölyelerindeki delikli kart zincirine; çözgü ile atkının sessiz ikili düzeninden Ada Lovelace'ın hayaline ve nakışla örülmüş çağdaş bilgisayarlara."
+summary: "Hesaplamalı sanat genellikle 20. yüzyılın silikon çağında doğmuş sayılır. Oysa düzenli örüntü kurma mantığının ilk somut hali çiplerde değil; ahşap dokuma tezgâhlarında, çözgü ile atkının sabırlı 'yukarı' ve 'aşağı' hareketinde şekillendi."
 slug: "dokuma-tezgahindan-koda"
 date: "2026-11-14"
 author: "Craft&Code Araştırma Masası"
-tags: ["Dokuma", "Jacquard", "Örgü Matrisi", "Generatif Sanat", "Yeni Medya"]
+tags: ["Dokuma", "Jacquard", "Örgü Yapısı", "Generatif Sanat", "Yeni Medya"]
 cover_image: "/images/weaving-and-code-cover.jpg"
-cover_caption: "Kavramsal Enstalasyon: Geleneksel ahşap tezgâhtaki el dokuması yün ipliklerin optik fiberlere ve pikselli ikili matrise dönüşümü."
+cover_caption: "Kavramsal Enstalasyon: Geleneksel ahşap tezgâhtaki el dokuması yün ipliklerin optik fiberlere ve ışıklı yapısal örüntüye dönüşümü."
 cover_credit: "Görsel: Craft&Code / Yapay Zekâ ve Küratöryel Konsept Tasarımı"
 draft: false
 ---
-Günümüz dijital kültüründe "kod", ekranların arkasında görünmezce işleyen, maddeden bağımsız, steril bir mantık sistemi olarak algılanır. Oysa bilgisayar biliminin kurucu hafızasına ve ilk algoritmik makine mimarilerine indiğimizde çarpıcı bir gerçekle karşılaşırız: **Bilinen ilk programlanabilir ikili donanım sistemleri silikon çiplerde değil; ahşap dokuma tezgâhlarında, yün çözgülerin geriliminde ve delikli kart zincirlerinde doğmuştur.**
+Sabah serinliğinde eski bir Anadolu dokuma atölyesinin kapısını araladığınızda, sizi önce kelimeler değil düzenli bir ahşap ritmi karşılar. Tahta pedalların tok tıkırtısı, mekiğin çözgü telleri arasından süzülürken çıkardığı ipeksi hışırtı ve tarağın yeni atılan ipliği kumaşa sıkıştırdığı o ağır, güven veren *tok* sesi… İlk bakışta bu sesler yalnızca sıcak bir kışlık kilim ya da ince bir ipek kumaş dokunurken çıkan gündelik atölye gürültüsü gibi duyulur. Oysa kulağınızı bu ritme biraz daha yaklaştırdığınızda, insanlık tarihinin en eski ve en somut bilgi işleme düzenlerinden birini dinlediğinizi fark edersiniz.
 
-Dokumacılık özü itibarıyla iki boyutlu saf bir **ikili cebir** (*binary algebra*) pratiğidir. Dikey yönde gerili her çözgü ipliği, yatay atılan her atkı sırasının **ya üstünden (1)** ya da **altından (0)** geçmek zorundadır; araya üçüncü bir durum giremez. Bu zorunlu ikilik nedeniyle Anadolu köylerindeki kirkitli *ıstar* ve pedallı *çulfalık* tezgâhlarından Lyon'un ipek atölyelerine kadar her dokuma ustası, tarih boyunca aslında bellek kartları ve döngü altprogramlarıyla çalışan bir donanım mimarı gibi düşünmüştür.
+Günümüz dünyasında hesaplama ve tasarım mantığını çoğu zaman ekranların arkasında görünmezce çalışan, maddeden kopuk soyut bir evren sanırız. Ne var ki bilgisayar çağının kurucu hafızasına geri yürümeye başladığımızda şaşırtıcı bir gerçekle yüzleşiriz: **Düzenli bir kural dizisiyle desen ve bilgi dokuyan ilk programlanabilir makineler silikon çiplerde değil; gergin yün ipliklerin, ahşap gücü çerçevelerinin ve delikli karton şeritlerin arasında doğdu.**
+
+Dokumacılığın kalbinde son derece yalın ama sarsılmaz bir iki ihtimal kuralı yatar. Tezgâhta dikey olarak gerili duran her bir çözgü teli, yataydan gelen atkı ipinin geçeceği o küçücük anda yalnızca iki karardan birini verebilir: **ya yukarı kalkıp ipliği altından geçirecek ya da aşağıda bekleyip üstünden geçmesine izin verecektir.** Arada belirsiz bir üçüncü ihtimal yoktur. Tam da bu kesin karar zinciri yüzünden Anadolu köylerindeki kirkitli *ıstar* tezgâhlarından Lyon'un ipek saraylarına kadar her dokuma ustası, yüzlerce yıl boyunca aslında elleriyle ve ayaklarıyla yaşayan bellek düzenekleri ören bir mimar gibi düşünmüştür.
 
 ## 1. Tarihsel Kökler: Anadolu Çulfalıklarından Lyon'un Delikli Kartlarına
 
-İpliğin ve tezgâhın tarihi, insanlığın yerleşik matematiksel düzen kurma tarihidir. Anadolu'nun köklü dokuma kültüründe iki ana tezgâh ailesi gelişmiştir: Halı, kilim, *cicim*, *zili* ve *sumak* gibi serbest desenli dokumaların yapıldığı dikey ve kirkitli **ıstar / kirmen tezgâhları** ile yatay düzlemde ayak pedallarıyla (**ayakça**) çalışan çok çerçeveli **çulfalık (düzen) tezgâhları**. Anadolu çulfası ayağıyla belirli bir **ayakça** pedalına bastığında, pedala bağlı **gücü çerçevesi** yukarı kalkar; böylece ilgili **çözgü** iplikleri açılır (**ağızlık / shed** oluşur) ve mekik o boşluktan geçerek atkıyı yatırır. Aslında ayak pedallarıyla gücü çerçeveleri arasındaki bağlama düzeni (**bağlantı matrisi / tie-up**), bugün programlamadaki bir **mantık kapısı matrisi**nden (*logic gate*) farksızdır.
+İpliğin ve tezgâhın tarihi, insanlığın doğadaki dağınık lifleri büküp onlara kalıcı bir geometrik düzen verme serüvenidir. Anadolu'nun köklü dokuma kültüründe bu serüven iki büyük kardeş gelenek üzerinden aktı. Bir yanda evlerin duvarlarına yaslanan, kadınların sabırla ilmek attığı ve kirkit denen ağır metal tarakla sıkıştırdığı dikey **ıstar tezgâhları** vardı. Bu tezgâhlarda halı, kilim, *cicim*, *zili* ve *sumak* gibi dokumalar; ustasının hafızasında taşıdığı kadim motif hikâyelerini ilmek ilmek geleceğe aktarıyordu.
 
-Avrupa ipek merkezlerinde karmaşık brokar ve çiçek desenlerini dokumak yüzyıllarca "çekici çocukların" (*drawboy*) tezgâh tepesinde oturup her satırda yüzlerce kordonu eliyle yukarı çekmesine dayanıyordu. Bu ağır emeği ve insan hatasını otomatikleştirmek için Fransa'nın Lyon kentinde tarihi bir yazılım-donanım evrimi yaşandı:
-- **1725 — Basile Bouchon:** İğneleri seçmek için ilk kez delikli sürekli kâğıt şeridi tezgâha uyarladı.
-- **1728 — Jean-Baptiste Falcon:** Kırılgan kâğıt rulosu yerine birbirine zincirle bağlı **sert delikli mukavva kartlar** dizisini icat etti.
-- **1745 — Jacques Vaucanson:** Çekici çocuğu tamamen ortadan kaldırmayı amaçlayan ilk mekanik delikli kart silindirini kurdu.
-- **1804 — Joseph Marie Jacquard:** Tüm önceki buluşları tek bir kusursuz sistemde birleştirerek **Jacquard Tezgâhı**nı kurdu. Kart zincirindeki her delik iğneyi geçirip çözgüyü kaldırıyor (**1**), deliksiz karton yüzeyi ise iğneyi itip çözgüyü altta tutuyordu (**0**). Kart zinciri baştan sona döndüğünde karmaşık bir portre veya damasko deseni sıfır hatayla dokunuyordu.
+Öte yanda ise toprağa kazılmış derin bir çukurun üzerine kurulan ve dokumacının tüm bedenini bir orkestra şefine çeviren yatay **çulfalık (düzen) tezgâhları** yükseliyordu. Çulfa ustası tahta sekisine oturup ayaklarından biriyle **ayakça** denen pedala bastığında, o pedala ince sicimlerle bağlı ahşap **gücü çerçeveleri** yukarı kalkar, çözgü ipliklerinin arasında temiz bir V biçimli geçit (**ağızlık**) açılır ve şimşir ağacından oyulmuş kaygan **mekik**, sağ elden sol ele bir kırlangıç gibi süzülürdü. Pedalların çerçevelere hangi sırayla bağlanacağı daha işe başlamadan kararlaştırılır; böylece ayak hareketlerinin basit bir sırası, kumaş yüzeyinde karmaşık şimşeklere, su yollarına ve balık sırtlarına dönüşürdü.
 
-Tam bu teknolojiyi gören İngiliz matematikçi **Charles Babbage** ile şair Lord Byron'un kızı **Ada Lovelace**, Jacquard kartlarını mekanik genel amaçlı hesap makinesinin programlama belleği olarak seçtiler:
+On sekizinci yüzyılın Lyon ipek atölyelerinde ise tablo bambaşka, neredeyse dramatik bir boyut almıştı. Krallar ve katedraller için dokunan gösterişli çiçekli brokarların her satırı yüzlerce ince kordonun ayrı ayrı çekilmesini gerektiriyordu. Tezgâhların tepesindeki dar ahşap iskelelere tünemiş küçük çıraklar (*çekici çocuklar*), gün boyu ustanın bağırdığı komutlarla ipleri yukarı çekip indiriyor; bir anlık yorgunluk veya dalgınlık tüm haftalık ipek topunu bozabiliyordu. Bu insanüstü emeği hafifletmek ve hatayı sıfıra indirmek için Lyon'lu zanaatkârlar peş peşe sessiz bir devrimin tuğlalarını ördüler:
+- **1725 — Basile Bouchon:** Bir org ustasının oğlu olan Bouchon, mekanik org silindirlerinden esinlenerek iğneleri seçmek için tezgâha ilk kez delikli sürekli kâğıt rulosunu uyarladı.
+- **1728 — Jean-Baptiste Falcon:** Kâğıt rulo tez yırtıldığı için, birbirine keten iplerle zincirlenmiş sert delikli mukavva kartlar dizisini tasarladı; artık bir desen kartı istendiğinde rafına kaldırılıp aylar sonra yeniden tezgâha takılabiliyordu.
+- **1745 — Jacques Vaucanson:** Çırak ihtiyacını tamamen ortadan kaldırmayı hedefleyen ilk mekanik silindir düzenini kurdu ancak loncaların öfkeli tepkisiyle karşılaştı.
+- **1804 — Joseph Marie Jacquard:** Önceki ustaların tüm mirasını tek bir güvenilir mekanizmada buluşturarak kendi adıyla anılan **Jacquard Tezgâhı**nı kurdu. Kart zincirindeki her delik, karşısındaki iğnenin geçip ilgili çözgü telini yukarı kaldırmasına izin veriyor; deliksiz sert karton ise iğneyi geriye iterek o telin altta kalmasını sağlıyordu. Kart zinciri baştan sona bir kez döndüğünde, yüzlerce insan elinin haftalarca uğraşacağı karmaşık bir portre ya da çiçek bahçesi tek bir hata olmadan kumaşta beliriyordu.
 
-> "Analitik Motor, tıpkı Jakarlı tezgâhın çiçek ve yaprakları dokuduğu gibi, cebirsel örüntüleri dokur." -- Ada Lovelace, 1843 (Analitik Motor Üzerine Notlar)
+İşte Londra'daki bir sergide Jacquard'ın ipekten dokuduğu kendi portresini hayranlıkla inceleyen matematikçi **Charles Babbage** ile şair Lord Byron'un parlak zekâlı kızı **Ada Lovelace**, bu tahta ve karton düzeneğin içinde geleceğin hesap makinesini gördüler. Lovelace, 1843'te yayımladığı unutulmaz metninde bu akrabalığı tek bir cümleyle tarihe kazıdı:
 
-Kültür kuramcısı **Sadie Plant**'ın *Zeros and Ones* (1997) kitabında altını çizdiği üzere, yüzyıllarca kadın zanaatı sayılarak teknik tarihten dışlanan dokuma; aslında ikili hesaplama ve yazılım geliştirme geleneğinin kurucu matrisidir.
+> "Analitik Motor, tıpkı Jakarlı tezgâhın çiçek ve yaprakları dokuduğu gibi, cebirsel örüntüleri dokur." -- Ada Lovelace, 1843 (*Analitik Motor Üzerine Notlar*)
+
+Kültür kuramcısı **Sadie Plant**'ın da yıllar sonra *Zeros and Ones* eserinde vurguladığı gibi; uzun süre "yalnızca ev işi" sanılarak teknoloji tarihinin kenarına itilen dokuma tezgâhı, gerçekte bugünkü dijital dünyanın bellek ve tekrar fikrini doğuran ana rahmiydi.
 
 ## 2. Anadolu ve Klasik Tezgâhta Araç, Örgü ve Malzeme Anatomisi
 
-Bir kumaşı kâğıt üstündeki bir çizimden ayıran ve onu üç boyutlu yapısal bir mimariye dönüştüren temel unsur; ipliğin büküm yönü, gerginliği ve temel örgü topolojisidir:
+Bir kumaşı kâğıt üzerine yapılmış basit bir resimden ayıran ve onu yıllarca yük taşıyabilen esnek bir mimariye dönüştüren sır; ipliğin büküm yönü, çözgü gerginliği ve tellerin birbiriyle kurduğu üç boyutlu kilitlenme düzenidir:
 
 ![Üç temel dokuma örgü yapısının (Bezayağı 1/1, 2/2 Dimi ve 5-Saten) ikili 0-1 matrisleri ve karşılık gelen çözgü-atkı kesişim diyagramları](/images/dokuma-orgu-matris.svg "Dokuma Örgü Cebiri: Bezayağı, 2/2 Dimi ve 5-end Saten örüntülerinin ikili (0/1) matris gösterimi ve fiziksel iplik örgüsü | Görsel: Craft&Code Hesaplamalı Diyagram Arşivi")
 
-- **Tezgâh Organları (*Çözgü, Gücü, Tarak, Mekik, Ayakça*):** Tezgâhın omurgasını gerilen boylamasına **çözgü** (warp) iplikleri oluşturur; bükümü yüksek ve sağlam yün veya pamuktan seçilir. Her çözgü teli dikey bir gücü gözünden (*gücü*) ve dişleri sık metal ya da kamış **tarak** (*reed*) arasından geçer. Ayak **ayakçalarına** basıldığında gücü çerçeveleri iki katmanlı bir **ağızlık** açar. İçinde masuraya sarılı **atkı** (weft) ipliği bulunan şimşir veya ceviz **mekik**, bu ağızlıktan hızla geçirilir ve **tarak** çekilerek yeni sırayı kumaşa sıkıştırır (*dövmek*).
-- **Üç Temel Örgü Yapısı (*Bezayağı, Dimi, Saten*):** Tüm tekstil tarihinin neredeyse tamamı üç matematiksel temel modül üzerine kurulur:
-  1. **Bezayağı (*Tabby / 1-1 Plain Weave*):** En sıkı ve en kadim örgüdür (`(satır + sütun) mod 2`). Her çözgü bir atkı üstünden, bir atkı altından geçer; sürtünmesi yüksektir, tersi düzü aynıdır.
-  2. **Dimi (*Twill 2/2*):** Çözgülerin çapraz basamaklarla kaydırılmasıyla (`(sütun - satır) mod 4 < 2`) oluşan verev çizgili sağlam yapıdır. Şayak, gabardin ve denim kumaşların belkemiğidir.
-  3. **Saten / Atlas (*5-Saten*):** Kesişme noktalarının periyodik ve birbirine değmeyecek şekilde modüler adımla dağıtılması (`(sütun - 2*satır) mod 5 == 0`) sayesinde yüzeyde uzun kesintisiz iplik atlamaları (**float**) bırakır; ışığı kesintisiz yansıtarak pürüzsüz ipek parlaklığı sağlar.
-- **Kirkitli Geleneksel Anadolu Teknikleri (*Cicim, Zili, Sumak*):** Düz kilim tekniğinde atkı tamamen çözgünün içinden giderken, *zili* ve *sumak* dokumalarında ekstra renkli **desen ipliği**, belirli sayıdaki çözgü telinin üzerinden atlanıp arkadan sarılarak ("3 üstte 1 altta", "5 üstte 1 altta") doğrudan **çalışma zamanlı döngüsel sayma algoritması** (*counting stitch*) gibi işlenir.
+- **Tezgâhın Canlı Organları (*Çözgü, Gücü, Tarak, Mekik, Ayakça*):** Tezgâhın belkemiğini baştan sona gerilen, bükümü sıkı ve dayanıklı **çözgü** iplikleri oluşturur. Her bir çözgü teli önce dikey bir çerçevenin içindeki ince **gücü** gözünden, ardından kamış ya da ince çelik dişlerden oluşan sallanan **tarak** aralığından geçer. Dokumacı ayağıyla pedala (*ayakça*) bastığında seçili çerçeveler yükselir ve telleri iki katmana ayırarak **ağızlık** penceresini açar. İçinde masurası dönen kaygan şimşir veya ceviz **mekik**, bir elin çevik itişiyle o boşluktan karşıya geçer; ardından ağır tarak göğse doğru çekilerek yeni atkı sırasını kumaşın bağrına sıkıca **döver**. Bu ritmin ölçüsü bozulursa kumaşın bir kenarı gevşek, öbür kenarı gergin kalır; ustanın nefesi ve bilek gücü her sırada tartıya çıkar.
+- **Tekstil Dünyasının Üç Büyük Yapı Taşı (*Bezayağı, Dimi, Saten*):** Giydiğimiz kıyafetlerden yelken bezlerine kadar neredeyse tüm dokunmuş kumaşlar, üç yalın kuralın ustalıklı çeşitlemelerinden doğar:
+  1. **Bezayağı:** En kadim, en sade ve en sağlam örgüdür. Her çözgü bir atkının üstünden, hemen ardından gelenin altından geçer; tıpkı bir dama tahtası gibi. Önü ile arkası tamamen aynıdır, sökülmesi en zor kumaştır.
+  2. **Dimi:** Çözgülerin her yeni sırada bir adım yana kayarak atkının üstünden iki ya da üç kez atlamasıyla kumaşta belirgin çapraz oluklar oluşur. Çoban kepeneklerinden kalın kışlık yünlülere ve günlük denim kumaşlara kadar dayanıklılık gerektiren her yerde karşımıza bu verev yürüyüş çıkar.
+  3. **Saten / Atlas:** Burada amaç sağlamlık kadar pürüzsüz bir ışık şölenidir. Kesişim noktaları birbirine komşu düşmeyecek şekilde özenle seyreltilir; böylece ipek ya da parlak pamuk iplikleri yüzeyde uzun, kesintisiz köprüler kurar. Işık kesintiye uğramadan kaydığı için kumaş su gibi parlar.
+- **Anadolu'nun Kirkitli İncelikleri (*Cicim, Zili, Sumak*):** Düz kilimde atkı ipliği tezgâhın bir başından öbür başına kesintisiz uzanırken, *zili* ve *sumak* ustaları kumaşın üzerine ekstra renkli desen ipliğini adeta elleriyle nakış işler gibi sararlar. Dokumacı parmak uçlarıyla telleri sayar: "üç çözgünün üstünden geç, alttan bir geri sar, sıradakine atla." Burada mekanik pedal bile yoktur; dokumacının parmak ucu ve hafızası her ilmekte canlı bir sayma kuralını işletir.
 
-## 3. Gelenekselden Koda: Yapısal Karşılıklar ve Algoritmik Çeviri
+## 3. Gelenekten Bugüne: Yapısal Eşleştirmeler
 
-1920'lerde **Bauhaus Dokuma Atölyesi**'nin büyük kuramcısı **Anni Albers** ve **Gunta Stölzl**, tekstili süsleme sanatından çıkarıp "iki boyutlu mekânda çizgi ve gerilim mühendisliği" olarak tanımladıklarında; aslında bugün Processing, Python ve matris cebiriyle yazdığımız örgü programlamasının önünü açmışlardı.
+Bir dokuma ustasının gün ışığı sızan atölyede çözgü tellerini gücü çerçevelerine dizmesiyle, çağdaş bir dijital tasarımcının üretken bir sistemi kurgulaması arasında yalnızca malzeme farkı vardır; arkadaki **yapısal kurgu mantığı** şaşırtıcı biçimde ortaktır. Bunu teknik kalıplara boğmadan, doğrudan iki dünyanın gündelik mantığını yan yana koyarak görmek yeterlidir:
 
-| Geleneksel Dokuma Zanaatı Unsuru | Tezgâhtaki Fiziksel İşlevi | Koddaki / Matris Cebirindeki Karşılığı |
+| Geleneksel Dokuma Zanaatı Unsuru | Atölyedeki Fiziksel İşlevi ve Hikâyesi | Modern Tasarım ve Dijital Sistemlerdeki Yapısal Karşılığı |
 | :--- | :--- | :--- |
-| Çözgü (Dikey) ve Atkı (Yatay) Kesişimi | Mekik geçerken çözgünün atkı üstünde kalması veya altında saklanması. | İkili piksel/matris elemanı: `1` (Çözgü Üstte) veya `0` (Atkı Üstte) |
-| *Gücü* Geçiş Planı (*Tahşiye / Threading*) | Her çözgü telinin hangi hareketli gücü çerçevesine bağlanacağını belirler. | Matris $T$ (Threading Matrix — Çözgü-Çerçeve ataması) |
-| Pedallara Bağlama Planı (*Armür / Tie-up*) | Tek bir ayak pedalına basıldığında hangi gücülerin aynı anda kalkacağını yönetir. | Matris $P$ (Tie-up Boolean Logic Gate — Çerçeve gruplama) |
-| Dokumacı Pedal Sırası (*Ayakça / Treadling*) | Dokuma süresince satır satır hangi pedala basılacağını gösteren zaman dizisi. | Matris $L$ (Treadling Sequence — Saat darbesi / Program Counter) |
-| Nihai Kumaş Yüzey Deseni (*Çizim / Drawdown*) | Yukarıdaki üç planın fiziksel olarak örülmesiyle ortaya çıkan dokunmuş yüzey. | Üçlü Matris Çarpımı: $D = T \times P \times L^{T}$ (Binary Drawdown) |
-| *Jacquard* Delikli Mukavva Kart Zinciri | Her atkı sırası için binlerce bağımsız çözgü iğnesini tek satırda adreslemek. | Salt Okunur Bellek Şeridi (ROM Punched Bytecode Array) |
-| Kumaş Çekme Toleransı ve İplik *Float* Uzunluğu | Çok uzun atlamalı (*float*) noktaların kopup çözülmesini engellemek. | Max run-length sınırlayıcı kısıt doğrulaması (`max_float_constraint`) |
+| Çözgü ve Atkının Karşılaşması | Mekik geçerken çözgü telinin yukarıda durup görünmesi ya da altta kalıp saklanması. | İki durumlu temel karar kuralı: açık veya kapalı, görünür veya gizli kalma ilkesi. |
+| **Tahşiye** (Çözgülerin Çerçevelere Geçiş Planı) | İşin en başında hangi renk ve kalınlıktaki telin hangi hareketli çerçeveye bağlanacağının seçilmesi. | Sistemin başlangıç yerleşimi ve hangi öğelerin aynı grupta birlikte hareket edeceğinin haritası. |
+| **Armür** (Pedal-Çerçeve Bağlantısı) | Usta tek bir pedala bastığında birden çok çerçevenin aynı anda uyumlu biçimde kalkması. | Tek bir dokunuşun veya tetikleyicinin önceden bağlanmış bir grup eylemi birlikte başlatması. |
+| **Ayakça** (Dokuma Boyunca Pedal Sırası) | Dokumacının satır satır "önce birinci, sonra üçüncü pedal" diyerek izlediği zaman planı. | Baştan sona sırayla işletilen adım listesi, zamana yayılan ritmik komut akışı. |
+| **Jacquard Delikli Kart Zinciri** | Her satırda binlerce teli ayrı ayrı yöneten delikli karton şeritlerin tezgâha takılıp döndürülmesi. | Tekrar tekrar çağrılabilen taşınabilir tarif belleği ve katı kalıba dökülmüş desen arşivi. |
+| **İplik Atlaması (*Float*) Sınırı** | İpin yüzeyde çok uzun serbest bırakılıp tırnağa takılmasını ya da gevşemesini önleyen ustalık kuralı. | Tasarımda yapısal dayanıklılığı ve dengeyi korumak için konulan güvenli üst sınır kuralı. |
 
-:::bridge Zanaattan Koda Köprü
-Tezgâhçı için dokuma taslağı (*draft*) ile bilgisayar mühendisi için mantıksal devre cebiri **birebir aynı matematiksel nesnedir**. Çözgülerin çerçevelere dağılımını $T$, çerçevelerin pedallara bağlanmasını $P$ ve pedal basış sırasını $L$ ikili matrisleri olarak kodladığınızda; tezgâhın dokuyacağı gerçek kumaş yüzeyi doğrudan matris çarpımı $D = \text{clip}(L \cdot P \cdot T)$ ile elde edilir! Bauhaus'tan günümüze kadar hiçbir endüstriyel CAD yazılımı bu temel üçlü matris cebirini değiştirmemiştir.
+:::bridge Zanaattan Tasarıma Yapısal Köprü
+Tezgâh başında düşünen bir dokumacı için üç soru vardır: **"İpleri hangi gruplara ayırayım, hangi pedalı hangi gruba bağlayayım ve ayaklarımla hangi sırayla basayım?"** İşte bu üç basit sorunun yanıtı bir araya geldiğinde, ortadaki kumaş deseni henüz tek bir mekik bile atılmadan doğmuş olur. Günümüz dijital tekstil ve üretken tasarım sistemleri de birebir bu üç katmanlı mantıkla çalışır: önce parçaları gruplar, sonra aralarındaki tetikleme bağlarını kurar, en sonunda da bir melodi gibi o bağları sırayla çalar.
 :::
 
-Aşağıdaki Python kodu, hem **üçlü dokuma taslağı matris cebirini (`compute_drawdown_matrix`)** uygulayarak verilen çözgü-bağlama-pedal düzeninden Bezayağı ve 2/2 Dimi kumaş örgüsünü matematiksel olarak hesaplar hem de bir **Jacquard delikli kart** okuyucusunun her atkı satırı için ürettiği ikili delik şeridini oluşturur.
+Bunu gözünüzde canlandırmak için bir müzik notası düşünün. Bir bestecinin kâğıda yazdığı notalar kendi başına ses çıkarmaz; fakat piyanist tuşlara sırayla bastığında hava titreşir ve melodi doğar. Dokuma tezgâhında da aynı üçlü uyum işler. Usta işe koyulmadan önce tezgâhın üst kısmında telleri gruplara ayırır (bu enstrümanın akordudur). Ardından tezgâhın altına eğilip kalın sicimlerle pedalları o çerçevelere düğümler (hangi tuşun hangi telleri titreteceğini belirler). Artık dokuma başladığında ayaklarının teker teker pedallara basması yalnızca bir şarkıyı baştan sona çalmaktır.
 
-```python title="Jakar Delikli Kartı ve Örgü Matris Cebiri (Bezayağı / Dimi / Saten)"
-# Craft&Code — Çözgü-Gücü-Ayakça Matris Cebiri ve Jacquard Delik Şeridi
+İşin en büyüleyici yanı, bu sistemdeki modüler esnekliktir. Dokumacı çözgülere ve ipe hiç dokunmadan, yalnızca masa altındaki pedal bağlarını değiştirerek tamamen yepyeni bir kumaş karakteri elde edebilir; ya da bütün tezgâhı aynı bırakıp sadece ayak basış sırasını tersine çevirerek zikzakları elmaslara dönüştürebilir. Yani aynı fiziksel malzemenin üstünde, yalnızca kurallar kümesini yeniden düzenleyerek sonsuz bir biçim evreni kurar.
 
-def compute_drawdown_matrix(treadling, tieup, threading):
-    """D = (Treadling x Tie-up x Threading) matris çarpımı ile kumaş örgüsünü çözer."""
-    num_weft = len(treadling)
-    num_shafts = len(tieup)
-    num_warp = len(threading[0])
-
-    # 1. Adim: Pedal basısına göre hangi gücü çerçeveleri kalkıyor (L x P)
-    active_shafts = []
-    for row in treadling:
-        shaft_mask = [0] * num_shafts
-        for ped_idx, pressed in enumerate(row):
-            if pressed:
-                for sh_idx in range(num_shafts):
-                    shaft_mask[sh_idx] |= tieup[sh_idx][ped_idx]
-        active_shafts.append(shaft_mask)
-
-    # 2. Adim: Kalkan çerçevelere bağlı olan çözgü tellerini belirle ((L x P) x T)
-    drawdown = []
-    for s_mask in active_shafts:
-        weft_row = []
-        for w_idx in range(num_warp):
-            raised = any(s_mask[sh] and threading[sh][w_idx] for sh in range(num_shafts))
-            weft_row.append(1 if raised else 0)  # 1 = Çözgü üstte, 0 = Atkı üstte
-        drawdown.append(weft_row)
-    return drawdown
-
-def build_twill_draft(num_warp=8, num_weft=8):
-    """4-cerceveli klasik 2/2 Dimi (Twill) için tahsiye, armür ve ayakça kurar."""
-    threading = [[1 if (w % 4 == sh) else 0 for w in range(num_warp)] for sh in range(4)]
-    tieup = [
-        [1, 0, 0, 1],
-        [1, 1, 0, 0],
-        [0, 1, 1, 0],
-        [0, 0, 1, 1],
-    ]
-    treadling = [[1 if (r % 4 == p) else 0 for p in range(4)] for r in range(num_weft)]
-    return compute_drawdown_matrix(treadling, tieup, threading)
-
-def jacquard_punch_cards(motif_matrix):
-    """Bir motifi Jacquard makinesinin mekanik iğnelerine göre ikili delik şeridine çevirir."""
-    return ["".join("O" if bit == 1 else "." for bit in row) for row in motif_matrix]
-```
-
-Bu kod bloğunda `raised = any(s_mask[sh] and threading[sh][w_idx] ...)` satırı; Anadolu'da tahta tezgâhın başında ayak pedalıyla gücü çerçevesini çekip mekiğin önüne çözgü açan dokumacının mekanik hareketini tam satır kod olarak ifade eder.
+Jacquard'ın delikli kartları sahneye çıktığında ise bu üçlü müzik notası ilk kez bedenden ayrılıp bağımsız bir nesneye dönüştü. Artık desen ustanın ayak alışkanlığında değil, birbirine iplerle dikilmiş delikli karton yapraklarının üzerindeydi. Bugün bir deseni internet üzerinden dünyanın öbür ucundaki bir dijital atölyeye gönderip aynı kumaşı ürettirebiliyorsak, bunun yapısal atası iki yüz yıl önce Lyon sokaklarında at sırtında taşınan o sert delikli karton balyalarıdır.
 
 ## 4. Çağdaş Sanat, Laboratuvar ve Vaka İncelemeleri
 
-Dokuma tezgâhı ile dijital algoritmanın buluşması, günümüz medya sanatında yalnızca sembolik bir metafor olarak kalmamış; çalışan fiziksel bilgisayarlara ve dokunabilir veri tekstillerine dönüşmüştür.
+Dokuma tezgâhı ile hesaplamalı tasarım arasındaki bu derin akrabalık, son yüz yılda yalnızca kumaş fabrikalarını değil, çağdaş sanatın ve donanım mühendisliğinin en cesur deneylerini de besledi.
 
 ![Delikli Jacquard mukavva kartındaki ikili deliklerin iğne aktarım çizgileriyle dokunmuş geometrik motife dönüşümünü gösteren diyagram](/images/dokuma-jakar-kart.svg "Jacquard İkili Veri Yolu: Mukavva karttaki delikler (1) ve dolgu alanlar (0) doğrudan çözgü iğnelerini tetikleyerek tekrarlı tekstil motifini örer | Görsel: Craft&Code Hesaplamalı Diyagram Arşivi")
 
 ### Vaka 1: Anni Albers & Bauhaus Dokuma Atölyesi (Dessau & Black Mountain, 1922–1965)
-1920'lerde Dessau Bauhaus Dokuma Atölyesi'nde **Gunta Stölzl** ve **Anni Albers**, tekstili burjuva duvar süsünden çıkarıp yapısal bir sanat ve mühendislik pratiğine dönüştürdüler. Albers'ın *On Weaving* (1965) adlı klasik kitabında geliştirdiği "yapısal ızgara" (*structural grid*) yaklaşımı; çözgü-atkı matrisindeki ufak permütasyonlarla nasıl sonsuz akustik, mimari ve optik etkiler üretilebileceğini gösterdi. Bugün ekran başında `for` döngüleriyle üretken sanat (*generative art*) yapan her kodlayıcı, farkında olarak veya olmayarak Albers'ın izinden yürür.
+1920'lerin Almanya'sında Bauhaus okulunun kapıları kadın öğrencilere pek çok bölümde kapalı tutulurken, **Gunta Stölzl** ve **Anni Albers** neredeyse zorunlu olarak yönlendirildikleri dokuma atölyesini okulun en yenilikçi araştırma laboratuvarına çevirdiler. Albers için iplik, süslü çiçekler işlenecek pasif bir malzeme değil; mekânın içinde gerilim, ses emilimi ve ışık yansıması üreten bir **yapı mühendisliği elemanıydı**. Bakır şeritler, at kılı, selofan ve pamuk ipliklerini aynı çözgü düzeni üzerinde çarpıştırarak duvarların akustiğini düzenleyen mimari tekstiller dokudu. Albers'ın yıllar sonra kaleme aldığı *On Weaving* kitabında savunduğu ızgara düşüncesi, bugün ekran başında üretken desenler tasarlayan her yeni medya sanatçısının sessiz başucu kitabı olmayı sürdürüyor.
 
 ### Vaka 2: Ebru Kurbak & Irene Posch — *The Embroidered Computer* (Viyana, 2014–2018)
-Viyana Uygulamalı Sanatlar Üniversitesi'nde yürütülen *Stitching Worlds* projesi kapsamında sanatçı-araştırmacı **Ebru Kurbak** ve **Irene Posch**, modern teknoloji tarihine köklü bir karşı-soru yöneltti: *"Eğer bilgisayarlar silikon yerine dokuma ve nakış zanaatının içinden evrilseydi donanım nasıl görünürdü?"* İkili; bakır, gümüş ve altın sırmalı iletken iplikler, manyetik cam boncuklar ve ahşap dokuma kasnakları kullanarak geleneksel el nakışı ile çalışan tam işlevsel **8-bitlik elektromekanik bir bilgisayar** ördü. Bu eserde mantık kapıları kapalı kara kutularda değil; her dikişi gözle izlenebilen şeffaf bir tekstil halısının üzerinde işlemektedir.
+Viyana Uygulamalı Sanatlar Üniversitesi'nde yürütülen *Stitching Worlds* projesi sırasında Türk sanatçı ve araştırmacı **Ebru Kurbak** ile **Irene Posch**, modern teknoloji tarihine kışkırtıcı bir soru yönelttiler: *"Ya bilgisayarlar erkek egemen metal fabrikalarında değil de kadınların nakış ve dokuma odalarında icat edilseydi, bugünkü makinelerimiz neye benzerdi?"* Bu sorunun peşine düşen ikili, geleneksel Maraş işi, sırma nakış ve boncuk tekniklerini kullanarak sıfırdan tam işlevsel **8-bitlik bir elektronik bilgisayar** dokudu. Bu büyüleyici cihazda devre kartlarının yerini keten kumaş, bakır kabloların yerini altın ve bakır sırma iplikler, anahtarların yerini ise manyetikleştirilmiş cam boncuklar aldı. İzleyici bu bilgisayarın karşısına geçtiğinde kapalı bir plastik kutu yerine, her işlemin gözle takip edilebildiği sıcak, dokunulabilir bir el emeği haritası görüyordu.
 
 ### Vaka 3: Phillip Stearns — *Glitch Textiles* (Brooklyn, 2012–Günümüz)
-Brooklyn merkezli sanatçı ve mühendis **Phillip Stearns**, çağdaş bilgisayarların en kırılgan anları olan **ham RAM bellek dökümlerini**, çekirdek çökmelerini (*kernel panic*) ve dijital görsel bozulmaları doğrudan sanayi tipi bilgisayarlı **Jacquard dokuma tezgâhlarına** aktarır. Ekranda birkaç milisaniye parlayıp yok olan sayısal parazitler, yün ve merinos pamuğundan kalın yorganlara ve duvar halılarına dönüşerek dijital belleğe sıcak, ağır ve dokunulabilir bir fiziksel ömür kazandırır.
+New Yorklu sanatçı **Phillip Stearns**, çağdaş dijital yaşamın en kırılgan ve en çabuk unutulan anlarını —bir bilgisayarın bellek çökmesi yaşadığında ekranda bir saliseliğine belirip yok olan renkli görsel parazitleri— yakalayıp onları kalıcı yün battaniyelere ve ağır duvar halılarına dönüştürdü. Dijital bellek taşmasının ham görsel izlerini doğrudan sanayi tipi Jacquard tezgâhlarına aktaran Stearns, milisaniyelik soğuk elektronik gürültüyü merinos yününün sıcak dokusuna hapsetti. Böylece ekranların hayaletvari hızı, atalarımızın kilim sandıklarındaki sabırlı maddeselliğe geri döndürülmüş oldu.
 
 ## 5. Eleştirel Sentez: Zanaatın Direnci ve Kodun Sınırı
 
-Endüstriyel bilgisayarlı dokuma tezgâhları saniyeler içinde dijital piksel haritalarını okuyup devasa karmaşıklıktaki kumaşları hatasız üretebilir. Ne var ki bilgisayar algoritması ipliğin hava nemiyle gerilmesini, çözgü telinin aniden kopup el ile düğümlenmesini veya bir Anadolu kilim dokuyucusunun mekiği geçirirken desenin ortasında içinden gelerek açtığı kişisel "nazarlık/kusur" değişimini asla kendi başına seçemez.
+Bugün devasa bilgisayarlı dokuma tezgâhları saatte yüzlerce metre kusursuz deseni göz açıp kapayıncaya kadar üretebiliyor. Sayısal sistemler tekrarları, simetriyi ve hızı eşsiz bir beceriyle yönetiyor. Yine de atölyeye dönüp ahşap ıstarın başında oturan yaşlı bir kilim ustasına baktığımızda, hiçbir dijital tasarımın taklit edemediği o sessiz eşiği hemen fark ederiz.
 
-Kod dünyasının maddeden kopuk hızına karşı dokuma tezgâhı bize şunu hatırlatır: **Her algoritma günün sonunda fiziksel bir gerilim, sabır ve örüntü emeğidir.** İkili kodun (*0 ve 1*) kurduğu dünyanın temeli, sanıldığından çok daha sıcak, çok daha dokulu ve binlerce yıllık el emeğinin hafızasıyla örülüdür.
+Bir yazılım havadaki nem değiştiği için gevşeyen yün çözgünün sızısını avuç içinde duymaz; aniden kopan bir ipliği tükürükle ıslatıp parmak ucunda yeniden bükerken desenin gidişatını ruh haline göre hafifçe bükmez. Anadolu dokuma geleneğinde ustalar bazen kusursuz simetrinin tam ortasına bilerek küçücük farklı bir ilmek —bir "nazarlık"— koyarlar; çünkü mutlak kusursuzluk yalnızca tabiata veya yaratıcıya aittir, insan emeği ise kusuruyla nefes alır.
+
+Belki de dokuma ile çağdaş tasarım arasındaki en hakiki ders budur: Hız ve kusursuzluk uğruna maddenin hafızasını unuttuğumuz her an biraz daha yoksullaşırız. Oysa tezgâhın gıcırtısındaki o kadim sabrı bugünün dijital yaratıcılığıyla yan yana koyduğumuzda, teknoloji soğuk bir hesap makinesi olmaktan çıkar; insan elinin bin yıllık sıcaklığıyla yeniden dokunan ortak bir kültüre dönüşür.
 
 :::curatorial Küratöryel Not
-1804'te Lyon tezgâhında delikli karttan geçen demir iğne de, bugün bir Python betiğinde hesaplanan `drawdown` ikili matrisi de aynı tarihsel cümleyi okur: **Yukarı kalk ve atkıyı geçir (1), altta bekle (0) — çünkü en karmaşık dünya bile bu iki basit seçimin sabırlı tekrarından örülür.**
+1804'te Lyon'daki delikli mukavva karttan geçen ince demir iğne de, Anadolu yaylalarında iki yüz yıllık bir ahşap çulfalıkta mekiği yollayan yorgun bilek de, bugün ışıklı bir stüdyo ekranında örgü kuran genç bir tasarımcı da tarihin farklı odalarında aynı cümleyi tekrarlar: **En karmaşık ve baş döndürücü dünya bile, yukarı kalkmakla aşağıda beklemenin sabırlı, ölçülü ve dürüst tekrarından örülür.**
 :::
 
 ---

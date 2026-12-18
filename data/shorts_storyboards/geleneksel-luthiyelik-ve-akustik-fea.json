@@ -1,0 +1,55 @@
+{
+  "slug": "geleneksel-luthiyelik-ve-akustik-fea",
+  "category": "Lüthiyelik",
+  "voice_id": "neseli-bayan",
+  "scenes": [
+    {
+      "headline": "Ses Tahtasını Dinlemek: Geleneksel Lüthiyelik ve Akustik Yapı Optimizasyonu",
+      "caption": "Ud ve keman ustasının ses tahtasına parmak eklemiyle hafifçe vurup ahşabın sesinden incelik kararı vermesi.",
+      "voice": "Ses Tahtasını Dinlemek: Geleneksel Lüthiyelik ve Akustik Yapı Optimizasyonu.",
+      "image": "geleneksel-luthiyelik-ve-ud-1-303875-7257.jpg",
+      "image_url": "/images/geleneksel-luthiyelik-ve-ud-1-303875-7257.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Tarihsel Kökler: Bağdat ve İstanbul Ud Teknesinden Cremona Kemancılığına",
+      "caption": "Yaylı ve mızraplı ahşap çalgı ustalığının hikâyesi, ağaç lifini sese dönüştürme arayışının bin yıllık serüvenidir.",
+      "voice": "Yaylı ve mızraplı ahşap çalgı ustalığının hikâyesi, ağaç lifini sese dönüştürme arayışının bin yıllık serüvenidir.",
+      "image": "geleneksel-luthiyelik-ve-ud-2-330811-875c.jpg",
+      "image_url": "/images/geleneksel-luthiyelik-ve-ud-2-330811-875c.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Malzeme, Araç ve Atölye Anatomisi",
+      "caption": "Lüthiyenin tezgâhında iki aynı ağaç levha asla aynı kalınlıkta yontulmaz.",
+      "voice": "Lüthiyenin tezgâhında iki aynı ağaç levha asla aynı kalınlıkta yontulmaz.",
+      "image": "geleneksel-luthiyelik-ve-ud-3-358803-1cda.jpg",
+      "image_url": "/images/geleneksel-luthiyelik-ve-ud-3-358803-1cda.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Gelenekten Bugüne: Yapısal Eşleştirmeler",
+      "caption": "Lütiyenin avuç içi rendesiyle ses tahtasını milim milim incelterek kulağına güvenmesiyle, modern akustik mühendisliğinde kullanılan bilgisayarlı yapısal optimizasyon sistemleri arasında.",
+      "voice": "Lütiyenin avuç içi rendesiyle ses tahtasını milim milim incelterek kulağına güvenmesiyle, modern akustik mühendisliğinde kullanılan bilgisayarlı yapısal optimizasyon sistemleri arasında şaşırtıcı derecede yalın ve doğrudan bir ortak akıl vardır.",
+      "image": "geleneksel-luthiyelik-ve-ud-4-1-684162-5be9.jpg",
+      "image_url": "/images/geleneksel-luthiyelik-ve-ud-4-1-684162-5be9.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Çağdaş Sanat ve Vaka İncelemeleri",
+      "caption": "Geleneksel çalgı yapımcılığı ile modern ses fiziğinin buluşması, son yüzyılda unutulmaz çalışmaların önünü açtı: - İstanbul Ud Geleneği & Cremona Keman Ekolü: Klasik atölyelerin nesilden.",
+      "voice": "Geleneksel çalgı yapımcılığı ile modern ses fiziğinin buluşması, son yüzyılda unutulmaz çalışmaların önünü açtı.",
+      "image": "geleneksel-luthiyelik-ve-ref-scene-2-634175-b84c.jpg",
+      "image_url": "/images/geleneksel-luthiyelik-ve-ref-scene-2-634175-b84c.jpg",
+      "cta": false
+    },
+    {
+      "headline": "Craft & Code Araştırmaları",
+      "caption": "Bilgisayar ekranları bir enstrümanın titreşim modlarını saniyeler içinde görselleştirebilir.",
+      "voice": "Zanaat ve kodun kesişimindeki tüm araştırmalar Craft and Code'da. Bizi takip etmeyi unutmayın.",
+      "image": "geleneksel-luthiyelik-ve-ud-1-303875-7257.jpg",
+      "image_url": "/images/geleneksel-luthiyelik-ve-ud-1-303875-7257.jpg",
+      "cta": true
+    }
+  ]
+}

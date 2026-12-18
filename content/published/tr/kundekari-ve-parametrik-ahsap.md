@@ -1,123 +1,85 @@
 ---
 title: "Çivisiz Geometri: Selçuklu Kündekâri Zanaatı ve Robotik Ahşap Eklemleri"
-subtitle: "Konya Alâeddin ve Beyşehir Eşrefoğlu camilerindeki çivisiz, yazısız zıvana-lamba geçme ekranının; higroskopik tolerans hesabına ve 7 eksenli robotik ahşap doğramacılığına."
-summary: "Tutkal ve çivi kullanmadan ahşabın nefes almasını sağlayan zıvanalı kündekâri zanaatı; parametrik robotik ahşap strüktürleri ve tolerans algoritmalarıyla canlanıyor."
+subtitle: "Konya Alâeddin ve Beyşehir Eşrefoğlu camilerindeki çivisiz, tutkalsız zıvana-lamba geçme ustalığından; ahşaba nefes aldıran mevsimsel genleşme sırrına ve çağdaş robotik ahşap doğramacılığına."
+summary: "Tutkal ve çivi kullanmadan ahşabın kışın daralıp yazın genişlemesine güvenli yer açan kündekâri zanaatı; bugün dünyanın önde gelen mimarlık laboratuvarlarında tutkalsız robotik ahşap yapıların temelini kuruyor."
 slug: "kundekari-ve-parametrik-ahsap"
 date: "2026-11-14"
 author: "Craft&Code Araştırma Masası"
 tags: ["Ahşap Kündekâri", "Selçuklu", "Robotik Doğrama", "Parametrik Mimarlık", "Yeni Medya"]
 cover_image: "/images/kundekari-ahsap-cover.jpg"
-cover_caption: "Kavramsal Eser: Anadolu Selçuklu ceviz kündekâri yıldız geçişlerinin parametrik parçaları vektörleri ve robotik ahşap dondurmalama ile sentezi."
+cover_caption: "Kavramsal Eser: Anadolu Selçuklu ceviz kündekâri yıldız geçmelerinin yapısal eklem hatları ve robotik ahşap işlemeyle sentezi."
 cover_credit: "Görsel: Craft&Code / Yapay Zekâ & Küratöryel Konsept Tasarımı"
 draft: false
 ---
-Geleneksel ahşap işçiliğine uzaktan bakan modern bir göz, cami minberleri ve kapı kanatları üzerindeki sekizgen ve yıldızlı geometrileri çoğunlukla dekoratif bir kabartma olarak algılar. Oysa gerçek anlamıyla **hakikî kündekâri**, salt bir süsleme sanatı değil; **tutkal, demir çivi ve vida kullanmadan** yalnızca ahşabın fiziksel nem genleşmesini mühendislik hesaplarına katarak yüzyıllarca ayakta durabilen yüksek hassasiyetli bir **mekanik strüktür bilimi**dir.
+Yüzyıllar görmüş bir Selçuklu camiinin loş harimine girdiğinizde, yan tarafınızda yükselen ceviz ağacından oyulmuş dev minberin üzerindeki yıldız ve sekizgenlere uzaktan bakan pek çok kişi onları yalnızca hoş bir süsleme sanır. Oysa o koyu ceviz kanada yaklaşıp elinizi geçme çizgilerinin üzerinde usulca gezdirdiğinizde, zamanın içinden süzülen sessiz bir mühendislik harikasıyla karşılaşırsınız: **Bu koca ahşap duvarın içinde tek bir demir çivi, vida ya da yapıştırıcı tutkal yoktur — ve buna rağmen sekiz yüz yıl boyunca tek bir milimetre bile çatlamadan dimdik ayakta kalmıştır.**
 
-Anadolu kışlarının kuru soğuğu ile yazlarının sıcak nemi arasında her ahşap lif grubu sürekli enine genleşip daralır. Büyük bir ahşap levhayı tek parça çivileyip tutkallarsanız, mevsim dönüşünde iç gerilim tahtayı boydan boya çatlatır. Selçuklu ve erken Osmanlı marangozları (*neccârân*) ise bu doğa yasasıyla savaşmak yerine onu tasarıma çevirdiler: küçük çokgen **dolgu** parçalarını oluklu **kayıt** çerçevelerinin içine serbestçe yüzer şekilde kilitleyerek, malzemenin nefes almasına izin veren algoritmik bir tolerans sistemi icat ettiler. Bugün Zürih ve Lozan'daki robotik mimarlık laboratuvarları aynı çivisiz tolerans kurallarını çok eksenli ahşap frezeleme kodlarına tercüme etmektedir.
+Anadolu bozkırının dondurucu kuru kışıyla nemli baharı arasında her ağaç parçası yıl boyunca nefes alıp veren canlı bir organizma gibi şişer ve büzülür. Geniş bir ahşap levhayı demir çivilerle ya da sert tutkalla sabitlediğiniz an, mevsim döndüğünde ahşabın içindeki o muazzam gerilim tahtayı boydan boya çatlatır. Selçuklu marangozları (*neccârân*) ise tabiatın bu gücüyle kavga etmek yerine onunla anlaşma imzaladılar: Küçük geometrik parçaları oluklu çerçevelerin içine tamamen özgürce yüzer şekilde kilitleyerek ahşaba mevsimlik hareket hakkı tanıdılar. Bugün Zürih ve Lozan'daki robotik mimarlık laboratuvarları, metal vidasız ve tutkalsız dev ahşap yapılar kurarken doğrudan bu sekiz yüz yıllık çivisiz bilgeliği takip ediyor.
 
 ## 1. Tarihsel Kökler: Malatya ve Konya Minberlerinden Osmanlı Edirnekârisine
 
-Farsça "kalıpla biçimlendirmek" veya "ekleyip birleştirmek" anlamlarına gelen *kündekârî* kelimesinden doğan teknik, 12. yüzyılda Mısır (Tolunoğulları ve Fatımi ahşap oymacılığı), Suriye (Halep ve Şam) ve İran hatlarından Anadolu'ya taşınarak Selçuklu ustalığında doruğa ulaştı. 1155 tarihli **Konya Alâeddin Camii Minberi** (*Ahlatlı Mengü Berti* elinden çıkmıştır), İslam sanat tarihinde gerçek geçme tekniğinin bilinen en eski anıtsal örneklerinden biridir.
+Farsça "kalıplamak" ya da "parçaları birleştirip bütünlemek" anlamındaki *kündekârî* kökünden doğan bu teknik, 12. yüzyılda Mısır, Suriye ve İran hatlarından Anadolu'ya taşınarak Selçuklu ustalığında tartışmasız doruğuna çıktı. **1155 tarihli Konya Alâeddin Camii Minberi**, üzerindeki Ahlatlı usta **Mengü Berti** imzasıyla İslam sanat tarihinin bilinen en eski hakikî geçme başyapıtlarından biri olarak sekiz buçuk asırdır zamana direnmektedir.
 
-Anadolu'nun en saf **hakikî kündekâri** başyapıtları birbirini izleyen bir ustalık zinciri kurar: Malatya Ulu Camii, Siirt Ulu Camii, **Birgi Ulu Camii (1322)**, Ürgüp Damsa Köyü Taşkınpaşa Camii ve ahşap direkli yapısıyla benzersiz **Beyşehir Eşrefoğlu Camii (1299)**. 14. yüzyıl sonundan itibaren emek ve zaman maliyetini düşürmek için büyük tek parça ahşap üzerine oluk açılıp ince çıtalar çakılan *taklit (çakma-kabartma) kündekâri* yaygınlaştıysa da bu taklitler zamanla eğilip çatlamış; buna karşın çivisiz gerçek kündekâri minberler yedi yüz yıl sonra dahi eklem yerlerinden tek bir milimetre dağılmadan dimdik ayakta kalmıştır.
+Onun ardından Anadolu'da eşsiz bir ustalık zinciri kurulur: Malatya Ulu Camii, Siirt Ulu Camii, **Birgi Ulu Camii (1322)** ve ahşap sütunlu ormanı andıran **Beyşehir Eşrefoğlu Camii (1299)**… On dördüncü yüzyıl sonlarından itibaren emek ve süreden kazanmak uğruna tek parça büyük tahtanın üzerine çıtalar çakılan *taklit (çakma) kündekâri* yaygınlaştıysa da bu kolaycı taklitlerin pek çoğu birkaç on yıl içinde eğilip yarıldı. Gerçek, tutkalsız ve çivisiz **hakikî kündekâri** eserler ise yüzlerce kışa ve depreme rağmen parçalarını birbirine sımsıkı kilitleyerek günümüze kadar sapasağlam ulaştı.
 
 ## 2. Zıvana, Lamba ve Higroskopik Tolerans Anatomisi
 
-Bir kündekâri atölyesinde usta yalnızca marangoz değil, ağaç neminin yıllar içinde nasıl davranacağını hesaplayan bir botanik ve mekanik uzmanadır:
+Bir kündekâri ustasının atölyesinde ağaç sıradan bir kereste değil, nemle yaşayan ve yıllar süren sabırla terbiye edilmesi gereken canlı bir yoldaştır:
 
 ![Selçuklu kündekâri geçme kesiti: lamba oluklu kayıt çerçeveleri içinde mevsimsel genleşme boşluğu (delta-t) bırakılarak kilitlenen serbest yıldız dolgu paneli diyagramı](/images/kundekari-zivana-diagram.svg "Kündekâri Geçme & Tolerans Kesiti: Tutkalsız ve çivisiz yıldız dolgu geometrisi (sol) ile kayıt oluğundaki higroskopik genleşme boşluğu delta-t ve CNC takım yolu (sağ) | Görsel: Craft&Code Hesaplamalı Diyagram Arşivi")
 
-- **Ağaç Seçimi ve Kurutma Süreci:** Büyük çekme-genleşme stresini dengelemek için kündekâri ustaları sert ve lif dokusu sık türler seçer: **ceviz**, **sedir**, **abanoz**, **armut** ve **şimşir**. Kesilen keresteler doğrudan tezgâha konmaz; açık havada ve gölge sundurmalarda en az **beş ila on yıl** boyunca mevsim nemine alıştırılır.
-- **İki Ana Parça Sınıfı (*Dolgu* ve *Kayıt*):**
-  - **Dolgu (Künde / Geometrik Parçalar):** Sekiz, on veya on iki köşeli yıldızlar, bademler ve beşgenlerden oluşan küçük bloklardır. Kenarları oluklu çerçevelerin içine girebilecek şekilde iki yandan **üçgen ya da kama profiliyle inceltilir (*zıvana dili / pah*)**. Ayrıca her dolgunun lif yönü geometrik simetriye göre merkeze hizalanır.
-  - **Kayıt (İskelet Çerçeve Çubukları):** Yıldızları dışarıdan saran düz ahşap çıtalardır. Kayıtların iç kenarlarına ince **ıskarpela** (*chisel*) ve oluk rendesiyle V ya da U kesitli kanallar (**lamba / kiniş**) açılır; uçları ise birbirine **zıvana geçme** (*mortise-and-tenon*) ya da *kırlangıç kuyruğu* ile tutturulur.
-- **Sırrın Kalbi — *Mevsimsel Nefes Payı* ($\Delta t$):** Hakikî kündekâri ustası hiçbir dolgu parçasını kayıt oluğunun dibine sıfıra sıfır dayamaz ve tutkalla sabitlemez. Oluğu dolgunun dilinden yaklaşık **1,5–2,5 mm daha derin** açar. Kışın kuruyan parça birkaç mikron daralsa da oluğun dışına düşmez; yazın nem çeken parça genleşse de bu güvenlik boşluğu ($\Delta t$) içinde rahatça hareket eder ve yan kayıtları asla dışa itip patlatmaz.
+- **Ağacın Sabırlı Dinlendirilmesi:** Büyük genleşme gerilimini azaltmak için en sık dokulu ve kararlı ağaçlar —özellikle **ceviz**, **sedir**, **abanoz**, **armut** ve **şimşir**— seçilir. Kesilen tomruklar öylece hemen tezgâha konmaz; güneşten uzak gölge sundurmalarda en az **beş ila on yıl** boyunca Anadolu rüzgârında mevsimlerin nemine alıştırılarak dinlendirilir.
+- **İki Temel Yapı Taşı (*Dolgu* ve *Kayıt*):**
+  - **Yıldız ve Çokgen *Dolgu*lar:** Desenin kalbini oluşturan sekiz veya on köşeli yıldızlar, bademler ve beşgenlerdir. Her bir küçük parçanın kenarları oluğun içine girebilecek şekilde iki yandan eğimli bir **kama dili** (*zıvana dili / pah*) olarak rendelenir ve parçanın damar yönü simetriye uyumlu seçilir.
+  - **Oluklu *Kayıt* Çerçeveleri:** Yıldızları dışarıdan saran düz iskelet çıtalarıdır. Ustalar bu çıtaların iç yüzüne ince kalemler (*ıskarpela*) ile V ya da U kesitli kanallar (**lamba / kiniş**) oyar; çıtaların kesiştiği köşeleri ise birbirine ahşap zıvana kilitleriyle bağlar.
+- **Yedi Yüz Yıllık Büyük Sır — *Nefes Payı*:** Hakikî kündekâri ustası hiçbir dolgu yıldızını çerçeve oluğunun dibine sıfıra sıfır dayamaz ve asla tutkal damlatmaz. Oluk derinliğini, parçanın kenar dilinden bilinçli olarak **iki milimetre kadar daha derin** açar. Böylece kışın kuruyup büzülen ceviz yıldız oluğun içinden düşecek kadar dışarı çıkmaz; yazın yağışlı havalarda nem çekip şiştiğinde ise oluk dibindeki o boşluğa doğru kayarak rahatça genişler ve komşu ahşapları çatlatmaz!
 
 > "Tutkal ahşabın hapsidir, zıvana ise onun hürriyeti; hakikî kündekâri çiviyi reddettiği için değil, mevsimin ahşaba kattığı hareketi geometriye dahil ettiği için ölmez." -- Anadolu Ahşap Ustalığı Üzerine
 
-## 3. Gelenekselden Koda: Yapısal Karşılıklar ve Algoritmik Çeviri
+## 3. Gelenekten Bugüne: Yapısal Eşleştirmeler
 
-Selçuklu marangozunun *zıvana* derinliğini ağacın mevsimsel genleşme yüzdesine ($\Delta t$) göre hesaplayıp geometrik birleştirme kurması; bugün hesaplamalı mimarlıkta **parametrik eklem sentezi** (*Parametric Timber Joinery*) ve **çarpışmasız takım yolu planlaması** (*Toolpath Planning*) ile tamamen aynı veri yapılarını kullanır.
+Selçuklu neccârının ağacın cinsine göre milimetrik oluk boşluğu hesaplayıp parçaları tutkal kullanmadan kilitlemesi ile günümüzün tutkalsız robotik ahşap yapıları arasında baştan sona aynı **yapısal ilkeler** işler:
 
-| Geleneksel Kündekâri Unsuru | Atölyedeki Fiziksel ve Mekanik İşlevi | Koddaki / Robotik Doğramadaki Karşılığı |
+| Geleneksel Kündekâri Unsuru | Atölyedeki Fiziksel İşlevi ve Hikâyesi | Modern Robotik Doğramadaki Yapısal Karşılığı |
 | :--- | :--- | :--- |
-| *Hakikî Geçme* (Tutkalsız Birleştirme) | Parçaların sökülebilir, tek tek değiştirilebilir modüler bütünlük kurması. | Topolojik kenetlenme kısıtı (`interlocking_constraint`) ve sökülebilir ağaç grafiği |
-| *Kayıt* İskelet Ağı (*Çerçeve*) | Desenin ana çizgilerini taşır ve tüm dolgu bloklarını kafes gibi birbirine kilitler. | Kenar çerçeve grafı (`dual_frame_edges`) ve açısal düğüm bağlantıları |
-| Yıldız / Badem *Dolgu* Elemanları | Kayıt oluklarının içinde yüzen, lif yönü hizalanmış geometrik paneller. | Parametrik çokgen hücreleri ve lokal lif yönelimi vektörü (`grain_vector`) |
-| *Lamba* (Kiniş) Oluk Derinliği | Dolgunun kenar dilini sararak düzlem dışına fırlamasını engeller. | Boolean çıkarma geometrisi (`channel_cut = panel_offset - depth`) |
-| *Mevsimsel Genleşme Payı* ($\Delta t$) | Nem artışında şişen ceviz veya sedirin komşu kayıtları çatlatmasını önler. | Higroskopik tolerans katsayısı (`tolerance_mm = width * moisture_coeff`) |
-| Pahlı Kenar Açısı (*Zıvana Dili*) | İki komşu kaydın 22,5° veya 36° açıyla birbirine tam öpüşmesini sağlar. | Çok eksenli CNC freze eğim açısı (**5/7-eksen tool normal vector**) |
-| Kereste Lif Yönü (*Su Yönü*) | Keski ve frezenin lifi yarmadan temiz yüzey bırakması için kesim yönü tercihi. | Takım yolu yönü ile lif vektörü hizalaması (`climb vs. conventional milling`) |
+| **Hakikî Geçme** (Tutkalsız Birleştirme) | Yüzyıllar sonra bile tek tek hasarlı parçanın sağlam yerlere zarar vermeden çıkarılabilmesi. | Parçaların sökülebilir modüler bütünlüğü ve mekanik kilitleme düzeni. |
+| **Kayıt** İskelet Çerçeveleri | Deseni taşır ve tüm serbest yıldızları tek bir çatı altında sabitler. | Yük dağılımını yöneten ana kenar çerçeve ağı ve köşe düğümleri. |
+| Yıldız ve Badem **Dolgu** Parçaları | Çerçeve içinde yüzen, lif yönü özenle hizalanmış geometrik ahşap modüller. | Her biri kendi yönelim bilgisine sahip parametrik çokgen bileşenler. |
+| **Lamba** (Kiniş) Oluk Kanalları | Dolgunun kenarını sımsıkı kavrayıp dışarı fırlamasını önleyen ahşap kanal. | Parçaların birbirine geçmesini sağlayan hassas yuva kesim geometrisi. |
+| **Mevsimsel Nefes Payı** | Nemle şişen ceviz parçanın komşu çıtaları itip parçalamasını engelleyen gizli boşluk. | Malzemenin iklimle değişen boyutlarına göre otomatik ayarlanan güvenlik payı. |
+| Eğimli **Zıvana Dili** Açıları | Kayıtların keskin köşelerde birbirini sıfır aralıkla öpmesini sağlayan açılı kesim. | Çok eksenli ahşap freze robotunun eğimli kesim açısı ayarı. |
+| Kerestenin **Lif (Su) Yönü** | Keskinin lifi yarıp parçalamadan pürüzsüz yüzey çıkarması için seçilen kesim yönü. | Kesici ucun ahşap damarına zarar vermeyecek biçimde yönlendirilmesi. |
 
-:::bridge Zanaattan Koda Köprü
-Geleneksel marangoz elindeki kumpasla ceviz bloğun enini ölçüp rutubet oranına göre oluğa `1.8 mm` boşluk bıraktığında, **anizotropik higroskopik deformasyon denklemini** çözer: Ahşap boyuna (lif yönünde) neredeyse hiç uzamazken, teğetsel yönde bağıl nemdeki her %1 değişimde eninin belirli bir katsayısı kadar şişer. Parametrik yazılımlar her bir yıldız paneli için bu formülü otomatik hesaplayıp **6 veya 7 eksenli robotik freze uçlarının** açacağı oluk derinliklerini dinamik olarak ayarladığında, 13. yüzyıl Konya minber ustalığı çağdaş robotik ahşap mimarisine dönüşür.
+:::bridge Zanaattan Tasarıma Yapısal Köprü
+Ahşap boyuna neredeyse hiç uzamaz; ama havadaki nem her değiştiğinde enine doğru hissedilir biçimde şişer veya çekilir. Selçuklu ustası ceviz bir yıldızı çerçeveye yerleştirirken elindeki ölçüyle tam bu şişme payını hesaba katar ve oluğun içinde görünmez bir **genleşme boşluğu** bırakır. Bugün Zürih ve Lozan'daki robotik kesim kolları da her bir modül için önce ağacın cinsine bakıp o boşluğu hesaplar, sonra olukları milimetrik olarak açar — yani yüzlerce yıllık minber zanaatı modern mimarlık tezgâhında yeniden nefes alır.
 :::
 
-Aşağıdaki Python kodu, belirli bir ağaç türü (ceviz, sedir, meşe) ve mevsimsel nem farkı için gereken **lamba oluk boşluğu (`compute_hygroscopic_clearance`)** toleransını hesaplar ve robotik CNC freze kolu için çokgen eklem pah açılarını üretir.
+Bunu gözünüzde canlandırmak için eski bir tren rayını düşünün. Demir rayları yazın sıcağında birbirine sıfır aralıkla uç uca kaynaklarsanız, güneş rayları ısıtıp uzattığında koca demir yolları yılankavi biçimde kıvrılıp bükülür. Bu yüzden mühendisler iki ray arasında daima küçük bir genleşme aralığı bırakırlar; tren geçerken duyduğumuz o meşhur *"tık-tak, tık-tak"* sesi işte o akıllı boşluğun sesidir.
 
-```python title="Kündekâri Higroskopik Tolerans ve Robotik Zıvana Geometri Üreticisi"
-# Craft&Code — Selçuklu Kündekâri Tolerans Hesabı & 7-Eksen Eklem Üretimi
-import math
+Kündekâri ustasının açtığı iki milimetrelik gizli **lamba boşluğu**, ahşap mimarinin tren rayı boşluğudur. Usta ahşabı zorla durdurmaya çalışmaz; ona "kışın biraz çekilebilirsin, yazın biraz şişebilirsin, evinin içinde serbestsin" der. Bir cami kapısındaki üç yüz küçük parçanın her biri kendi odasının içinde sessizce nefes alır ve bütün yapı yüzyıllar boyunca sağlam kalır.
 
-WOOD_TANGENTIAL_SHRINKAGE = {
-    "Ceviz (Walnut)": 0.0026,   # Her %1 bagil nem degisiminde boyutsal genlesme katsayisi
-    "Sedir (Cedar)":  0.0018,
-    "Mese (Oak)":     0.0034,
-}
-
-def compute_hygroscopic_clearance(panel_span_mm, wood_species, delta_humidity_pct=18.0):
-    """Mevsimsel nem farkina gore kayıt lamba olugundaki guvenlik boslugunu (delta-t) hesaplar."""
-    coeff = WOOD_TANGENTIAL_SHRINKAGE[wood_species]
-    max_expansion = panel_span_mm * coeff * (delta_humidity_pct / 5.0)
-    safety_margin = 0.65  # Ahşap tozu ve yuzey puruzu icin minimum hareket payi
-    return round(max_expansion + safety_margin, 2)
-
-def generate_kundekari_joint_spec(arms=8, outer_radius_mm=140.0, wood_species="Ceviz (Walnut)"):
-    """8 veya 10 koseli yildiz dolgular icin zivana acisini ve oluk derinligini cikarir."""
-    miter_angle_deg = round(180.0 / (arms * 2), 2)
-    clearance = compute_hygroscopic_clearance(outer_radius_mm, wood_species)
-    tongue_depth_mm = 7.5
-    groove_depth_mm = round(tongue_depth_mm + clearance, 2)
-
-    nodes = []
-    for k in range(arms * 2):
-        angle = k * math.pi / arms
-        rad = outer_radius_mm if k % 2 == 0 else outer_radius_mm * 0.54
-        nodes.append((round(rad * math.cos(angle), 2), round(rad * math.sin(angle), 2)))
-
-    return {
-        "wood": wood_species,
-        "miter_bevel_deg": miter_angle_deg,
-        "tongue_depth_mm": tongue_depth_mm,
-        "groove_depth_mm": groove_depth_mm,
-        "hygroscopic_gap_mm": clearance,
-        "bevel_vertices": nodes,
-    }
-```
-
-Görüldüğü üzere `groove_depth_mm = tongue_depth_mm + clearance` ilişkisi; eski ustaların hiçbir zaman yazılı formüle dökmediği ancak yüzlerce cami kapısını çatlamaktan kurtaran sözlü kuralın doğrudan geometrik tanımıdır.
+Üstelik bu sistem kusursuz bir onarım kolaylığı sunar. Yüzyıl sonra o yüzlerce yıldızdan yalnızca biri kırılsa ya da çürüse, tutkalsız geçmeler sayesinde çerçeve çözülür, yalnız o tek parça yenilenir ve kapı ömrüne kaldığı yerden devam eder. Günümüzün sökülebilir ve sürdürülebilir ahşap yapı tasarımları da işte tam bu kadim "onarılabilir modül" fikrinin peşinden koşuyor.
 
 ## 4. Çağdaş Sanat, Laboratuvar ve Vaka İncelemeleri
 
-Tutkalsız ve çivisiz ahşap birleştirme teknolojisi, bugün dünyanın önde gelen mimarlık araştırma merkezlerinde düşük karbonlu dev strüktürlerin inşasında anahtar rol oynamaktadır.
+Çivisiz ahşap birleştirme sanatı bugün dünyanın önde gelen mimarlık enstitülerinde çevre dostu büyük açıklıklı yapıların inşasına ilham veriyor.
 
 ### Vaka 1: Konya Alâeddin & Beyşehir Eşrefoğlu Camii Minberleri (12.–13. Yüzyıl)
-Anadolu'nun en yüksek rakımlı sert kara iklimine sahip Konya ve Beyşehir havzasında kışın dondurucu kuruluğu ile göl kaynaklı nem arasındaki dev salınıma rağmen 1155 tarihli **Alâeddin Camii Minberi** ve 1299 tarihli **Eşrefoğlu Camii** doğrama unsurları, tam 700–850 yıldır yapısal bütünlüğünü korumaktadır. Yakın dönem konservasyon taramaları, bu dayanıklılığın arkasında her bir minber kanadında üç yüzü aşkın ayrı ayrı kesilmiş ahşap modülün birbirine tutkal sürmeden zıvana ve lamba kanallarıyla serbestçe kilitlenmiş olmasının yattığını belgelemektedir.
+Anadolu'nun kışları kuru ve dondurucu, baharları serin ve göl nemli Konya-Beyşehir havzasında 1155 tarihli **Alâeddin Camii Minberi** ile 1299 tarihli **Eşrefoğlu Camii** doğrama kanatları, sekiz yüzyılı aşkın süredir dağılmadan duruyor. Yakın dönem restorasyon incelemeleri, her minber kanadında üç yüzü aşkın ayrı ayrı yontulmuş ceviz ve sedir parçasının tek damla tutkal değmeden lamba olukları içinde özgürce kilitlendiğini doğrulayarak ustaların mühendislik dehasını bir kez daha belgeledi.
 
 ### Vaka 2: Gramazio Kohler Research (ETH Zürih) — *Robotik Ahşap Eklemleri* (2012–2023)
-Zürih Federal Teknoloji Enstitüsü (**ETH Zürih**) bünyesindeki *Gramazio Kohler Research* grubu, robotik kollar kullanarak karmaşık ahşap kafes strüktürleri otomatikleştiren çığır açıcı projelere imza attı. 6 ve 7 eksenli CNC kesici uçlarla donatılmış robotlar, insan elinin keskiyle açtığı karmaşık açılı *zıvana* ve *kırlangıç kuyruğu* geçmelerini doğrudan parametrik CAD dosyasından okuyarak keresteye milimetrik hassasiyetle işler; böylece metal bağlantı cıvatasına hiç ihtiyaç duymayan hafif ahşap kubbeler ve pavyonlar ortaya çıkar.
+İsviçre'deki **ETH Zürih** üniversitesinde çalışmalarını sürdüren *Gramazio Kohler Research* ekibi, robotik freze kollarını kullanarak karmaşık açılı ahşap birleşimleri yeniden yorumladı. Altı ve yedi eksenli kesici kollara bağlanan dijital modeller, insan elinin keskiyle açtığı açılı zıvana ve kırlangıç kuyruğu geçmeleri ahşap kirişlere doğrudan işleyerek tek bir metal cıvata kullanmadan taşıyıcı ahşap pavyonlar ve kafes kubbeler inşa ediyor.
 
-### Vaka 3: IBOIS (EPFL Lozan, Yves Weinand) — *Wood-to-Wood Integral Timber Joints* (2014–Günümüz)
-Lozan Federal Teknoloji Enstitüsü (**EPFL**) Ahşap Yapılar Laboratuvarı *IBOIS*, Prof. Yves Weinand liderliğinde geliştirdiği **tutkalsız katlı plak ahşap eklemler** (*Integral Mechanical Attachment*) ile geleneksel Japon ve Selçuklu geçme zanaatlarını modern yapı mühendisliğiyle birleştirdi. Araştırmacılar, geleneksel geçme açılarını sonlu elemanlar (FEA) yük simülasyonlarıyla optimize ederek vidaya ya da epoksi tutkala ihtiyaç duymadan tonlarca çatı yükü taşıyabilen dev ahşap kemerler inşa etti — ki çalışma mantığı doğrudan Anadolu'nun *kündekâri* zıvana felsefesinin mühendislik uzantısıdır.
+### Vaka 3: IBOIS (EPFL Lozan, Yves Weinand) — *Tutkalsız Ahşap Yapılar* (2014–Günümüz)
+Lozan'daki **EPFL** Ahşap Yapılar Laboratuvarı *IBOIS*, Prof. Yves Weinand önderliğinde geliştirdiği tutkalsız mekanik ahşap eklemlerle, geleneksel geçme zanaatlarını modern yapı mühendisliğiyle buluşturdu. Geçme açılarını yük simülasyonlarıyla dengeleyen araştırmacılar, epoksi veya çelik plakalara ihtiyaç duymadan tonlarca çatı ağırlığı taşıyan zarif ahşap kabuklar ortaya çıkardı; kökü doğrudan Selçuklu neccârlarının felsefesine dayanan canlı bir mimarlık dili doğdu.
 
 ## 5. Eleştirel Sentez: Zanaatın Direnci ve Kodun Sınırı
 
-7 eksenli bir CNC freze robotu saniyeler içinde on altı açılı kusursuz bir kündekâri yıldız eklemi oyabilir. Ancak robotik bıçak tek başına kerestenin içinde gizlenen bir budak düğümünü, bir yıl önce ağacın kuzey yüzünde büyümüş sık halkaların sertliğini veya keskinin ahşap lifini ayırırken çıkardığı o tok tıkırtıyı sezgisel olarak duyamaz.
+Yedi eksenli bir ahşap işleme robotu saniyeler içinde on altı açılı kusursuz bir kündekâri yıldızı kesebilir. Fakat robotik bıçak, ceviz kerestesinin derininde gizlenen küçücük bir budak düğümünün direncini, ağacın kuzey yüzünde büyümüş sık halkaların karakterini ya da ıskarpelanın lifleri temizlerken çıkardığı o tok sesi duymaz.
 
-Kündekâri bize modern yazılım ve mimarlık kültürü için son derece hayati bir ders verir: **Mükemmel tasarım malzemeyi donduran ve hapseden değil; onun zamanla değişen hareketine güvenli bir alan açan esnek bir geometridir.** Kod ile zanaat omuz omuza verdiğinde ortaya ne tekdüze fabrikasyon ürünler ne de sadece müzelere hapsolmuş geçmiş objeleri çıkar; nefes alan, yaşayan bir strüktür kültürü doğar.
+Kündekâri bize modern tasarım ve mühendislik dünyası için paha biçilmez bir yaşam dersi bırakır: **Gerçek dayanıklılık, maddeyi katı kurallarla dondurup hapsetmek değil; onun zamanla değişen tabiatına akıllı ve güvenli bir hareket alanı açmaktır.** Robotik hassasiyet bu alçakgönüllü bilgeliği dinlediğinde, ortaya ne ruhsuz fabrika ürünleri ne de müze vitrinlerine hapsolmuş eski hatıralar çıkar; aksine yüzyıllarca nefes alan yapılar doğar.
 
 :::curatorial Küratöryel Not
-On üçüncü yüzyılda Beyşehir'de ceviz bloğu oluğa tutkal sürmeden kilitleyen neccâr ustası ile bugün Zürih laboratuvarında `hygroscopic_gap_mm` payını hesaplayarak robotik uç açısını programlayan araştırmacı aynı hakikati savunur: **Gerçek kalıcılık maddenin hareketini yasaklamakla değil, o harekete akıllı bir yuva tasarlamakla mümkündür.**
+On üçüncü yüzyılda Beyşehir'de ceviz yıldızı oluğa tutkal sürmeden yerleştiren Selçuklu ustası ile bugün Zürih'te robotik kesim ucuna genleşme payı veren araştırmacı aynı derin hakikati paylaşır: **Kalıcı güzellik, maddenin hareketini yasaklamakla değil, o harekete bilgece bir yuva tasarlamakla kurulur.**
 :::
 
 ---

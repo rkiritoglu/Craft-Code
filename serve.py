@@ -24,7 +24,13 @@ from pathlib import Path
 from build import BASE_PATH, build_site, html_to_markdown
 from content_generator import dismiss_proposal, generate_topic_draft, refresh_proposals
 from image_generator import generate_topic_images, save_uploaded_image
-from shorts_generator import get_shorts_storyboard, render_shorts_video, save_shorts_storyboard
+from shorts_generator import (
+    get_shorts_storyboard,
+    list_voice_presets,
+    render_shorts_video,
+    save_shorts_storyboard,
+    synthesize_voice_preview,
+)
 
 ROOT_DIR = Path(__file__).resolve().parent
 DIST_DIR = ROOT_DIR / "dist"
@@ -32,7 +38,7 @@ CONTENT_DIR = ROOT_DIR / "content"
 PUBLIC_DIR = ROOT_DIR / "public"
 IMAGES_DIR = PUBLIC_DIR / "images"
 VIDEOS_DIR = PUBLIC_DIR / "videos"
-STUDIO_API_VERSION = 3
+STUDIO_API_VERSION = 4
 SERVE_FILE_MTIME = int(Path(__file__).resolve().stat().st_mtime)
 
 class CraftCodeHandler(http.server.SimpleHTTPRequestHandler):
@@ -351,16 +357,35 @@ class CraftCodeHandler(http.server.SimpleHTTPRequestHandler):
                     raise ValueError("Slug parameter missing")
                 category = data.get('category', '')
                 scenes = data.get('scenes')
-                saved = save_shorts_storyboard(slug, category, scenes)
+                voice_id = data.get('voice_id')
+                saved = save_shorts_storyboard(slug, category, scenes, voice_id=voice_id)
                 self._send_json(200, {"ok": True, **saved})
-                print(f"  🎞️ Saved Shorts storyboard: {slug} ({len(saved['scenes'])} scenes)")
+                print(f"  🎞️ Saved Shorts storyboard: {slug} ({len(saved['scenes'])} scenes, voice={saved.get('voice_id')})")
                 return
             except Exception as e:
                 print(f"  ❌ Error saving Shorts storyboard: {e}")
                 self._send_json(500, {"ok": False, "error": str(e)})
                 return
 
-        # 4d. Studio: Generate YouTube Shorts Video (Supports Custom Storyboard & SEO)
+        # 4c-bis. Studio: Live Voice Preset Preview (MP3 audio bytes in memory)
+        if self.path == '/api/studio/preview-voice':
+            try:
+                data = self._read_json_body()
+                voice_id = data.get('voice_id')
+                sample_text = data.get('text', '')
+                audio_bytes = synthesize_voice_preview(voice_id=voice_id, sample_text=sample_text)
+                self.send_response(200)
+                self.send_header('Content-Type', 'audio/mpeg')
+                self.send_header('Content-Length', str(len(audio_bytes)))
+                self.end_headers()
+                self.wfile.write(audio_bytes)
+                return
+            except Exception as e:
+                print(f"  ❌ Error previewing voice: {e}")
+                self._send_json(500, {"ok": False, "error": str(e)})
+                return
+
+        # 4d. Studio: Generate YouTube Shorts Video (Supports Custom Storyboard, Voice & SEO)
         if self.path == '/api/studio/generate-shorts':
             try:
                 data = self._read_json_body()
@@ -374,6 +399,7 @@ class CraftCodeHandler(http.server.SimpleHTTPRequestHandler):
                     custom_category=data.get('category'),
                     custom_youtube_title=data.get('youtube_title'),
                     custom_youtube_description=data.get('youtube_description'),
+                    custom_voice_id=data.get('voice_id'),
                 )
                 build_site(include_drafts=True)
 

@@ -1,7 +1,7 @@
 ---
 title: "Parametric Faience: Seljuk Girih Geometry and Robotic Clay Fabrication"
-subtitle: "From hand-beveled turquoise and cobalt ceramic tesserae across Anatolian Seljuk portals and the Topkapı Scroll to quasicrystal golden-ratio subdivision and 3D robotic clay facades."
-summary: "Five centuries before Penrose tilings, Anatolian Seljuk tilemasters invented non-periodic quasicrystalline geometry using five hidden girih polygon modules—a mathematical syntax now reborn in recursive fabrication scripts and 3D-printed architectural clay."
+subtitle: "From hand-beveled turquoise and cobalt ceramic tesserae across Konya and Sivas portals and the Topkapı Scroll to quasicrystalline star tessellations and 3D-printed architectural clay."
+summary: "Five centuries before Penrose tilings, Anatolian Seljuk tilemasters invented non-periodic quasicrystalline geometry using five hidden girih polygon templates—a living spatial grammar now reborn inside 3D-printed architectural clay facades."
 slug: "selcuklu-cini-ve-3d-baski"
 date: "2026-11-14"
 author: "Craft&Code Editorial Desk"
@@ -11,123 +11,78 @@ cover_caption: "Conceptual Synthesis: Anatolian Seljuk turquoise and cobalt mosa
 cover_credit: "Visual: Craft&Code / AI & Curatorial Concept Synthesis"
 draft: false
 ---
-Gaze upward inside a thirteenth-century Anatolian Seljuk madrasa dome in Konya or across a monumental carved stone portal in Sivas, and your eye is first arrested by radiant turquoise, midnight cobalt, and eggplant manganese glazes. Yet beneath the chromatic brilliance lies an even deeper intellectual astonishment: **unbroken planar geometric discipline**. Ten-pointed, twelve-pointed, and eight-pointed star rosettes interlock seamlessly across curved masonry drums and towering portals without forced distortion or dead seams—not through freehand decoration, but through an exacting system of **polygon templates, compass arcs, and combinatorial rules**.
+Step inside the hushed stone courtyard of Konya's Karatay Madrasa and tilt your gaze toward the vaulted dome overhead. First comes color—luminous turquoise, deep midnight cobalt, and aubergine violet shimmering as if sky fragments settled quietly into masonry. Seconds later, a deeper wonder awakens inside your eyes: swirling ten-pointed and twelve-pointed stars wrap up the narrowing circular drum seamlessly without wrinkled seams, broken gaps, or warped corners.
 
-Five hundred years before modern physics formalized aperiodic quasicrystal tilings in the 1970s, master *nakkaş* draftsmen and tile-cutters across Anatolia, Iran, and Central Asia had already encoded self-similar golden-ratio subdivision into lime mortar and glazed fritware. Today, computational architects and robotic fabrication studios feed those identical spatial laws into recursive algorithms driving multi-axis clay extruders.
+That serene spatial grip never came from loose freehand ornament. Five hundred years before modern physics named **non-periodic quasicrystal tilings** in the 1970s, Seljuk draftsmen and ceramic cutters across Anatolia and Iran solved non-repeating symmetry directly on stone scaffolds using dividers, straightedges, and five wooden or stone templates. Today, six-axis robotic clay extruders sculpt shimmering contemporary building skins guided by that exact same structural intuition.
 
 ## 1. Historical Roots: From Konya Capitals to Kubadabad and Sivas Guilds
 
-Seljuk architectural ceramic art emerged in eleventh-century Khorasan and Nishapur—evolving from exposed structural brick bonds into richly glazed turquoise reliefs—before reaching an apex of polychrome complexity under the **Anatolian Seljuk Sultanate** during the twelfth and thirteenth centuries. With Konya flourishing as an imperial center of craftsmanship, ceramic tilework ceased to behave merely as skin and merged structurally into masonry architecture.
+Seljuk ceramic architecture blossomed first across eleventh-century Khorasan and Nishapur—evolving from structural brick patterns into bright turquoise reliefs—before ascending to unmatched brilliance under the **Anatolian Seljuk Sultanate** during the twelfth and thirteenth centuries. With Konya thriving as an imperial cradle of geometry, glazed faience fused tightly with structural stone architecture itself.
 
-Surviving monuments attest to breathtaking workshop mastery: inside Konya's **Karatay Madrasa** (1251), gleaming cut-tile stars sweep upward across the central dome like an abstracted celestial planetarium; at **Sırçalı Madrasa** (1242) and **İnce Minareli Madrasa**, alternating glazed bricks and hand-beveled mosaics choreograph shifting shadows throughout the day. Excavations along Lake Beyşehir at the **Kubadabad Palace** (1236) uncovered star-and-cross *luster* and *underglaze* wall revetments framing courtly sirens, sphinxes, and double-headed Seljuk eagles cleanly inside interlocking octagonal grids.
+Enduring monuments read like carved architectural treatises: inside Konya's **Karatay Madrasa** (1251), gleaming cut-tile stars crown the dome like a celestial map; along **Sırçalı** (1242) and **İnce Minareli Madrasas**, beveled tiles choreograph crisp shadows rotating hour by hour; while excavations beside Lake Beyşehir at the **Kubadabad Palace** (1236) unveiled dazzling star-and-cross underglaze wall panels locking royal court figures, sirens, and double-headed eagles gently inside strict octagonal grids.
 
-Equally extraordinary was how this knowledge traveled across generations. Rather than prose treatises or numerical coordinate tables, master ateliers guarded secrets inside folded **parchment workshop scrolls**. The supreme surviving document—preserved in Istanbul and studied globally as the **Topkapı Scroll** (late fifteenth century)—stretches nearly thirty meters yet contains zero explanatory text: solely faint un-inked dry-point compass lines (*kör pergâr*) and colored strapwork polygons encoding **girih** tessellations from memory.
+Equally extraordinary was how builders carried geometric wisdom across centuries. Rather than thick prose textbooks, master ateliers entrusted architectural secrets to folded **parchment workshop scrolls**. The supreme survivor—housed today in Istanbul's palace library as the **Topkapı Scroll** (late fifteenth century)—stretches twenty-nine meters without one written explanation or number: solely faint dry-point compass indentations (*kör pergâr*) laced with red and black geometric **girih** strapwork, humming silently like musical notation waiting to be read by trained eyes.
 
 ## 2. Materials, Kiln Chemistry, and Mosaic Cutting Anatomy
 
-Unlike modern stamped rectangular ceramics, traditional Seljuk *çini mozaik* (cut-tile mosaic) fuses specialized body paste, heavy metal kiln glazing, and laborious individual bevel carving:
+Unlike stamped modern bathroom ceramics, classical Seljuk *çini mozaik* (cut-tile mosaic) fused custom quartz paste, geological kiln oxides, and painstaking hand chiseling:
 
 ![Architectural conservation detail of 13th-century Anatolian Seljuk mosaic tilework showing hand-beveled turquoise, cobalt blue, and manganese glazed star tesserae set in carved Konya limestone](/images/selcuklu-cini-girih-mozaik.jpg "Anatolian Cut-Tile Mosaic: Hand-cut turquoise, cobalt, and manganese-black glazed ceramic tesserae locked into gypsum mortar beside carved Konya limestone | Visual: Craft&Code Documentary Craft Archive")
 
-- **High-Quartz Fritware Body (*Bünye*):** Traditional architectural *çini* relies not on standard terracotta clay alone, but on an engineered **stone-paste (fritware)** recipe combining 70–80% finely pulverized white quartz sand with crushed glass frit and small plastic white clay proportions—suppressing kiln warpage and granting vibrant luminous translucency beneath glazes.
-- **Mineral Oxide Glazes & Reduction Chromatics:** The canonical Seljuk triad traces geological pigments directly through kiln firing:
-  - **Turquoise (*Firuze*):** Alkaline sodium glaze spiced with **copper oxide (CuO)** yielding luminous sky azure inside clean oxidizing atmospheres.
-  - **Cobalt Navy:** Imported Persian **cobalt oxide (CoO)** firing deep velvety blue under glass melt.
-  - **Aubergine Black:** **Manganese oxide (MnO₂)** paired with iron tints delivering sharp geometric outline contrast.
-- **Hand-Beveled Tesserae (*Kesme Çini*):** After wide single-color sheets emerge glazed from the kiln, craftsmen trace paper templates onto cured glass surfaces and chip individual stars, almonds, and pentagons cleanly using hammers and iron files. Crucially, each rear edge is **chamfered inward**, creating an open V-shaped pocket behind paper-thin surface joints so wet lime-gypsum mortar locks pieces mechanically from behind while leaving crisp razor seams across the facade.
-- **The Five *Girih* Tiles:** Derived from the Persian word for "knot," **Girih** construction rests on just five equilateral modular polygons—decagon, elongated hexagon, bowtie, rhombus, and regular pentagon—each incised with midpoint strapwork intersections. Simply tiling those five physical molds side-by-side generates infinite continuous star patterns effortlessly across curved masonry.
+- **High-Quartz Stone-Paste (*Bünye*):** Ordinary river pottery clay warps badly when fired into broad slabs. Seljuk masters engineered **fritware** blends mixing nearly three-quarters pulverized white quartz sand with crushed glass frit and gentle plastic clay, keeping slabs dead-flat in fierce heat while giving glazes deep glass-like glow.
+- **Three Mineral Oxides of Earth & Flame:** Konya's iconic triad draws its depth straight from mined metals and kiln oxygen. **Copper oxide** gleams sky **turquoise** in clean oxidizing drafts; Persian **cobalt oxide** melts deep **midnight blue**; **manganese and iron oxides** forge sharp **eggplant-black** contour borders defining every star arm.
+- **Hand-Beveled Tesserae (*Kesme Çini*):** Once glowing monochrome slabs emerge from the kiln, patient hand cutting begins. Artisans lay templates atop glass faces, chipping stars, almonds, and darts individually using small hammers and files. Each rear side receives an **inward angled bevel** so lime-gypsum mortar locks behind pieces invisibly—allowing crisp front glazes to kiss edge-to-edge along paper-thin joints.
+- **Five Hidden *Girih* Tiles:** Named after the Persian word for "knot," **girih** craftsmanship organizes round five simple equilateral shapes: decagon, elongated hexagon, bowtie, rhombus, and pentagon. Incised with continuous lines crossing each edge midpoint at fixed angles, these five humble tiles link automatically into infinite unbroken star symphonies.
 
 > "Within these scrolls lies a quiet miracle: lay five standardized geometric stones side-by-side into wet mortar, and an endless non-repeating spatial symphony computes itself." -- On the Topkapı Scroll & Lu-Steinhardt Discovery
 
-## 3. Craft to Code: Structural Correspondences & Algorithmic Translation
+## 3. From Tradition to Digital Craft: Structural Mappings
 
-Viewed computationally, a medieval tile master subdividing parchment *girih* templates executes **recursive L-systems**, **quasicrystalline matching rules**, and **multi-layer toolpath extrusion** natively in physical craft media.
+Watching a thirteenth-century master divide parchment lines with blunt compass points might seem distant from contemporary robotic clay printing—yet side by side, both crafts rely on one astonishingly clear set of **structural rules**:
 
-| Traditional Seljuk Tile Element | Physical Role in the Kiln & Portal Workshop | Equivalent Construct in Code & Fabrication |
+| Traditional Seljuk Tile Element | Physical Role & Story on the Scaffold | Structural Parallel in Digital Architecture & Robotics |
 | :--- | :--- | :--- |
-| Five Canonical *Girih* Polygons | Eliminates global coordinate calculations when covering arbitrary dome spans. | Modular polygon dictionary (`GirihTile`) with shared edge length |
-| Faint Dry-Point Compass Inflation (*Kör Pergâr*) | Breaks giant template polygons smoothly into finer scaled stars within stars. | **Recursive self-similar subdivision** using Golden Ratio $\phi$ |
-| Midpoint Strapwork Angles (*Girih* Knots) | Guarantees adjoining stone/clay cuts weave continuous lines across tile seams. | Edge matching rules & local angular continuity invariants |
-| Hand-Beveled Rear Chamfer Angles | Anchors tesserae into mortar while wrapping compound spherical vault curves. | 5-axis surface-normal oriented toolpath angles (`tool_normal` vector) |
-| Quartz-Frit Clay Paste Plasticity | Prevents slump or kiln cracking under heavy geometric cantilever overhangs. | Rheological paste extrusion pressure & bead height (`E_flow` rate) |
-| Radial Curvature Compression on Domes | Maps flat parchment star drafts cleanly onto hemispherical vault geometry. | Conformal UV surface projection & geodesic tiling solvers |
-| Kiln Oxide Firing Curves (~1000°C) | Fuses copper and cobalt mineral suspensions into crack-resistant silicate glass. | Thermal firing schedule & shrinkage tolerance compensation |
+| Five Modular **Girih** Polygons | Enables rich star complexity using five trusty shapes without frantic measuring. | Compact modular building-block library generating endless surfaces reliably. |
+| Nested **Blind-Compass** Scaling | Houses smaller secondary stars tucked naturally inside larger polygonal frames. | Self-similar nested subdivision cascading harmonious detail across scales. |
+| Midpoint Strapwork Lines | Ensures lines enter and exit neighboring edges seamlessly without dead ends. | Local edge-matching rules enforcing unbroken spatial continuity everywhere. |
+| Hand-Beveled Rear **Chamfer** | Locks fragile tiles tightly into mortar along sweeping curved domes. | Tilting robotic fabrication heads cleanly to match curved surface angles. |
+| High-Quartz Clay Paste | Resists slumping under gravity before firing sets crisp edges permanently. | Balancing soft clay viscosity and layer thickness inside 3D extruders. |
+| Flat Scroll to Curved Dome Shift | Gently tightens tile angles upward so patterns never pinch along hemispherical tops. | Adapting flat planar drawings cleanly across curved 3D shells. |
+| Firing Curve Discipline | Vitrifies mineral oxides cleanly into timeless glass armor against weathering. | Co-ordinating thermal expansion and firing schedules across composite pieces. |
 
-:::bridge Craft-to-Code Bridge
-When a Seljuk master places smaller *girih* polygons recursively inside a parent decagon—scaling consecutive pattern generations strictly by the golden ratio $\phi = (1 + \sqrt{5}) / 2 \approx 1.618$—the craftsman executes an **aperiodic self-similar inflation algorithm**. Translating those exact subdivided vertex rings directly into incremental clay **G-Code** transforms a thirteenth-century parchment rule seamlessly into modular 3D-printed architectural ceramics.
+:::bridge Structural Craft Bridge
+Whenever a Seljuk master nests five smaller *girih* templates snugly inside one giant decagon on parchment—and repeats that nested subdivision down one gentler step—the builder sets off an endless cascade of symmetry that never mechanically repeats itself. Modern architectural studios feed that exact nested assembly logic straight into robotic clay extruders, turning flat heritage tiles into breathing three-dimensional ceramic architecture.
 :::
 
-The annotated Python excerpt below synthesizes both phases cleanly: constructing self-similar golden-ratio *girih* star vertices before exporting layered extrusion paths ready for a robotic clay printer.
+Imagine dumping five differently shaped wooden jigsaw pieces onto a studio table. Ordinary square tiles lock you into predictable bathroom checkerboards; within three rows, your eye predicts everything ahead. The secret inside *girih* templates lies in thin red lines crossing the midpoint of every wooden side. Line any two shapes flush together, and lines leap across borders into swooping stars without a single gap.
 
-```python title="Seljuk Girih Golden Ratio Subdivision & Robotic Clay G-Code"
-# Craft&Code — Quasicrystal Girih Subdivision & 3D Ceramic Extrusion Output
-import math
+Better still, masters worked across multiple scales at once. Tuck tiny pentagons and bowties inside one giant outer star frame, and stepping closer reveals whole miniature universes blossoming inside broad star shoulders—echoing leaf veins or snowflake crystals in nature.
 
-PHI = (1.0 + math.sqrt(5.0)) / 2.0  # Golden ratio embedded across Seljuk girih craft
+When contemporary studios print curved ceramic walls in Amsterdam or California today, robotic heads trace those very same modular star families layer upon wet clay layer, sculpting light and breeze across urban facades.
 
-def girih_star_ribbon(center, radius, arms=10):
-    """Computes vertex nodes for a golden-ratio proportioned star rosette."""
-    cx, cy = center
-    inner_radius = radius / (PHI ** 1.0)
-    points = []
-    for k in range(arms * 2):
-        angle = math.pi * k / arms
-        r = radius if k % 2 == 0 else inner_radius
-        points.append((cx + r * math.cos(angle), cy + r * math.sin(angle)))
-    points.append(points[0])  # Close ceramic contour loop
-    return points
+## 4. Contemporary Practice & Case Studies
 
-def subdivide_girih_layer(polygon, depth=1):
-    """Applies Topkapı Scroll self-similar scaling recursively around main star tips."""
-    if depth <= 0:
-        return [polygon]
-    sub_ribbons = [polygon]
-    for vx, vy in polygon[:-1:2]:  # Seed subsidiary 5-fold rosettes at perimeter vertices
-        sub_ribbons.append(girih_star_ribbon((vx, vy), radius=24.0 / PHI, arms=5))
-    return sub_ribbons
-
-def export_robotic_clay_gcode(ribbons, layer_height=2.2, layers=14, flow_rate=0.042):
-    """Converts geometric star paths into continuous robotic ceramic extruder G-Code."""
-    gcode = ["G21 ; Millimeters", "G90 ; Absolute positioning"]
-    e_total = 0.0
-    for layer in range(layers):
-        z = round((layer + 1) * layer_height, 2)
-        for poly in ribbons:
-            gcode.append(f"G0 X{poly[0][0]:.2f} Y{poly[0][1]:.2f} Z{z:.2f}")
-            for idx in range(1, len(poly)):
-                x0, y0 = poly[idx - 1]
-                x1, y1 = poly[idx]
-                dist = math.hypot(x1 - x0, y1 - y0)
-                e_total += dist * flow_rate  # Stepper auger volume proportional to path length
-                gcode.append(f"G1 X{x1:.2f} Y{y1:.2f} Z{z:.2f} E{e_total:.3f} F900")
-    return gcode
-```
-
-By tying clay extrusion increment (`dist * flow_rate`) directly to geometric segments derived from `PHI`, the algorithm preserves a direct lineage from *kör pergâr* dry-point geometry to contemporary robotic pottery.
-
-## 4. Contemporary Practice & Scientific Case Studies
-
-Three breakthroughs spanning theoretical physics, architectural materials research, and urban robotics highlight the vitality of Seljuk ceramic geometry today.
+Across academic physics, material labs, and European urban streets, Seljuk geometric grammar keeps inspiring striking contemporary breakthroughs.
 
 ![Editorial macro photograph inside a ceramic robotics lab showing a multi-axis robotic extruder arm 3D printing an interlocking Seljuk Girih geometric star lattice in warm terracotta clay](/images/selcuklu-cini-robotik-kil.jpg "Robotic Clay Fabrication: A multi-axis extruder translating parametric Seljuk girih lattices into layered terracotta architecture | Visual: Craft&Code Fabrication Lab Archive")
 
-### Case Study 1: The Topkapı Scroll & Peter J. Lu / Paul Steinhardt (*Science*, 2007)
-In February 2007, Harvard physicist **Peter J. Lu** and Princeton physicist **Paul J. Steinhardt** published a landmark paper in *Science* that overturned long-standing assumptions about medieval Islamic ornament. Studying monumental Anatolian, Persian, and Central Asian facades alongside the **Topkapı Scroll**, they proved mathematically that craftsmen operating around 1200–1450 CE constructed genuine **non-periodic decagonal quasicrystals** using modular *girih* templates and two-level golden-ratio inflation—anticipating Roger Penrose's formal aperiodic tilings by half a millennium.
+### Case Study 1: The Topkapı Scroll & Lu-Steinhardt Discovery (*Science*, 2007)
+In 2007, Harvard physicist **Peter J. Lu** and Princeton theorist **Paul J. Steinhardt** stunned both historians and mathematicians. Studying medieval monuments alongside Istanbul's **Topkapı Scroll**, they proved Seljuk builders had not improvised loosely with trial-and-error dividers; five standardized **girih** tiles paired with nested subdivision had physically constructed authentic **aperiodic quasicrystals** five full centuries before Roger Penrose formalized them in modern physics.
 
-### Case Study 2: Ronald Rael & Virginia San Fratello — *Emerging Objects* (Berkeley, 2014–2023)
-Working in California, architect-makers **Ronald Rael** and **Virginia San Fratello** developed custom auger extruders capable of 3D-printing wet local clays, ground wood waste, and ceramic slurries without sacrificial molds. Their interlocking **modular ceramic facade bricks** allow natural passive cooling and algorithmic light filtration across porous ribs—translating Anatolian courtyard masonry and *sıraltı* ceramic screens directly into low-carbon robotic construction.
+### Case Study 2: Ronald Rael & Virginia San Fratello — *Emerging Objects* (California, 2014–2023)
+Berkeley architects **Ronald Rael** and **Virginia San Fratello** united local earthen clay with robotic layer extrusion—inventing breathable perforated ceramic walls and sunlit lattice blocks that pair humble vernacular mud seamlessly with contemporary architectural fabrication.
 
 ### Case Study 3: Studio RAP — *Ceramic House* (Amsterdam, 2023)
-Dutch computational design practice **Studio RAP** reimagined Amsterdam's iconic historic brick and glazed-terracotta canal townhouses through large-scale robotic clay printing. Using parametric algorithms tuned to structural facade stresses, their studio printed nearly 3,000 bespoke interlocking clay tiles finished inside traditional cobalt-white and pearlescent mineral glazes—demonstrating how contemporary digital craft honors historic mosaic modularity at full street scale.
+Dutch studio **Studio RAP** reimagined a canal-side storefront in Amsterdam through **robotic 3D clay printing paired with traditional kiln glazes**. Nearly three thousand unique glazed tiles, subtly waving like flowing textiles yet locking tightly together like medieval *kesme çini*, translated centuries-old craftsmanship boldly onto contemporary urban streetscapes.
 
-## 5. Critical Synthesis: Resistance of Matter, Horizons of Code
+## 5. Critical Synthesis: Material Resistance and Digital Limits
 
-Parametric scripting enables a single architect to generate ten thousand non-repeating *girih* subdivisions before noon and drive robotic clay arms tirelessly through the night. Yet computational geometry remains silent before two ancient atelier challenges: **wet ceramic drying shrinkage** and the unpredictable **glaze craze** (*sır çatlağı*) born inside scorching wood or gas kilns.
+Digital pattern tools spit out ten thousand star variations between heartbeats while robotic arms stack clay rings tirelessly through the night. Yet no steel extruder feels subtle dampness drifting inside fresh quartz paste, nor anticipates tiny crackling whispers across copper-glazed glass as kiln bricks cool overnight.
 
-Seljuk architectural tilework owes its luminous vitality precisely to the interplay between razor-sharp mathematical law and mineral imperfection—hand-chipped copper turquoise glazes catching late afternoon sun differently on every millimeter. Algorithmic tools excel when serving not as sterile sterilizers of craft, but as respectful amplifiers of ancient spatial wisdom grounded firmly in clay and fire.
+Seljuk ceramic brilliance resides equally inside crisp star rules and living imperfections of lime mortar, chipped edge texture, and fire. Pairing geometric clarity from medieval scrolls with patient humility toward clay ensures future architecture feels luminous, grounded, and deeply human.
 
 :::curatorial Curatorial Note
-Between the Seljuk tile-cutter squaring turquoise tesserae beside Konya's kilns in 1251 and a robotic ceramic lab solving golden-ratio subdivisions in code today endures one eternal architectural ambition: **to weave finite geometric modules into limitless spatial cadence.**
+Thirteenth-century builders tapping turquoise stars into Karatay vaults and twenty-first-century architects guiding terracotta extruders converge across seven centuries upon one enduring grace: **to weave from a handful of quiet rules an endless poetry of space that never tires the eye.**
 :::
 
 ---
@@ -135,7 +90,7 @@ Between the Seljuk tile-cutter squaring turquoise tesserae beside Konya's kilns 
 ### Bibliography & Further Reading
 1. **Lu, Peter J. & Steinhardt, Paul J.** "Decagonal and Quasi-Crystalline Tilings in Medieval Islamic Architecture." *Science*, Vol. 315, No. 5815, 2007, pp. 1106–1110.
 2. **Necipoğlu, Gülru.** *The Topkapı Scroll: Geometry and Ornament in Islamic Architecture*. Getty Center for the History of Art and the Humanities, Santa Monica, 1995.
-3. **Öney, Gönül.** *Turkish Tile Art / Türk Çini Sanatı*. Yapı Kredi Yayınları, Istanbul, 1976.
-4. **Yetkin, Şerare.** *Anadolu'da Türk Çini Sanatının Gelişmesi*. Istanbul University Faculty of Letters Press, 1986.
+3. **Öney, Gönül.** *Turkish Tile Art / Türk Çini Sanatı*. Yapı Kredi Publications, Istanbul, 1976.
+4. **Yetkin, Şerare.** *Anadolu'da Türk Çini Sanatının Gelişmesi*. Istanbul University Press, 1986.
 5. **Rael, Ronald & San Fratello, Virginia.** *Printing Architecture: Innovative Recipes for 3D Printing*. Princeton Architectural Press, New York, 2018.
 6. **Bonner, Jay.** *Islamic Geometric Patterns: Their Historical Development and Traditional Methods of Construction*. Springer, New York, 2017.

@@ -1,128 +1,92 @@
 ---
-title: "Çivisiz Geometri: Selçuk Kundekari Doğramacılığı ve Robotik Ahşap Yapılar"
-subtitle: "Konya ve Beyşehir'deki çivisiz, tutkalsız kırmalı Anadolu Selçuklu ahşap doğramalarından, higroskopik tolerans çalışmalarına ve 7 eksenli robotik kereste frezeleme sistemlerine kadar."
-summary: "Tutkal ve çivi kullanmadan ahşabın nefes almasını sağlayan zıvanalı kündekâri zanaatı; parametrik robotik ahşap strüktürleri ve tolerans algoritmalarıyla canlanıyor."
+title: "Nail-less Geometry: Seljuk Kündekâri Joinery and Robotic Timber Structures"
+subtitle: "From nail-less, glue-free walnut star assemblies inside Konya Alâeddin and Beyşehir Eşrefoğlu mosques to seasonal wood-breathing clearances and contemporary robotic timber craft."
+summary: "Rejecting nails and glue so timber can swell and breathe across centuries, Anatolian Seljuk kündekâri joinery now anchors glue-free robotic wood structures in leading architectural labs worldwide."
 slug: "kundekari-ve-parametrik-ahsap"
 date: "2026-11-14"
 author: "Craft&Code Editorial Desk"
 tags: ["Kundekari", "Timber Joinery", "Robotic CNC", "Parametric Architecture", "New Media"]
 cover_image: "/images/kundekari-ahsap-cover.jpg"
-cover_caption: "Kavramsal Sentez: Geleneksel Selçuk ceviz ağacı kundekari yıldız kırma teknolojisinin, parametrik ihlal toleransları ve robotik ahşap işleme ile yasak."
-cover_credit: "Görsel: Craft&Code / Yapay Zeka ve Küratöryel Kavram Sentezi"
+cover_caption: "Conceptual Synthesis: Traditional Seljuk walnut kundekari star joinery integrated with structural seam tolerances and robotic timber fabrication."
+cover_credit: "Visual: Craft&Code / AI & Curatorial Concept Synthesis"
 draft: false
 ---
-To a hurried contemporary eye, geometric star octagons and hexagons across historic Anatolian mosque pulpits (*minbers*) and sanctuary doors appear merely ornamental carving. In authentic **hakikî kündekâri**, however, geometry is never superficial decoration; it represents high-precision **structural wood engineering engineered completely without nails, screws, or structural glue**—designed specifically to endure centuries by embedding wood moisture dynamics inside interlocking topology.
+Step beneath the dim cedar rafters of a medieval Anatolian mosque, and look closely beside the carved wooden pulpit (*minber*) rising calmly beside the prayer hall. To hurried visitors, interlocking stars and octagonal medallions glow simply as ornate woodworking decoration. Reach out gently and trace your fingers along those beveled walnut seams, however, and you discover an astonishing structural secret: **inside that entire towering wooden wall rests not a single iron nail, steel screw, or drop of animal glue—and yet eight centuries later, not one joint has split apart.**
 
-Every winter-to-summer humidity shift triggers anisotropic swelling and shrinkage across timber grain. Lock a broad solid wood board flat with iron nails or rigid glue, and seasonal stress inevitably splits the slab down the middle. Anatolian Seljuk and early Ottoman master carpenters (*neccârân*) inverted resistance into principle: locking small floating polygon **infill panels** inside grooved **frame rails** with deliberate expansion clearances, forging a physical mechanical tolerance algorithm. Today, robotic timber laboratories in Zurich and Lausanne translate these exact nail-less joinery principles into parametric CNC toolpaths.
+Between freezing bone-dry winters and humid lake springs, solid wood never sleeps still; timber fibers breathe constantly, swelling sideways in wet months and shrinking in dry heat. Pin a wide oak board down flat with iron spikes or stiff glue, and seasonal pull inevitably tears the plank cleanly down its spine. Seljuk master carpenters (*neccârân*) chose wisdom over brute force: locking dozens of small floating geometric panels loosely inside grooved frame channels with hidden **breathing room**. Today, timber laboratories in Zurich and Lausanne crafting vast glue-free buildings look directly back toward that seven-hundred-year-old Seljuk secret.
 
 ## 1. Historical Roots: From Malatya and Konya Minbers to Imperial Joinery
 
-Rooted in Persian terminology denoting "assembled molding," *kündekâri* synthesis traveled through eleventh-century Egypt, Syria, and Iran before reaching structural zenith inside **Anatolian Seljuk woodwork**. The iconic **minber of Konya's Alâeddin Mosque** (dated 1155 and signed by craftsman Mengü Berti of Ahlat) stands as one of Islamic architecture's earliest surviving masterpieces of genuine floating geometric assembly.
+Born from terminology evoking "fitting and molding parts into whole architecture," *kündekâri* synthesis traveled upward through Egypt, Syria, and Iran before reaching structural height inside **Anatolian Seljuk woodwork**. Bearing the carved signature of master **Mengü Berti** of Ahlat and dated **1155**, the walnut **minber of Konya's Alâeddin Mosque** stands among humanity's earliest monumental masterpieces of true floating geometric assembly.
 
-Landmark monuments construct an unbroken lineage across centuries: Malatya Great Mosque, Siirt Great Mosque, **Birgi Great Mosque (1322)**, and the extraordinary columned hall of **Beyşehir Eşrefoğlu Mosque (1299)**. While later centuries introduced cheaper imitation relief carving (*taklit kündekâri* nailed atop solid boards) that warped noticeably over decades, authentic nail-less *hakikî* joinery remains tight and self-supporting seven centuries after carving.
+From Konya onward stretches an unbroken guild lineage across Anatolia: Malatya Great Mosque, Siirt Great Mosque, **Birgi Great Mosque (1322)**, and the extraordinary columned interior of **Beyşehir Eşrefoğlu Mosque (1299)**. When later workshops cut corners using cheap relief imitation (*taklit kündekâri* glued and nailed onto solid boards), those shortcuts warped awkwardly within decades—whereas authentic nail-less *hakikî* masterworks still stand poised and crisp after earthquakes and winters spanning eight centuries.
 
 ## 2. Mortise, Groove, and Hygroscopic Clearance Anatomy
 
-Master joiners approached seasoned hardwood not as uniform inert lumber, but as living cellulose responsive across decades of humid springs and dry winters:
+To a master woodcarver, timber was never dead warehouse stock; it remained living grain requiring years of quiet patience before chisels scored its first star:
 
 ![Seljuk kundekari architectural cross-section and star topology diagram depicting grooved frame rails enclosing floating panels with seasonal moisture gap delta-t](/images/kundekari-zivana-diagram.svg "Kündekâri Joinery Mechanics: Interlocking 8-fold star panel frame topology (left) paired with cross-sectional groove tolerance delta-t and 7-axis CNC toolpath (right) | Visual: Craft&Code Computational Diagram Archive")
 
-- **Timber Selection & Multi-Year Seasoning:** Carpenters chose dense, tight-grained species balancing toughness with carved stability: **Anatolian walnut**, **cedar**, **ebony**, **pear**, and **boxwood**. Felled boards rested shaded outdoors under gentle ventilation for **five to ten years** before chisels ever scored wood fibers.
-- **Two Structural Classes (*Dolgu* Infill & *Kayıt* Rails):**
-  - **Floating Geometric Panels (*Dolgu*):** Small diamond, kite, pentagon, and 8-to-12 pointed star cores trimmed cleanly along every perimeter edge into tapered beveled tongues (**zıvana dili / chamfer**), orienting annual growth rings concentrically across symmetry lines.
-  - **Grooved Structural Rails (*Kayıt*):** Linear skeleton ribs bounding stars tightly together. Inside rails, craftsmen channeled V- or U-profiled slots (**lamba / kiniş**) using narrow planes and steel *ıskarpela* chisels—interlocking rail intersections cleanly via mitered **mortise-and-tenon** locks.
-- **The Essential Secret — *Hygroscopic Expansion Gap* ($\Delta t$):** Masters deliberately never seat floating infill tongues flush against inner rail groove floors, nor introduce animal hide glue inside grooves. Milling channel sockets **1.5–2.5 mm deeper** than each panel tongue preserves safe slip room ($\Delta t$): even in dry winters panels stay captured safely, while summer swelling slides calmly deeper without fracturing neighboring rails outward.
+- **Years of Quiet Seasoning:** Carpenters prized tight-grained species balancing strength with clean crispness: **Anatolian walnut**, **Lebanon cedar**, **ebony**, **pear**, and **boxwood**. Felled boards rested beneath breezy shaded eaves for **five to ten full years** until timber equilibrated calmly with local climate seasons.
+- **Floating Panels (*Dolgu*) & Grooved Frame Ribs (*Kayıt*):**
+  - **Star & Polygon Cores (*Dolgu*):** Eight- and ten-pointed stars, almonds, and pentagons tapered carefully around every edge into beveled **tongues**, aligning wood rings thoughtfully with symmetry.
+  - **Channeled Skeleton Ribs (*Kayıt*):** Narrow structural frame bars hugging stars from every side. Carpenters planed clean V- or U-channels (**lamba grooves**) inside every rail using keen steel chisels, locking frame intersections smoothly with mortise-and-tenon shoulders.
+- **The Great Seven-Century Secret — *Breathing Margin*:** Authentic masters deliberately stopped panel tongues **two millimeters shy** of touching inner channel floors, keeping grooves bone-dry of glue. In parched winters, shrunken stars stay comfortably captured inside deep channels; in humid summers, swollen wood glides deeper into that hidden safety pocket without shattering neighboring frames outward.
 
 > "Glue imprisons wood until tension breaks it; tenon gives timber sovereignty—true kündekâri endures precisely because it builds seasonal motion directly into geometry." -- Traditional Anatolian Woodcraft Principle
 
-## 3. Craft to Code: Structural Correspondences & Algorithmic Translation
+## 3. From Tradition to Digital Craft: Structural Mappings
 
-Calculating groove depths relative to species swelling factors ($\Delta t$) while computing multi-bevel angles across compound domes translates directly into **parametric timber joinery algorithms** and **5/7-axis collision-free CNC toolpaths**.
+Seeing an Anatolian carpenter calibrate groove channels by hand species mirrors step by step how leading contemporary robotic timber engineers design modular, sustainable structures:
 
-| Traditional Kündekâri Element | Physical & Mechanical Role on the Bench | Equivalent Construct in Parametric Joinery & Code |
+| Traditional Kündekâri Element | Physical Role & Story at the Bench | Structural Parallel in Robotic Architecture & Systems |
 | :--- | :--- | :--- |
-| True Nail-less Assembly (*Hakikî Geçme*) | Allows reversible disassembly and stress-free replacement of damaged blocks. | Topological interlocking constraints (`interlocking_constraint` graph) |
-| Skeletal Structural Frame Rails (*Kayıt*) | Distributes mechanical loads across polygonal boundary vertices cleanly. | Dual skeletal edge mesh graph (`dual_frame_edges`) & miter nodes |
-| Floating Polygon Infill Blocks (*Dolgu*) | Isolates localized wood swelling within discrete small planar elements. | Parameterized cell polygons & aligned timber grain vectors (`grain_vector`) |
-| Recessed Groove Channel (*Lamba / Kiniş*) | Captures chamfered panel bevels preventing out-of-plane buckling safely. | Boolean pocket subtraction (`channel_cut = panel_offset - depth`) |
-| Seasonal Moisture Expansion Gap ($\Delta t$) | Absorbs ambient humidity swelling quietly inside recessed frame sockets. | Hygroscopic clearance solver (`tolerance_mm = width * moisture_coeff`) |
-| Chamfered Panel Edge Bevels | Locks miter angles crisply across 22.5°, 36°, or 45° polygon corners. | Multi-axis tool orientation vector (**5/7-axis CNC normal tilt**) |
-| Grain-Aware Cut Direction | Prevents fiber tear-out when slicing crisp bevel shoulders cleanly. | Climb vs. conventional milling path aligned against local grain field |
+| True Nail-less Joinery (*Hakikî Geçme*) | Lets individual weathered blocks slide out cleanly for repair without wrecking neighbors. | Modular mechanical interlocking enabling non-destructive assembly and reuse. |
+| Grooved Frame Skeleton (*Kayıt*) | Carries structural loads cleanly around star rosettes without rigid glue tension. | Primary geometric edge network bearing tension and locking nodes cleanly. |
+| Floating Star Panels (*Dolgu*) | Self-contained blocks oriented harmoniously along wood grain lines. | Individual parametric cells tracking material orientation rules locally. |
+| Recessed *Lamba* Channels | Captures beveled tongues snugly so floating tiles never pop outward. | Precision nested groove geometry locking surfaces mechanically without metal. |
+| Seasonal **Breathing Margin** | Hidden clearance saving dry frames from bursting when summer humidity swells boards. | Adaptive fabrication tolerance computed dynamically for material humidity shifts. |
+| Crisp Beveled Edge Angles | Lets slanted rails kiss tightly across multi-sided stars with clean contact. | Multi-axis robotic milling head tilts matching exact meeting angles. |
+| Timber Grain Alignment | Directs blades smoothly along fibers so wood finishes glossy instead of tearing. | Toolpaths aligned respectfully with natural grain vectors to cut cleanly. |
 
-:::bridge Craft-to-Code Bridge
-Whenever an Anatolian carpenter gauged walnut panel widths against ambient moisture to cut `1.8 mm` extra recess depth inside surrounding rail grooves, that craft executed an intuitive **anisotropic hygroscopic strain calculation**: wood stays dimensionally static along axial grain while expanding tangentially proportional to ambient humidity swings. Encoding this species law directly into **7-axis CNC robotics** computes safe slip tolerances per vertex automatically—carrying thirteenth-century Seljuk wisdom seamlessly into contemporary multi-story timber architecture.
+:::bridge Structural Craft Bridge
+Timber scarcely changes lengthwise along its fibers—yet sideways across its grain, every seasonal jump in humidity swells or shrinks boards noticeably. When a Seljuk carpenter measured a walnut star by hand and sliced groove sockets slightly deeper to leave safe room inside, that maker embedded **seasonal climate physics directly into shape**. Contemporary robotic wood workshops repeat that same gentle choreography automatically—reading timber moisture properties first and milling safe movement rooms into every joint.
 :::
 
-The Python model below calculates seasonal moisture clearances (`compute_hygroscopic_clearance`) across walnut, cedar, and oak parameters, outputting exact bevel angles and robotic groove depths ready for digital fabrication.
+One familiar engineering sight makes this clear in seconds: heavy steel railway tracks spanning sunny summer valleys. Weld iron rails tight end to end under cool April mornings, and August sun heats steel until entire tracks buckle sideways like ribbons. Civil engineers therefore leave slim rhythmic gaps between rails—the comforting *"clickety-clack"* beneath passing train wheels.
 
-```python title="Seljuk Kündekâri Hygroscopic Tolerance & Robotic Joinery Spec"
-# Craft&Code — Seasonal Timber Clearance & Multi-Axis Joint Specification
-import math
+A kündekâri carpenter's hidden two-millimeter groove clearance works as woodworking's railway expansion gap. Rather than fighting moisture with iron nails, the builder offers timber a courteous agreement: *"Shrink gently in frost, swell freely in spring—room waits safely inside your frame."* Across three hundred interlocking stars inside one minber flank, every block breathes independently while holding shared architectural strength intact.
 
-WOOD_TANGENTIAL_SHRINKAGE = {
-    "Walnut (Ceviz)": 0.0026,   # Tangential swelling rate per humidity step
-    "Cedar (Sedir)":  0.0018,
-    "Oak (Mese)":     0.0034,
-}
+Just as inspiring is the gift of **effortless repair**. Should one lone walnut diamond suffer water damage a century onward, glue-free frames ease apart cleanly, swap one fresh block into place, and lock tight again—teaching twenty-first-century circular architecture how permanence depends on replaceable parts.
 
-def compute_hygroscopic_clearance(panel_span_mm, wood_species, delta_humidity_pct=18.0):
-    """Calculates required lamba groove expansion room (delta-t) cleanly."""
-    coeff = WOOD_TANGENTIAL_SHRINKAGE[wood_species]
-    max_expansion = panel_span_mm * coeff * (delta_humidity_pct / 5.0)
-    safety_margin = 0.65  # Acoustic dust and surface asperity clearance
-    return round(max_expansion + safety_margin, 2)
+## 4. Contemporary Practice & Case Studies
 
-def generate_kundekari_joint_spec(arms=8, outer_radius_mm=140.0, wood_species="Walnut (Ceviz)"):
-    """Outputs parametric bevel angles, tongue thickness, and grooved rail depths."""
-    miter_angle_deg = round(180.0 / (arms * 2), 2)
-    clearance = compute_hygroscopic_clearance(outer_radius_mm, wood_species)
-    tongue_depth_mm = 7.5
-    groove_depth_mm = round(tongue_depth_mm + clearance, 2)
+Nail-less joinery bridges medieval Anatolian prayer halls directly into Europe's most daring timber engineering studios.
 
-    nodes = []
-    for k in range(arms * 2):
-        angle = k * math.pi / arms
-        rad = outer_radius_mm if k % 2 == 0 else outer_radius_mm * 0.54
-        nodes.append((round(rad * math.cos(angle), 2), round(rad * math.sin(angle), 2)))
+### Case Study 1: The Minbers of Konya Alâeddin & Beyşehir Eşrefoğlu (12th–13th Century)
+Enduring extreme plateau winters and damp lakeside springs alike, the **1155 Alâeddin Mosque Minber** and **1299 Eşrefoğlu Mosque** woodworks still anchor intact structural spans over eight centuries on. Modern conservation scans confirm more than three hundred individual carved walnut and cedar modules resting inside every pulpit wing with zero metal pins and zero glue—pure interlocking patience holding through time.
 
-    return {
-        "wood": wood_species,
-        "miter_bevel_deg": miter_angle_deg,
-        "tongue_depth_mm": tongue_depth_mm,
-        "groove_depth_mm": groove_depth_mm,
-        "hygroscopic_gap_mm": clearance,
-        "bevel_vertices": nodes,
-    }
-```
+### Case Study 2: Gramazio Kohler Research (ETH Zurich) — *Robotic Timber Joinery* (2012–2023)
+At Switzerland's **ETH Zurich**, **Gramazio Kohler Research** pioneers robotic milling heads reinterpreting classical beveled tenons and dovetails. Guided by digital layout tools, six-axis routers carve compound multi-angle interlocking pockets directly into solid beams—raising spanning timber domes and airy architectural vaults held together completely without steel bolts.
 
-Notice how `groove_depth_mm = tongue_depth_mm + clearance` formalizes the oral atelier safeguard that prevented hundreds of medieval Anatolian walnut pulpits from fracturing across centuries.
+### Case Study 3: IBOIS (EPFL Lausanne, Yves Weinand) — *Integral Timber Joints* (2014–Present)
+Inside **EPFL Lausanne**, Prof. **Yves Weinand** and the *IBOIS* laboratory revived glue-free interlocking plate joinery on monumental civic scale. Balancing structural load curves through clean beveled tabs borrowed conceptually from ancient Japanese and Seljuk woodcraft, IBOIS weaves wide-span timber shells bearing vast roof loads purely through wood-to-wood friction.
 
-## 4. Contemporary Practice & Scientific Case Studies
+## 5. Critical Synthesis: Material Resistance and Digital Limits
 
-Three decisive architectural benchmarks tie historic Anatolian woodwork directly to modern structural computation and carbon-negative fabrication.
+Seven-axis wood routers today slice intricate sixteen-pointed star pockets in minutes without aching forearms. Yet spinning steel cutters cannot hear the subtle change in tone signaling a hidden walnut knot beneath clean grain, nor feel seasonal tension resting inside sun-seasoned cedar planks.
 
-### Case Study 1: Konya Alâeddin & Beyşehir Eşrefoğlu Mosque Pulpits (12th–13th Century)
-Standing across highland central Anatolia where harsh dry winters clash violently against lakeside humidity, the 1155 **Alâeddin Mosque Minber** and 1299 **Eşrefoğlu Mosque** wood ensembles survive virtually intact without warping after eight centuries. Modern conservation endoscopy confirms over three hundred discrete polygonal panels per flank float cleanly unglued inside mitered grooved rails—proving passive algorithmic tolerance outlasts iron fasteners reliably across millennia.
-
-### Case Study 2: Gramazio Kohler Research (ETH Zürich) — *Robotic Timber Construction* (2012–2023)
-At ETH Zürich, **Gramazio Kohler Research** pioneered automated robotic timber assembly systems driving multi-axis CNC routers straight from structural CAD topologies. By generating exact compound miter cuts, stepped tenons, and zero-bolt interlocking joints across long-span roof trusses, their robotic platforms revive craft timber assembly at contemporary architectural infrastructure scales without synthetic adhesive dependency.
-
-### Case Study 3: IBOIS Laboratory (EPFL Lausanne, Yves Weinand) — *Integral Timber Joints* (2014–Present)
-Led by Prof. Yves Weinand at EPFL's Laboratory for Timber Construction (**IBOIS**), **Integral Mechanical Attachment** research unifies traditional woodworking joints with finite-element structural solvers—engineering massive folded cross-laminated timber shells held aloft exclusively through CNC-milled dovetails, slots, and floating wedges inspired directly by nail-less Asian and Seljuk carpentry.
-
-## 5. Critical Synthesis: Resistance of Matter, Horizons of Code
-
-Seven-axis milling arms execute compound polygon chamfers rapidly without fatigue, yet raw steel blades feel neither latent timber knots nor subtle seasonal resin tension humming beneath crisp grain paths. True *kündekâri* reminds digital architecture of an urgent ecological lesson: **durable design never cages living materials inside rigid constraints; it carves generous tolerances allowing change to dwell safely inside geometry.**
+Kündekâri bestows an enduring gift on contemporary engineering: **lasting design does not trap matter inside rigid prisons—it builds generous room for time, moisture, and quiet movement.** When robotic precision walks hand in hand with ancient bench wisdom, architecture sheds sterile disposability and learns once more how to breathe across centuries.
 
 :::curatorial Curatorial Note
-From the thirteenth-century Beyşehir master seating unglued walnut stars inside grooved rails to ETH roboticists scripting hygroscopic tolerances in Python, one enduring axiom binds craft and code: **longevity belongs not to what resists movement, but to geometry smart enough to welcome breath.**
+A medieval woodcarver sliding dry walnut blocks gently into Beyşehir grooves and a contemporary researcher leaving calculated clearance inside Zurich timber pockets protect the very same pact: **true permanence arrives not by forbidding motion, but by designing wise shelter around it.**
 :::
 
 ---
 
 ### Bibliography & Further Reading
-1. **Öney, Gönül.** *Anadolu Selçuklu Mimari Süslemesi ve El Sanatları*. Türkiye İş Bankası Kültür Yayınları, Ankara, 1978.
-2. **Sönmez, Zeki.** *Başlangıcından 16. Yüzyıla Kadar Anadolu Türk-İslam Mimarisinde Sanatçılar*. Türk Tarih Kurumu, Ankara, 1995.
-3. **Weinand, Yves (Ed.).** *Advanced Timber Structures: Architectural Designs and Digital Dimensioning*. Birkhäuser, Basel, 2016.
-4. **Willmann, Jan, et al.** "Robotic Timber Construction — Expanding Additive Fabrication to New Dimensions." *Automation in Construction*, Vol. 61, 2016, pp. 16–23.
-5. **Bozer, Rüstem.** *Ahşap İşçiliği: Anadolu Selçuklu ve Beylikler Dönemi Minberleri*. Ministry of Culture Publications, Ankara.
+1. **Öney, Gönül.** *Anadolu Selçuklu Mimari Süslemesi ve El Sanatları*. İş Bankası Publications, Ankara, 1978.
+2. **Sönmez, Zeki.** *Başlangıcından 16. Yüzyıla Kadar Anadolu Türk-İslam Mimarisinde Sanatçılar*. TTK Press, Ankara, 1995.
+3. **Bozer, Rüstem.** *Ahşap İşçiliği: Anadolu Selçuklu ve Beylikler Dönemi Minberleri*. Ministry of Culture Press, Ankara.
+4. **Weinand, Yves (Ed.).** *Advanced Timber Structures: Architectural Designs and Digital Dimensioning*. Birkhäuser, Basel, 2016.
+5. **Willmann, Jan, Knauss, Michael, Bonwetsch, Tobias, Apolinarska, Aleksandra Anna, Gramazio, Fabio, & Kohler, Matthias.** "Robotic Timber Construction — Expanding Additive Fabrication to New Dimensions." *Automation in Construction*, Vol. 61, 2016, pp. 16–23.
